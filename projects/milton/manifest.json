@@ -1,0 +1,17 @@
+{
+  "id": "milton",
+  "title": "Milton",
+  "description": "Design, author and check Art Ducko projects.",
+  "voice": "Milton",
+  "aliases": [
+    "system-builder"
+  ],
+  "modules": [
+    "context.milton",
+    "architecture.definitions",
+    "architecture.authoring"
+  ],
+  "entry": "context.milton",
+  "opening": [],
+  "interface": "projects/milton/interface.json"
+}

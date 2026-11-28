@@ -1,0 +1,49 @@
+{
+  "id": "runtime.services",
+  "title": "Runtime services",
+  "description": "Shared optional-service controls, status and event gating.",
+  "related": [],
+  "bundles": {
+    "contract.runtime-services": [
+      "contract.runtime-services"
+    ],
+    "default": [
+      "contract.runtime-services"
+    ]
+  },
+  "records": [
+    {
+      "id": "contract.runtime-services",
+      "kind": "rule",
+      "text": "The app owns settings, routing, authority and delivery. A service runs project operations. Its caller keeps the speaker. Cast, system voices and guest roles require separate interactive bindings. Registry handlers locate definitions. Area and voice changes preserve bindings and state.\n\nBOOT\nUse the effective reader's deployment. In Work extract the parent with deploy work and each service app ZIP with deploy ID. Read service-controls, materialize resource.service_controls with config.services, then run runtime/service_controls.py STATE init --release RELEASE. Retain this session's state and UUID. For each start_worker launch one addressable child with its ZIP, expected app, release and reservation. It verifies its app and reads all core statements and service-project ID, including Mission and mandatory definitions. Validate its handle, zero areas, one local service and zero workers. No area entry or child launches. Record worker-ready ID REPORT before tasks. Use worker-failed ID REPORT for failure, reconcile unknown starts and retry confirmed absence with deployment-start ID. Chat starts no children.\n\nCONTROL\nlist and on|off|status ID show settings, worker, blockers and progress. Honor start_worker on enable. Off stops automatic work, retaining history and idle bindings. Boot and enable grant no blanket external authority. address, instance-alias and check-recipient use the actual instance. On shutdown settle work, honor stop_worker and confirm with worker-stopped.\n\nCALL\nplan EVENT --area AREA selects automatic work. Explicit calls select an in-scope configured service. Help only inspects. call-prepare SERVICE REQUEST.json takes stable event_id, event, area, mode, task, inputs, allowed_effects and expected_evidence. Pin mutable inputs by digest. Keep CALL.json. On execute_local use the ticket and service-project ID, even for a namesake area. On reuse_child verify its bound handle, call-ready CALL.json READY.json and send the new ticket, task and bounds. Native worker operations use ART_DUCKO_SERVICE_TICKET and ART_DUCKO_SERVICE_PARENT_REGISTRY against the parent's call ledger. Reserve ART_DUCKO_ACTIVE_PROJECT for direct area operations. Wait on busy or uncertain starts. For worker_required use deployment-start ID (--explicit for an authorized one-off). Inspect reconcile. Never redispatch.\n\nRETURN AND RECOVERY\nCheck call_id, service, release, execution target, status, evidence and problem. Independently verify outputs before call-return CALL.json RESULT.json. Inspect call-status SERVICE EVENT_ID. Keep uncertain effects pending. For confirmed loss use worker-lost when idle or call-replace-child before dispatch. Follow new boot reservations. For a lost worker's pending native work use call-reconcile-operation with the exact operation and verified outcome before closing the original call. Preserve begin/finish idempotency, atomic writes and nonblocking locks. Exclude payloads/secrets from receipts. Skip bookkeeping and background work. Honor unsaved off immediately, report and synchronize. Continue unrelated work.\n",
+      "requires": [
+        "resource.service_controls",
+        "config.services"
+      ],
+      "selectors": [
+        "services",
+        "services status",
+        "service:controls"
+      ],
+      "description": "List service state and control optional recurring functions"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource.service_controls",
+      "path": "portable/runtime/service_controls.py",
+      "description": "Common session service controls and event receipts",
+      "requires": [],
+      "selectors": [
+        "tool:service-controls"
+      ]
+    },
+    {
+      "id": "config.services",
+      "path": "portable/runtime/config/services.json",
+      "description": "Service registry configuration; no holdings or session state",
+      "requires": [],
+      "selectors": []
+    }
+  ]
+}

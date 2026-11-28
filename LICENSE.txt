@@ -1,0 +1,6 @@
+Art Ducko noncommercial preview
+Original project: Art Ducko. Release maintainer: Lernova.
+
+You may study and run Art Ducko Core and Milton and use them to build your own projects. You may share your projects for free, including the unchanged Core they need to run. Keep this notice and the original credits, and identify your own contributions.
+
+Get the maintainer's permission before selling Art Ducko, Milton, or a project that includes Core. The supplied logo may accompany Art Ducko and its documentation.

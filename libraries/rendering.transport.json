@@ -1,0 +1,42 @@
+{
+  "id": "rendering.transport",
+  "title": "Image renderer transport",
+  "description": "Session-wide native and optional Runware image rendering.",
+  "related": [],
+  "bundles": {
+    "skill.change-renderer": [
+      "skill.change-renderer"
+    ],
+    "all": [
+      "rules.renderer-runware",
+      "skill.change-renderer"
+    ],
+    "rules.renderer-runware": [
+      "rules.renderer-runware"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.renderer-runware",
+      "kind": "rule",
+      "requires": [],
+      "selectors": [
+        "renderer:runware"
+      ],
+      "description": "Validate the optional host-supplied Runware capability and deliver an authorized image using the selected preset.",
+      "text_path": "adapters/renderers/runware.md"
+    },
+    {
+      "id": "skill.change-renderer",
+      "kind": "skill",
+      "requires": [],
+      "selectors": [
+        "!change-renderer",
+        "!renderer"
+      ],
+      "description": "Inspect the current image renderer, select native or Runware, or list Runware presets.",
+      "text_path": "adapters/renderers/settings.md"
+    }
+  ],
+  "resources": []
+}

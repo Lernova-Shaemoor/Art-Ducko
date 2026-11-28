@@ -1,0 +1,28 @@
+{
+  "commands": {
+    "skill.select-class": [
+      "!select-class"
+    ],
+    "skill.make-artifact": [
+      "!make-artifact"
+    ],
+    "skill.change-artifact": [
+      "!change-artifact"
+    ],
+    "skill.check-artifact": [
+      "!check-artifact"
+    ],
+    "skill.finish-artifact": [
+      "!finish-artifact"
+    ]
+  },
+  "visuals": {},
+  "workflows": [
+    "workflow.artifact-construction",
+    "workflow.artifact-refit",
+    "workflow.corpus-refit",
+    "workflow.author-project",
+    "workflow.author-app"
+  ],
+  "details": {}
+}

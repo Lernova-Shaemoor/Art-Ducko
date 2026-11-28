@@ -1,0 +1,22 @@
+{
+  "id": "cast.chronology",
+  "title": "Character chronology",
+  "description": "Determine a character’s age from confirmed dates.",
+  "related": [],
+  "records": [
+    {
+      "id": "rule.character-age",
+      "kind": "rule",
+      "text": "Compute age from the confirmed birth date and the current local date or the stated scene date. Ask for a missing date when it affects the requested result.",
+      "selectors": [],
+      "description": "Determine a character’s age from confirmed dates.",
+      "requires": []
+    }
+  ],
+  "resources": [],
+  "bundles": {
+    "default": [
+      "rule.character-age"
+    ]
+  }
+}

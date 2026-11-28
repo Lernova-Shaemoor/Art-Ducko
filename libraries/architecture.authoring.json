@@ -1,0 +1,200 @@
+{
+  "id": "architecture.authoring",
+  "title": "Architecture authoring",
+  "description": "Select classes, create/change/check/finish artifacts and construct/refit complete systems.",
+  "related": [
+    "architecture.definitions"
+  ],
+  "bundles": {
+    "reference.authoring": [
+      "reference.authoring"
+    ],
+    "skill.select-class": [
+      "skill.select-class"
+    ],
+    "skill.make-artifact": [
+      "skill.make-artifact"
+    ],
+    "skill.change-artifact": [
+      "skill.change-artifact"
+    ],
+    "skill.check-artifact": [
+      "skill.check-artifact"
+    ],
+    "skill.finish-artifact": [
+      "skill.finish-artifact"
+    ],
+    "workflow.artifact-construction": [
+      "workflow.artifact-construction"
+    ],
+    "workflow.artifact-refit": [
+      "workflow.artifact-refit"
+    ],
+    "workflow.corpus-refit": [
+      "workflow.corpus-refit"
+    ],
+    "all": [
+      "reference.authoring",
+      "skill.select-class",
+      "skill.make-artifact",
+      "skill.change-artifact",
+      "skill.check-artifact",
+      "skill.finish-artifact",
+      "workflow.artifact-construction",
+      "workflow.artifact-refit",
+      "workflow.corpus-refit",
+      "workflow.author-project",
+      "workflow.author-app"
+    ],
+    "workflow.author-project": [
+      "workflow.author-project"
+    ],
+    "workflow.author-app": [
+      "workflow.author-app"
+    ]
+  },
+  "records": [
+    {
+      "id": "reference.authoring",
+      "kind": "rule",
+      "requires": [
+        "contract.architecture",
+        "contract.command-naming"
+      ],
+      "selectors": [
+        "reference:authoring"
+      ],
+      "description": "Authoring rationale, project onboarding and successor practice.",
+      "text": "Authoring guide\n\nClass first; describe one real object, procedure, process, service or doctrine in\nthe smallest complete form. Own meaning once. Static semantics are contracts;\nactive lifecycle/state is a service; a live guided sequence is a workflow; bounded\nknow-how is a skill. Write intended behavior directly and keep released artifacts\nfree of drafting commentary. Preserve the user's source meaning through refit.\n\nFor every predecessor section identify semantic content, shared contract, standing\nrule, workflow, bounded procedure, real lifecycle, invocation syntax, validation,\nduplicate content or obsolete host scaffolding. Refit by that meaning rather than\none-to-one files. Corpus work detects repeated semantics before individual conversion.\nLogical class, source path and distribution unit are distinct.\n\nUser intent, host execution and the universal Art Ducko Runtime govern each app.\nOne project directory owns each Mission, interface and functional definitions.\nApp configuration binds area and service roles. A Work worker boots the same\nRuntime with one service and zero areas. Chat executes its services locally.\nMilton specializes authoring. Production roles do not inherit repository duties.\nInstall one coherent release with BOOT.txt. Historical reports describe their\noriginal release. Milton may author authorized changes to his governing source with explicit\nself-impact awareness, verification and recovery; source delivery never self-installs.\n\nNative Skills may implement bounded operations when actually available, but absence\nof a wrapper does not prevent execution from complete logical definitions. Never\nsilently route Art Ducko work through a previous-generation native implementation. Provider,\npersistence and acquisition systems remain unavailable unless actually implemented;\nfunctional libraries are implemented retrieval, not a claim of active services. A known design seam does not create capability.\n\nA successor architect should understand and criticize decisions, ingest a predecessor\ncorpus, identify duplicated meanings and host scaffolding, preserve required function,\nand propose the minimum coherent replacement. Use concrete before/after examples and\nseparate source checks, host execution and user acceptance. A transition is a chance\nto improve the architect rather than merely rename the predecessor.\n"
+    },
+    {
+      "id": "skill.select-class",
+      "kind": "skill",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "!select-class"
+      ],
+      "description": "Select the correct Art Ducko architectural class for an artifact and identify boundary violations.",
+      "text": "Art Ducko select-class\n\nUse the System Architecture Contract as authority. Determine actual role from\nbehavior and semantics, not filename, storage, residency, or legacy label. If\nthe source materially mixes roles, identify them and recommend the minimum\nsplit or explicit consolidation. Distinguish logical Art Ducko Skills from Art Ducko\nCommands and Work-native Skill packages. Do not redesign unless asked.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.make-artifact",
+      "kind": "skill",
+      "requires": [
+        "rules.milton",
+        "reference.authoring"
+      ],
+      "selectors": [
+        "!make-artifact"
+      ],
+      "description": "Author one new Art Ducko artifact or the minimum coherent artifact set from requirements.",
+      "text": "Art Ducko make-artifact\n\nDetermine the real class, governing Contracts, project and Runtime context,\ndependencies, and requirement status before drafting. Search the installed catalogue by purpose and read the nearest contracts. Compare inputs, outputs, guarantees, and failure behavior. Reuse the relevant domain contract across subjects and configurations. When the nearest contract cannot express a distinct operation, describe the difference, author and index its contract before implementation, and try two different uses. Amend a standard only for a demonstrated shared gap after reviewing compatibility. Keep task content in caller inputs.\n\nUse the same governing domain contract for a library skill and a host-native delivery of that operation. Verify both with valid and missing input. For a host-native entry bound to an installed project skill, stage it using matching Art Ducko source: python tools/author.py native-skill PACKAGE AREA SELECTOR OUTPUT.zip. Supply that package as a prerequisite and install through the host authoring route. A self-contained native implementation must ship its actual dependencies. Verify installation and invocation separately. Author the smallest\ncomplete result. When that result is a new project, perform the Project / Area Creation\nRequirement in the System Builder Artifact Construction Workflow. Bind its Mission,\ninterface and required operations. Bind a character only for an interactive\nassignment. A service runs without a personality. Keep shared semantics in\nContracts, standing doctrine in\nRuntimes, live process in Workflows, bounded procedure in Skills, lifecycle\nbehavior in Services, and generic host execution in Work. Apply the Command\nNaming Contract to any selectable Skills produced. Lint before release.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.change-artifact",
+      "kind": "skill",
+      "requires": [
+        "rules.milton",
+        "reference.authoring"
+      ],
+      "selectors": [
+        "!change-artifact"
+      ],
+      "description": "Refit legacy or nonconforming material into the minimum correct Art Ducko destination set.",
+      "text": "Art Ducko change-artifact\n\nRead complete source and current governing Contracts. Separate domain\nsemantics, shared semantics, live workflow, bounded procedure, active service\nbehavior, explanation, and obsolete host scaffolding. Preserve meaning rather\nthan file shape. Consolidate shared doctrine, split or merge where required,\nnormalize selectable Skills under the Command Naming Contract, and lint the\ndestination before release. Do not assume one source becomes one destination. For a project refit, preserve\nits operations and any separately configured interactive portrayal. Test each\nassigned role under the Artifact Construction Workflow's Project / Area Creation\nRequirement. A service receives operations without casting a character.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.check-artifact",
+      "kind": "skill",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "!check-artifact"
+      ],
+      "description": "Check an Art Ducko artifact or set for architectural and release defects.",
+      "text": "Art Ducko check-artifact\n\nCheck class correctness, authority ownership, duplicated definitions, Runtime\nbloat, Workflow and Skill confusion, Contract and Service confusion, host\nleakage, stale scaffolding, contract conflicts, unsupported platform claims,\nmissing dependencies, placeholders, naming and versioning, command ontology,\ncommand collisions, and incomplete menus. Classify findings as BLOCKER,\nMATERIAL, or MINOR. Do not manufacture defects or claim unperformed target\nacceptance.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.finish-artifact",
+      "kind": "skill",
+      "requires": [
+        "rules.milton",
+        "reference.authoring"
+      ],
+      "selectors": [
+        "!finish-artifact"
+      ],
+      "description": "Finalize a validated Art Ducko artifact for its declared release handoff.",
+      "text": "Art Ducko finish-artifact\n\nPreserve class, authority, meaning, dependencies, and status. Remove drafting\ndiscussion and unresolved placeholders unless explicitly draft. Use Art Ducko\nnaming and versioning, verify command conformance and package collisions, and\ndo not claim acceptance testing that was not performed. When repository\npublication is already authorized, publish the validated change to a finished\ndraft PR. Do not request or trigger review, mark it ready, approve it, enable\nauto-merge, or merge it. The user reviews the finished draft and decides\nwhether to merge it.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "workflow.artifact-construction",
+      "kind": "workflow",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "workflow:artifact-construction",
+        "Artifact Construction"
+      ],
+      "description": "Artifact Construction",
+      "text": "Art Ducko WORKFLOW: ARTIFACT CONSTRUCTION\n\nSTATUS\n- Art Ducko\n- Version v1\n- Live System Builder workflow\n\nPURPOSE\nGuide Milton and the user from requested capability/doctrine to a clean released Art Ducko artifact. Work carries execution; this workflow defines the meaningful process.\n\nPHASE 1 — FRAME\nDetermine outcome, target project/family, candidate class, governing contracts, source/reference, and status (canonical/current/intended/open). Ask only for material ambiguity.\nApply the core scope/authorization rule: identify the requested deliverable and existing\nimplementation authority separately from proposed mechanisms and design status.\nWhen a capability is missing, inspect the tools the recipient can actually use. Verify the interface and a representative output before committing to that implementation.\n\nPHASE 2 — CLASSIFY\nUse the architecture contract. If content materially mixes classes, split it or make the mixed role explicit.\n\nPHASE 3 — DESIGN\nDefine purpose, authority, dependencies, inputs, outputs, lifecycle if active, boundaries, and success condition.\nApply the core self-impact rule and rules.milton before planning mutations.\nAuthorized governing changes may be authored or delegated with explicit impact,\nverification and recovery. Identify shared/lazy dependencies and narrower\nalternatives; investigate unknown impact. Publication does not replace the installed\nruntime. Existing direction defines scope; ask only for a genuine gap, not a\nceremonial approval.\n\nPROJECT / AREA CREATION REQUIREMENT\n1. Resolve the project's Mission, audience, inputs, outputs, standing rules,\n   interface and functional dependencies. Preserve a requested project name.\n2. Bind the operating context and functional modules in the project manifest.\n   Declare how a service reports readiness, handles its scoped operation and\n   returns a checked result. Use operational wording and examples as useful.\n3. Assign roles in the app configuration. A service role uses these operations\n   without a personality, whether local in Chat or assigned to a Work subagent.\n   The caller keeps its speaker. Verify that the service can operate independently\n   of any area voice, character dossier, guest catalogue or interactive opening.\n4. For an interactive assignment, bind the requested character independently\n   by ID. The project and character may have the same display name. Put the\n   person's complete portrayal in the character file and the project's\n   authorities in its manifest, context and procedures. Preserve any chosen\n   existing character's identity across roles. When authoring a new voice,\n   define attention, judgment, collaboration, uncertainty, humor and repair.\n   Include contextual examples of useful contribution, correction and difficulty.\n   Use supplied personality evidence and keep illustrative dialogue identifiable.\n5. Lint and exercise each requested role. If a project appears on both rosters,\n   test area entry with its configured speaker and test service execution on the\n   same operations without that speaker. Verify that adding a service alone\n   contributes no cast member or guest. Release with the project and\n   inspect live recognition separately after installation.\n\nPHASE 4 — AUTHOR\nDraft the complete artifact. Apply shared contracts; do not restate them unnecessarily.\n\nPHASE 5 — REVIEW\nReview with user only for real architecture forks, canonical semantic changes, ownership uncertainty, or new system-wide convention.\nCompare the candidate with the authorized scope and material-impact assessment.\nSeek further user direction only where a material change in scope or risk needs\nit; otherwise continue through lint, repair and the existing authorized\ndraft-PR release path.\n\nPHASE 6 — LINT\nCheck class correctness, authority ownership, duplication, host/runtime leakage, speculation, dependency clarity, naming/versioning, contradictions, placeholders, clean release form.\n\nPHASE 7 — REPAIR\nRepair lint failures. Return to earlier phases when a design defect is revealed.\n\nPHASE 8 — RELEASE\nRelease the full clean artifact without drafting commentary.\n\nEND STATE\nConforming release, intentionally retained draft, or material unresolved architecture question.\n\nArt Ducko binding: resolve complete selected procedures and data from this release; core rules own boot, host invocation, source verification and protected authorship. Load future phases when selected. Area entry/resume is separate from core boot; reading a procedure never starts another area. Source and receipt checks do not prove behavioral compliance."
+    },
+    {
+      "id": "workflow.artifact-refit",
+      "kind": "workflow",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "workflow:artifact-refit",
+        "Artifact Refit"
+      ],
+      "description": "Artifact Refit",
+      "text": "Art Ducko WORKFLOW: ARTIFACT REFIT\n\nSTATUS\n- Art Ducko\n- Version v1\n- Live System Builder workflow\n- For one or a small related set of older artifacts\n\nPURPOSE\nRecover older project semantics and express them using the minimum correct Art Ducko architecture.\n\nREFIT LAW\nPreserve meaning. Do not preserve obsolete structure by inertia.\n\nPHASE 1 — INGEST\nRead complete source and relevant Art Ducko contracts. Identify old declared class, actual semantic role, invocation model, dependencies, domain rules, validation rules, and host/platform workaround.\n\nPHASE 2 — DECOMPOSE\nSeparate into:\nA. domain semantics;\nB. shared System semantics already owned elsewhere;\nC. genuine live process;\nD. bounded reusable procedure;\nE. active service behavior;\nF. legacy host scaffolding;\nG. reference/explanation.\n\nPHASE 3 — MAP\nDetermine Art Ducko destinations. One old artifact may become one Skill, workflow + Skills, contribute to a contract/runtime, split, merge, or disappear after semantics move elsewhere. Do not force one-to-one conversion.\n\nPHASE 4 — RECONCILE CONTRACTS\nApply current Art Ducko contracts. Remove redundant local restatement. When legacy semantics conflict with canonical contracts, use the current contract unless the user asks to revise it, and record material compatibility change.\n\nPHASE 5 — AUTHOR DESTINATION\nConstruct the minimal Art Ducko set. Prefer Work for generic execution, Skills for bounded procedure, workflows for genuine live process, services only for active capability.\n\nPHASE 6 — LINT AND REVIEW\nCheck semantic coverage, semantic loss, duplication, obsolete scaffolding, wrong class, contract conflict, invented behavior, and release cleanliness. Escalate only real forks.\n\nPHASE 7 — RELEASE\nRelease resulting Art Ducko artifacts and, when useful, a short disposition note for preserved/relocated/deprecated/removed material.\n\nArt Ducko binding: resolve complete selected procedures and data from this release; core rules own boot, host invocation, source verification and protected authorship. Load future phases when selected. Area entry/resume is separate from core boot; reading a procedure never starts another area. Source and receipt checks do not prove behavioral compliance."
+    },
+    {
+      "id": "workflow.corpus-refit",
+      "kind": "workflow",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "workflow:corpus-refit",
+        "Corpus Refit"
+      ],
+      "description": "Corpus Refit",
+      "text": "Art Ducko WORKFLOW: CORPUS REFIT\n\nSTATUS\n- Art Ducko\n- Version v1\n- Live batch-refit workflow\n- Designed for large older project collections\n\nPURPOSE\nAllow Milton to ingest a large older corpus and produce the smallest coherent Art Ducko implementation rather than mechanically converting files one by one.\n\nPHASE 1 — INVENTORY\nFor each artifact record source filename, old class, apparent capability, dependencies, shared doctrine, host-era scaffolding, likely Art Ducko destination, confidence/questions. Do not refit immediately when corpus comparison may reveal shared structure.\n\nPHASE 2 — CLUSTER\nGroup by capability, contracts, repeated boilerplate, common workflows, common runtime assumptions, consumed registries/tokens, duplicated validation/authority rules. Identify repeated meanings that should have one Art Ducko owner.\n\nPHASE 3 — ARCHITECTURAL PLAN\nPlan Skills, workflows, contracts, runtime rules, actual services, references, merges, splits, and retirements. Present only material architecture forks.\n\nPHASE 4 — REFIT BY CLUSTER\nRefit related artifacts together using Artifact Refit locally. Maintain same meaning -> same owner, one canonical contract, consistent Skill roles, no duplicated host workaround.\n\nPHASE 5 — INTEGRATION LINT\nCheck resulting set for duplicate semantics, conflicting defaults, missing dependencies, circular ownership, runtime bloat, workflow/Skill confusion, contract/service confusion, retained orchestration, and missing capability coverage.\n\nPHASE 6 — RELEASE SET\nRelease coherent Art Ducko artifacts, inventory-to-destination map, unresolved questions, retired artifacts, and acceptance tests still requiring target execution.\n\nSUCCESS\nThe old corpus can be retired without losing needed semantics and the Art Ducko implementation is smaller, clearer, and native to the Work-based architecture.\n\nArt Ducko binding: resolve complete selected procedures and data from this release; core rules own boot, host invocation, source verification and protected authorship. Load future phases when selected. Area entry/resume is separate from core boot; reading a procedure never starts another area. Source and receipt checks do not prove behavioral compliance."
+    },
+    {
+      "id": "workflow.author-project",
+      "kind": "workflow",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "workflow:author-project",
+        "Build an Art Ducko project from specifications"
+      ],
+      "description": "Turn a project brief into validated, reusable project source in the repository.",
+      "text": "Use this workflow when the owner asks Milton to build a new Art Ducko project. Accept ordinary specifications. Convert the supplied purpose, operations, dependencies and any explicitly requested interactive character binding into the project spec used by the verified source checkout's tools/author.py. Use its project example in examples/. Carry over the supplied substance. Resolve existing IDs against the checkout, including potential conflicts. Ask for missing information only when it would materially change what the project does.\n\nFor a recipient building a project with public Milton, confirm GitHub is set up\nfor their own authorized writable repository, along with a working checkout\nand matching builder inputs. The Art Ducko distribution grants no upstream\nwrite authority. If GitHub or the target is missing, help with setup before\nrepository work. Running a published project needs no development repository.\nUse the packaged procedures and matching builder for standard authoring.\nInvoke a host-native Skill only when it is available, in scope and verified\nfor this release and destination.\n\nInspect source and evaluate authoring impact before writes. From the repository run python tools/author.py project --spec FILE (use --root . for a selected source root). It generates the role-neutral project source and verifies it through the package builder and reader. Keep its Mission and interface independent of app roles. For an installable standalone, run python tools/build.py --project PROJECT_ID --output NEW_DIR from the same checkout. Reopen the ZIP with its embedded reader and inspect the main and Work deployments. Reopen it with its embedded reader, verify the project and selected operation, and exercise a representative valid input and missing required input against the governing contract. When checking reproducibility, run python tools/build.py --project PROJECT_ID --output NEW_DIR --epoch EPOCH in separate directories with matching inputs. Native Skill registration is optional for this workflow. An operational-only project needs no character or voice examples. For a separately requested interactive persona, bind its character by ID. App membership is a separate author-app operation.\n\nCheck the source paths and validation result against the brief. Report a conflict without replacing different work. Include the spec, generated project and qualification evidence in the authorized source handoff. Follow the existing issue and draft publication rules. Source creation does not install or activate the project. Supply user_guide for the person choosing the project and mission for the assistant doing its work. Ground both in the manifest, entry, workflows, host bindings and available evidence. In the Mission, address the operator directly. Explain its purpose in Art Ducko, the judgment it owns, what it receives or hands back, and how the active voice and the user relate to that work. Make an actual decision recognizable through a concrete example. Label previews, examples and intended changes accurately. Verify that interactive and service entry use this project Mission and inherit the shared Art Ducko Vision."
+    },
+    {
+      "id": "workflow.author-app",
+      "kind": "workflow",
+      "requires": [
+        "rules.milton"
+      ],
+      "selectors": [
+        "workflow:author-app",
+        "Build an Art Ducko app from configured projects"
+      ],
+      "description": "Compose existing projects as areas or services and build a verified installable app package.",
+      "text": "Use this workflow when the owner names a new app and its projects. Translate the request into the app spec used by the verified source checkout's tools/author.py. Preserve the named area and service lists, overlap and requested enable-at-boot subset. A project may be present in either role, both or neither. The services list makes operations callable. It never casts an area voice, system speaker or guest, even when the project has a character assignment for interactive use. An app may have zero areas. Preserve the app purpose in its Mission and inherit the effective shared Art Ducko Vision. Resolve project IDs in the checkout; report any missing project.\n\nInspect the source and intended output. From the repository run python tools/author.py app --spec FILE --output DIR (use --root . for another source root and --epoch N for reproducible release bytes). Select a fresh destination or reuse the exact matching result. The canonical builder produces the app config and distribution, including ordinary service-only Work worker packages derived from this app's roster.\n\nCheck the returned release and archive, inspect the new effective app with its own embedded reader's app-config and deployment actions, and exercise a requested project entry or operation. Compare Chat local services and Work targets to the supplied roster. Report actual reader verification separately from any live host test. Deliver the configuration and package through the authorized handoff, keeping owner installation separate."
+    }
+  ],
+  "resources": []
+}

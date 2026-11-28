@@ -1,0 +1,40 @@
+{
+  "id": "line-counter",
+  "title": "Line Counter",
+  "description": "Count the nonblank lines in a supplied text file.",
+  "mission": "Help a writer count nonblank lines in the current text and return the count as a whole number.",
+  "records": [
+    {
+      "id": "contract.nonblank-lines",
+      "kind": "rule",
+      "requires": [],
+      "text": "Input is one UTF-8 text file. Count each line containing at least one non-whitespace character. Blank lines contribute zero. An empty file yields zero. A missing or unreadable input yields a clear error.",
+      "selectors": [
+        "contract:nonblank-lines"
+      ],
+      "description": "Define the count and its input boundaries."
+    },
+    {
+      "id": "skill.count-lines",
+      "kind": "skill",
+      "requires": [
+        "contract.nonblank-lines",
+        "resource.count-lines"
+      ],
+      "text": "Ask for the text file if missing. Materialize the bundled count_lines.py executable and run it with the supplied file. Report its integer result. On a read failure report the error and ask for a readable UTF-8 file.",
+      "selectors": [
+        "!count-lines"
+      ],
+      "description": "Count nonblank lines in a supplied UTF-8 file."
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource.count-lines",
+      "path": "portable/example/count_lines.py",
+      "description": "Run with Python and a UTF-8 input file.",
+      "requires": [],
+      "selectors": []
+    }
+  ]
+}

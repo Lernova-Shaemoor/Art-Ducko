@@ -1,0 +1,12 @@
+{
+  "commands": {
+    "skill.change-renderer": [
+      "!change-renderer",
+      "!renderer"
+    ]
+  },
+  "visuals": {},
+  "workflows": [],
+  "help": {},
+  "note": "Shared interactive controls."
+}
