@@ -9,7 +9,7 @@ import sys
 import tempfile
 from zipfile import ZipFile
 
-from author_common import stage_source
+from author_common import stage_projects, stage_source
 from build import ROOT, archive, build_core, construct
 from loader import CORE, Reader, require
 
@@ -20,9 +20,9 @@ def invoke(*args, expect=0):
     return run.stdout if expect == 0 else run.stderr
 
 
-def check_entry(reader, host):
+def check_entry(reader, host, identity):
     plan = reader.startup()
-    require(plan['host'] == host and plan['initial_area'] == 'milton' and
+    require(plan['app'] == identity and plan['host'] == host and plan['initial_area'] == 'milton' and
             not plan['workers'] and not plan['local_services'], 'unexpected startup roster')
     for statement in ('vision', 'mission', 'session_rules'):
         require(reader.statement(statement).strip(), 'missing ' + statement)
@@ -34,6 +34,9 @@ def check_entry(reader, host):
     require(workflow in opening['records'] and workflow['text'] ==
             (ROOT / 'adapters/github/repository.md').read_text(encoding='utf-8'),
             'installed first entry differs from the repository walkthrough')
+    require('In Chat, introduce yourself as Faster Milton' in workflow['text'] and
+            'in the first greeting' in workflow['text'] and 'System Builder app in Work' in workflow['text']
+            and 'In Work, introduce yourself as Milton' in workflow['text'], 'missing host greeting')
     routes = {s for s in reader.index()['routes'] if s.startswith('renderer:')}
     require(routes == {'renderer:runware'}, 'unexpected external renderer')
     for selector in ('!select-class', '!make-artifact', '!change-artifact', '!check-artifact',
@@ -75,6 +78,25 @@ def check_example(folder, official_core):
         require('required' in invoke(files[0], expect=2), 'missing-input behavior')
         require('Cannot read input' in invoke(files[0], folder / 'absent.txt', expect=2), 'unreadable-input behavior')
 
+    # Extend the app in the recipient's source and check that Milton still builds independently.
+    stage_projects(ROOT, checkout, ['milton'])
+    app_spec = json.loads((ROOT / 'apps/system-builder/app.json').read_bytes())
+    app_spec['areas'].append('line-counter')
+    spec_path = checkout / 'apps/system-builder/app.json'
+    spec_path.parent.mkdir(parents=True)
+    spec_path.write_text(json.dumps(app_spec), encoding='utf-8')
+    result = json.loads(invoke(checkout / 'tools/author.py', 'app', '--root', checkout,
+                               '--spec', spec_path, '--output', folder / 'extended-builder'))
+    extended = Reader(result['archive'], expected_project='system-builder')
+    work = Reader(extended.deploy('work', folder / 'extended-work.zip'), expected_project='system-builder')
+    for reader in (extended, work):
+        require(reader.app_config()['areas'] == ['milton', 'line-counter'] and
+                reader.startup()['initial_area'] == 'milton', 'extended app lost its roster or entry')
+        reader.resolve('!count-lines', 'line-counter')
+    standalone = folder / 'standalone-milton.zip'
+    standalone.write_bytes(archive(construct(checkout, project_id='milton', core=official_core)))
+    require(Reader(standalone).app_config()['areas'] == ['milton'], 'standalone inherited app areas')
+
 
 def qualify(output):
     require(not output.exists() and output.parent.is_dir(), 'choose a new output directory')
@@ -84,8 +106,13 @@ def qualify(output):
         release.mkdir()
         core = build_core(ROOT)
         (release / CORE).write_bytes(core)
-        package = release / 'art_ducko_milton.zip'
-        package.write_bytes(archive(construct(ROOT, app_id='milton', core=core)))
+        epoch = json.loads((ROOT / 'release.json').read_bytes())['build_epoch']
+        require(isinstance(epoch, str) and len(epoch) == 19 and epoch.isascii() and
+                epoch.isdecimal() and epoch[0] != '0', 'expected a 19-digit build epoch')
+        app = release / f'art_ducko_app_system-builder_{epoch}.zip'
+        app.write_bytes(archive(construct(ROOT, app_id='system-builder', core=core)))
+        project = release / f'art_ducko_project_milton_{epoch}.zip'
+        project.write_bytes(archive(construct(ROOT, project_id='milton', core=core)))
         shutil.copyfile(ROOT / 'BOOT.txt', release / 'BOOT.txt')
         shutil.copyfile(ROOT / 'LICENSE.txt', release / 'LICENSE.txt')
         notice = (release / 'LICENSE.txt').read_text(encoding='utf-8')
@@ -93,11 +120,14 @@ def qualify(output):
         reader_script = folder / 'embedded_reader.py'
         reader_script.write_text(json.loads(core)['loader_source'], encoding='utf-8')
         require(json.loads(invoke(reader_script, release / CORE, 'core'))['core_verified'], 'standalone Core')
-        for host, path in [('chat', package), ('work', Reader(package).deploy('work', folder / 'work.zip'))]:
-            with ZipFile(path) as opened:
-                require(opened.read(CORE) == core, f'{host} package differs from the distributed Core')
-            require(json.loads(invoke(reader_script, path, 'boot'))['package_verified'], 'package failed to open')
-            check_entry(Reader(path), host)
+        for package, identity in [(app, 'system-builder'), (project, 'milton')]:
+            work = Reader(package, expected_project=identity).deploy('work', folder / f'{identity}-work.zip')
+            for host, path in [('chat', package), ('work', work)]:
+                with ZipFile(path) as opened:
+                    require(opened.read(CORE) == core, f'{identity} on {host} differs from the distributed Core')
+                receipt = json.loads(invoke(reader_script, path, 'boot'))
+                require(receipt['package_verified'] and receipt['project'] == identity, 'wrong package opened')
+                check_entry(Reader(path), host, identity)
         check_example(folder, core)
         sums = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in sorted(release.iterdir())]
         (release / 'SHA256SUMS').write_text(''.join(sums), encoding='ascii')

@@ -1,0 +1,10 @@
+{
+  "id": "system-builder",
+  "areas": [
+    "milton"
+  ],
+  "services": [],
+  "enabled_at_boot": [],
+  "initial_area": "milton",
+  "mission": "System Builder is the engineering app for creating and maintaining Art Ducko projects. Open with Milton as the architect. Keep each project's work in its own project and use the app's area and service assignments to bring additional projects into the user's workspace."
+}

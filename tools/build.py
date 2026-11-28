@@ -111,7 +111,7 @@ def command_metadata(record):
 def validated_roster(app):
     require(type(app) is dict and 'areas' in app and set(app) <= {'id', 'areas', 'services', 'enabled_at_boot'},
             'invalid app composition')
-    app.setdefault('id', 'milton')
+    app.setdefault('id', 'system-builder')
     require(type(app['id']) is str and re.fullmatch(APP_ID, app['id']), 'invalid app id')
     for role in ('areas', 'services'):
         ids = app.setdefault(role, [])
@@ -127,7 +127,7 @@ def repository_spec(root, app_id=None):
     """A staged compiler source can supply its already materialized composition."""
     if app_id is None and not (root / 'apps').is_dir():
         return None
-    app_id = 'milton' if app_id is None else app_id
+    app_id = 'system-builder' if app_id is None else app_id
     require(isinstance(app_id, str) and re.fullmatch(APP_ID, app_id), 'invalid app id')
     path = f'apps/{app_id}/app.json'
     spec = parse(source(root, path).read_bytes())
@@ -1039,7 +1039,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     target = parser.add_mutually_exclusive_group()
     target.add_argument('--project', help='compile one project directly from its manifest')
-    target.add_argument('--app', help='canonical app ID (default: milton)')
+    target.add_argument('--app', help='canonical app ID (default: system-builder)')
     parser.add_argument('--core-only', action='store_true', help='build the standalone architecture core')
     parser.add_argument('--core-file', type=Path, help='embed this prebuilt architecture core')
     parser.add_argument('--output', type=Path, help='app release directory, or art_ducko_core.json for --core-only')

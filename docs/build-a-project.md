@@ -1,6 +1,6 @@
 # Build a line counter
 
-Start from the source ZIP or a checkout at the same release tag as Milton. For a Milton-assisted build, give him the link to your own GitHub copy or ask him to help you make one. After he connects it, ask him to build and run the example. He prepares the execution workspace. The following commands also work directly from the root of the source on Linux with Python 3.11 or newer.
+Start from the source ZIP or a checkout at the same release tag as Milton. For a Milton-assisted build, open the System Builder app ZIP in Work and give him the link to your own GitHub copy or ask him to help you make one. After he connects it, ask him to build and run the example. He prepares the execution workspace. The following commands also work directly from the root of the source on Linux with Python 3.11 or newer.
 
 ```sh
 python3 tools/author.py project --spec examples/line-counter.json
@@ -23,4 +23,4 @@ To share your project for free, give the recipient your project ZIP and the matc
 
 [Read the preview terms](../LICENSE.txt)
 
-To run the release checks and prepare the downloadable files, use `python3 tools/qualify.py --output /path/to/new-directory`. It builds both delivered entries, checks the embedded readers, builds the example in an isolated copy and executes the materialized resource on valid and missing inputs.
+To run the release checks and prepare the downloadable files, use `python3 tools/qualify.py --output /path/to/new-directory`. It opens both downloads on Chat and Work, exercises the example in an isolated copy, and checks that an extended System Builder can open the example alongside Milton.

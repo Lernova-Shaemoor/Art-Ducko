@@ -2,14 +2,25 @@
 
 # Art Ducko
 
-Art Ducko packages an assistant’s instructions, tools and project files so someone else can open the project and use it. Its Core reads and verifies a release. Milton, the System Builder, helps you turn a brief into a project of your own.
+Art Ducko packages an assistant’s instructions, tools and project files so someone else can open the project and use it. Its Core reads and verifies a release. Milton is the architecture project. System Builder is the app that opens with Milton and can bring additional projects into the same workspace.
 
 This repository publishes Art Ducko releases and their matching builder source.
 
-## Run Milton
+## Choose a download
 
-1. Open **Releases** on this repository’s home page. From the latest preview, download `BOOT.txt` and `art_ducko_milton.zip` under **Assets**.
-2. Give a fresh session the ZIP and put the contents of `BOOT.txt` in its project instructions. Use a host that can read the complete ZIP and execute its Python reader.
+**Start with the System Builder app.** You can talk through an idea there, then build it with Milton in the same workspace. Work is the recommended host for building. The release also includes Milton as a standalone project for anyone who specifically wants that form.
+
+| What you want to do | ZIP to download |
+| --- | --- |
+| Chat with Milton or build projects in an extensible workspace | `art_ducko_app_system-builder_<epoch>.zip` |
+| Open Milton as one standalone project | `art_ducko_project_milton_<epoch>.zip` |
+
+The 19 digits in place of `<epoch>` identify the release build in Unix nanoseconds. Choose one ZIP. Both start with Milton. System Builder has its own app manifest where you can add projects as areas or services in your copy of the source.
+
+## Start a build in Work
+
+1. Open **Releases** on this repository’s home page. From the same release, download `BOOT.txt` and the **System Builder app** ZIP under **Assets**.
+2. Give a fresh Work project the unopened ZIP and put the contents of `BOOT.txt` in its project instructions. Use a host that can read the complete ZIP and execute its Python reader.
 3. Send a first message. Milton introduces himself and helps connect your GitHub copy of Art Ducko. To explore first, try “Show me the skills available for building a project.” To build one, try “Help me make a project that counts nonblank lines in a poem.”
 
 Opening a published project requires no repository or external account. To have Milton build and maintain one for you, give him the link to **your own GitHub copy of Art Ducko**. If you need a copy or help connecting it, say so. Milton walks you through first-time setup and uses the same repository when you return. The builder uses Python 3.11 or newer on Linux. The host guide explains the two package entries, optional image providers and what to do if a capability is missing.
@@ -34,4 +45,4 @@ To report a problem, open an issue with the release version, what you tried and 
 
 ## First edition
 
-This edition includes the standalone Core, Milton, the matching source builder and a repeatable Line Counter example. Each release includes the boot text, Core, Milton ZIP, preview terms and SHA-256 checksums. The source archive for that release tag supplies the builder.
+This edition includes the standalone Core, Milton, the matching source builder and a repeatable Line Counter example. Each release includes the boot text, Core, standalone Milton project ZIP, System Builder app ZIP, preview terms and SHA-256 checksums. The source archive for that release tag supplies the builder.
