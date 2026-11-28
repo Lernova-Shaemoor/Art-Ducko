@@ -27,7 +27,13 @@ def check_entry(reader, host):
     for statement in ('vision', 'mission', 'session_rules'):
         require(reader.statement(statement).strip(), 'missing ' + statement)
     require(reader.voice('default', 'milton')['voice'] == 'Milton', 'missing Milton voice')
-    reader.activate('milton')
+    opening = reader.activate('milton')
+    selector = 'workflow:connect-repository'
+    require(opening['opening'] == [selector], 'repository setup is missing from first entry')
+    workflow = reader.resolve(selector, 'milton')['records'][0]
+    require(workflow in opening['records'] and workflow['text'] ==
+            (ROOT / 'adapters/github/repository.md').read_text(encoding='utf-8'),
+            'installed first entry differs from the repository walkthrough')
     routes = {s for s in reader.index()['routes'] if s.startswith('renderer:')}
     require(routes == {'renderer:runware'}, 'unexpected external renderer')
     for selector in ('!select-class', '!make-artifact', '!change-artifact', '!check-artifact',
@@ -54,6 +60,8 @@ def check_example(folder, official_core):
         reader = Reader(package)
         require(reader.startup()['initial_area'] == 'line-counter', 'wrong sample entry')
         require(reader.voice('default', 'line-counter')['voice'] == 'Art Ducko', 'wrong neutral voice')
+        require('workflow:connect-repository' not in reader.activate('line-counter')['opening'],
+                'sample inherited Milton repository setup')
         reader.resolve('!renderer', 'line-counter')
         selected = reader.resolve('!count-lines', 'line-counter')
         require({r['id'] for r in selected['records']} ==

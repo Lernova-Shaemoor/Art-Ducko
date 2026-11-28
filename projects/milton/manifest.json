@@ -12,6 +12,11 @@
     "architecture.authoring"
   ],
   "entry": "context.milton",
-  "opening": [],
-  "interface": "projects/milton/interface.json"
+  "opening": [
+    "workflow:connect-repository"
+  ],
+  "interface": "projects/milton/interface.json",
+  "activation": [
+    "workflow:connect-repository"
+  ]
 }

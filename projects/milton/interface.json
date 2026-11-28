@@ -22,7 +22,8 @@
     "workflow.artifact-refit",
     "workflow.corpus-refit",
     "workflow.author-project",
-    "workflow.author-app"
+    "workflow.author-app",
+    "workflow.connect-repository"
   ],
   "details": {}
 }

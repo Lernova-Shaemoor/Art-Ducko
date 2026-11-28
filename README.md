@@ -10,9 +10,9 @@ This repository publishes Art Ducko releases and their matching builder source.
 
 1. Open **Releases** on this repository’s home page. From the latest preview, download `BOOT.txt` and `art_ducko_milton.zip` under **Assets**.
 2. Give a fresh session the ZIP and put the contents of `BOOT.txt` in its project instructions. Use a host that can read the complete ZIP and execute its Python reader.
-3. Send a first message. After the **Art Ducko READY** banner and Milton’s greeting, try “Show me the skills available for building a project.” To build one, try “Help me make a project that counts nonblank lines in a poem.”
+3. Send a first message. Milton introduces himself and helps connect your GitHub copy of Art Ducko. To explore first, try “Show me the skills available for building a project.” To build one, try “Help me make a project that counts nonblank lines in a poem.”
 
-Opening a published project requires no repository or external account. To have Milton build and maintain one for you, connect GitHub to **your own writable repository**, give him its checkout and use the source from the same release. The builder uses Python 3.11 or newer on Linux. The host guide explains the two package entries, optional image providers and what to do if a capability is missing.
+Opening a published project requires no repository or external account. To have Milton build and maintain one for you, give him the link to **your own GitHub copy of Art Ducko**. If you need a copy or help connecting it, say so. Milton walks you through first-time setup and uses the same repository when you return. The builder uses Python 3.11 or newer on Linux. The host guide explains the two package entries, optional image providers and what to do if a capability is missing.
 
 [Host setup and troubleshooting](docs/hosts/setup.md) · [Build your first project](docs/build-a-project.md) · [Architecture](docs/architecture.md)
 
