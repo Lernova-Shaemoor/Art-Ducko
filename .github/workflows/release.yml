@@ -8,6 +8,8 @@ permissions:
 jobs:
   qualify:
     runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,20 +21,60 @@ jobs:
           name: art-ducko-release
           path: ${{ runner.temp }}/release/
           if-no-files-found: error
+      - name: Identify a requested release
+        id: version
+        run: |
+          message=$(git log -1 --format=%B)
+          request='^Publish (art-ducko-[a-z0-9]+([.-][a-z0-9]+)*)$'
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF" == refs/heads/main && "$message" =~ $request ]]; then
+            echo "tag=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          fi
   publish:
-    if: startsWith(github.ref, 'refs/tags/art-ducko-')
+    if: needs.qualify.outputs.release_tag != ''
     needs: qualify
     runs-on: ubuntu-latest
+    concurrency: publish-${{ needs.qualify.outputs.release_tag }}
     permissions:
       contents: write
+    env:
+      RELEASE_TAG: ${{ needs.qualify.outputs.release_tag }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: art-ducko-release
-          path: release
+          path: ${{ runner.temp }}/release
       - name: Publish qualified files
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          (cd release && sha256sum --check SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes release/*
+          set -euo pipefail
+          files="$RUNNER_TEMP/release"
+          (cd "$files" && sha256sum --check SHA256SUMS)
+
+          ref="refs/tags/$RELEASE_TAG"
+          remote_tag=$(git ls-remote --refs origin "$ref")
+          if [[ -z "$remote_tag" ]]; then
+            git push origin "HEAD:$ref"
+          fi
+          git fetch --no-tags origin "$ref"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$(git rev-parse HEAD)"
+
+          draft=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
+            jq -r --arg tag "$RELEASE_TAG" '.[] | select(.tag_name == $tag) | .draft')
+          if [[ -z "$draft" ]]; then
+            gh release create "$RELEASE_TAG" --draft --verify-tag --generate-notes
+            draft=true
+          fi
+          [[ "$draft" == true || "$draft" == false ]]
+          if [[ "$draft" == true ]]; then
+            gh release upload "$RELEASE_TAG" "$files"/* --clobber
+          fi
+          gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/published"
+          diff -qr "$files" "$RUNNER_TEMP/published"
+          if [[ "$draft" == true ]]; then
+            gh release edit "$RELEASE_TAG" --draft=false
+          fi
