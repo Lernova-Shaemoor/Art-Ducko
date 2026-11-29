@@ -48,15 +48,28 @@ def check_entry(reader, host, identity):
 def check_example(folder, official_core):
     checkout = folder / 'recipient'
     stage_source(ROOT, checkout)
-    for name in ('author.py', 'author_app.py', 'author_common.py', 'author_project.py'):
+    for name in ('author.py', 'author_app.py', 'author_common.py', 'author_project.py', 'recipient_actions.py'):
         shutil.copyfile(ROOT / 'tools' / name, checkout / 'tools' / name)
     (checkout / 'examples').mkdir()
     shutil.copyfile(ROOT / 'examples/line-counter.json', checkout / 'examples/line-counter.json')
     args = [checkout / 'tools/author.py', 'project', '--root', checkout, '--spec', checkout / 'examples/line-counter.json']
     require(json.loads(invoke(*args))['status'] in ('created', 'unchanged'), 'project creation failed')
     require(json.loads(invoke(*args))['status'] == 'unchanged', 'repeat authoring changed the project')
-    sample = folder / 'line-counter.zip'
-    sample.write_bytes(archive(construct(checkout, project_id='line-counter')))
+    actions = checkout / 'tools/recipient_actions.py'
+    template = Path('adapters/github/recipient-build.yml')
+    shutil.copyfile(ROOT / template, checkout / template)
+    workflow = invoke(actions, 'workflow', '1234567')
+    require("github.repository_id == '1234567'" in workflow and '__RECIPIENT_ID__' not in workflow and
+            'github.event.repository.default_branch' in workflow and 'contents: read' in workflow and
+            'recipient_actions.py targets' in workflow and 'recipient_actions.py package' in workflow and
+            'actions/upload-artifact@' in workflow, 'recipient workflow is not bound to the build and upload')
+    for invalid in ('', 'abc', '1468925489'):
+        require('verified numeric ID' in invoke(actions, 'workflow', invalid, expect=1), 'invalid destination accepted')
+    require(json.loads(invoke(actions, 'targets').removeprefix('targets=')) ==
+            {'include': [{'kind': 'project', 'id': 'line-counter'}]}, 'new project absent from Actions')
+    output = folder / 'project-artifact'
+    invoke(actions, 'package', 'project', 'line-counter', output)
+    sample, = output.glob('*.zip')
     for package in (sample, Reader(sample).deploy('work', folder / 'line-counter-work.zip')):
         with ZipFile(package) as opened:
             require(opened.read(CORE) == official_core, 'shared project changed the distributed Core or its notice')
@@ -87,7 +100,14 @@ def check_example(folder, official_core):
     spec_path.write_text(json.dumps(app_spec), encoding='utf-8')
     result = json.loads(invoke(checkout / 'tools/author.py', 'app', '--root', checkout,
                                '--spec', spec_path, '--output', folder / 'extended-builder'))
-    extended = Reader(result['archive'], expected_project='system-builder')
+    targets = json.loads(invoke(actions, 'targets').removeprefix('targets='))['include']
+    require({'kind': 'app', 'id': 'system-builder'} in targets and
+            {'kind': 'project', 'id': 'line-counter'} in targets, 'Actions lost a declared target')
+    app_output = folder / 'app-artifact'
+    invoke(actions, 'package', 'app', 'system-builder', app_output)
+    app_archive, = app_output.glob('*.zip')
+    extended = Reader(app_archive, expected_project='system-builder')
+    require(extended.release == Reader(result['archive']).release, 'Actions built a different roster')
     work = Reader(extended.deploy('work', folder / 'extended-work.zip'), expected_project='system-builder')
     for reader in (extended, work):
         require(reader.app_config()['areas'] == ['milton', 'line-counter'] and
