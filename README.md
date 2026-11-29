@@ -23,9 +23,11 @@ The 19 digits in place of `<epoch>` identify the release build in Unix nanosecon
 2. Give a fresh Work project the unopened ZIP and put the contents of `BOOT.txt` in its project instructions. Use a host that can read the complete ZIP and execute its Python reader.
 3. Send a first message. Milton introduces himself and helps connect your GitHub copy of Art Ducko. To explore first, try “Show me the skills available for building a project.” To build one, try “Help me make a project that counts nonblank lines in a poem.”
 
-Opening a published project requires no repository or external account. To have Milton build and maintain one for you, give him the link to **your own GitHub copy of Art Ducko**. If you need a copy or help connecting it, say so. Once your empty repository is connected, Milton copies the matching tagged source into it, verifies the full tree and tells you the commit. He opens a setup PR that sets the build workflow to your repository’s GitHub ID. After you merge it, GitHub Actions builds your project ZIPs. Milton links the artifact from the run for your merged commit and reuses that repository when you return. The builder uses Python 3.11 or newer on Linux. The host guide explains the two package entries, optional image providers and what to do if a capability is missing.
+Opening a published project requires no repository or external account. To have Milton build and maintain one for you, send Milton the link to **the GitHub repository you want to build in** when he asks. An empty repository works. If GitHub access needs fixing, tell him when it’s fixed and he’ll continue. Once your empty repository is connected, Milton copies the matching tagged source into it, verifies the full tree and tells you the commit. The copy runs the same release builder as this distribution. Milton checks the release in your repository against the original downloads and sends you its link. Later issues, pull requests and releases for your projects belong in your copy. After you merge a project, its ZIP appears in your repository’s Releases. The builder uses Python 3.11 or newer on Linux. The host guide explains the two package entries, optional image providers and what to do if a capability is missing.
 
 [Host setup and troubleshooting](docs/hosts/setup.md) · [Build your first project](docs/build-a-project.md) · [Architecture](docs/architecture.md)
+
+To build the same downloads from the repository root, run `python tools/build_release.py --output downloads` with a fresh output folder. The included workflow runs that command and publishes the resulting files to this repository’s Releases page.
 
 ## Sharing a project
 
@@ -41,7 +43,7 @@ The original 1,254 × 1,254 PNG is in the brand assets folder. Keep the proporti
 
 ## Reporting problems
 
-To report a problem, open an issue with the release version, what you tried and what happened. Report security concerns privately to the repository owner.
+For a problem with your copy, open an issue in your own repository and include the release version, what you tried and what happened. Report security concerns privately to the repository owner.
 
 ## First edition
 

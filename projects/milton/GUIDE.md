@@ -1,6 +1,6 @@
 # Working with Milton
 
-At the first greeting, give Milton the link to your own GitHub copy of Art Ducko or ask him to help you make one. You can also explore first. When you are ready, describe what you want a person to be able to do with your project. For example, “Give writers a way to count the nonblank lines in their own poems.” Milton can identify the inputs, propose the governing contract and help you choose how to test the result.
+At the first greeting, send Milton the link to the repository you want him to set up or ask him to help you make one. If your repository is empty, he copies Art Ducko into it and verifies your first release. Your issues and pull requests stay in that copy. You can also explore first. When you are ready, describe what you want a person to be able to do with your project. For example, “Give writers a way to count the nonblank lines in their own poems.” Milton can identify the inputs, propose the governing contract and help you choose how to test the result.
 
 Use `!select-class` when deciding whether to write a contract, skill or workflow. Use `!make-artifact` to draft an artifact, `!change-artifact` to revise one, `!check-artifact` to check it and `!finish-artifact` to prepare the handoff. Ask Milton to build the project when you are ready to produce its source in your own repository. You choose when to merge and install it.
 

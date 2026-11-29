@@ -14,12 +14,12 @@ The host needs file access and Python execution. The reader handles a ZIP or its
 
 ## First time with Milton
 
-Tell Milton “Help me set it up.”
+Reply to Milton’s setup question with the link to the GitHub repository you want to build in. An empty repository works. If you need one, tell him.
 
 1. If you already have a repository, skip to step 2. To create a private one, [open the prefilled GitHub form](https://github.com/new?name=Art-Ducko&visibility=private), leave the initialization options empty and select **Create repository**. You can change the name or visibility before creating it.
-2. Send Milton your repository link. If your GitHub connection uses **Only select repositories**, add this repository to the existing selection and save.
+2. Send Milton your repository link. If your GitHub connection uses **Only select repositories**, add this repository to the existing selection and save. Tell Milton when access is fixed. He’ll pick up where he stopped.
 3. Milton copies the matching Art Ducko source into your empty repository and verifies it, including the logo and workflow files. He gives you the verified commit.
-4. Milton opens a setup PR that binds the build workflow to your repository’s GitHub ID. Merge it when you are ready. Actions builds the standalone ZIPs from your merged source. Milton checks that run and links your artifact. He reuses the setup on later visits.
+4. Your copy runs the included release workflow. Milton verifies the published files against the original and sends you the link to **Releases** in your repository. If Actions is disabled, he tells you what to enable and resumes the check. Your project issues and pull requests stay in your repository.
 
 Prefer to make the copy in your browser? For a **new** destination, open [GitHub Importer](https://github.com/new/import) and paste the following into the old repository’s clone URL field.
 

@@ -1,4 +1,4 @@
-"""Render a recipient workflow and build its declared targets on GitHub Actions."""
+"""Inspect the shared workflow or build a single target for existing callers."""
 import argparse
 import json
 from pathlib import Path
@@ -10,12 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def workflow(repository_id):
-    if not re.fullmatch(r'[1-9][0-9]*', repository_id) or repository_id == '1468925489':
-        raise ValueError('Supply the verified numeric ID of the recipient repository')
-    source = (ROOT / 'adapters/github/recipient-build.yml').read_text(encoding='utf-8')
-    if source.count('__RECIPIENT_ID__') != 1:
-        raise ValueError('Expected one recipient repository ID binding')
-    return source.replace('__RECIPIENT_ID__', repository_id)
+    # Older callers can still request the workflow. Every repository uses the same bytes.
+    if not re.fullmatch(r'[1-9][0-9]*', repository_id):
+        raise ValueError('Supply the verified numeric ID of the repository')
+    return (ROOT / '.github/workflows/release.yml').read_text(encoding='utf-8')
 
 
 def targets():

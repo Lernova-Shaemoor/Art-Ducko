@@ -1,6 +1,5 @@
 """Build the Core and Milton from this source and exercise their installed entries."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -10,7 +9,8 @@ import tempfile
 from zipfile import ZipFile
 
 from author_common import stage_projects, stage_source
-from build import ROOT, archive, build_core, construct
+from build import ROOT, archive, construct
+from build_release import build_release
 from loader import CORE, Reader, require
 
 
@@ -56,15 +56,6 @@ def check_example(folder, official_core):
     require(json.loads(invoke(*args))['status'] in ('created', 'unchanged'), 'project creation failed')
     require(json.loads(invoke(*args))['status'] == 'unchanged', 'repeat authoring changed the project')
     actions = checkout / 'tools/recipient_actions.py'
-    template = Path('adapters/github/recipient-build.yml')
-    shutil.copyfile(ROOT / template, checkout / template)
-    workflow = invoke(actions, 'workflow', '1234567')
-    require("github.repository_id == '1234567'" in workflow and '__RECIPIENT_ID__' not in workflow and
-            'github.event.repository.default_branch' in workflow and 'contents: read' in workflow and
-            'recipient_actions.py targets' in workflow and 'recipient_actions.py package' in workflow and
-            'actions/upload-artifact@' in workflow, 'recipient workflow is not bound to the build and upload')
-    for invalid in ('', 'abc', '1468925489'):
-        require('verified numeric ID' in invoke(actions, 'workflow', invalid, expect=1), 'invalid destination accepted')
     require(json.loads(invoke(actions, 'targets').removeprefix('targets=')) ==
             {'include': [{'kind': 'project', 'id': 'line-counter'}]}, 'new project absent from Actions')
     output = folder / 'project-artifact'
@@ -113,28 +104,28 @@ def check_example(folder, official_core):
         require(reader.app_config()['areas'] == ['milton', 'line-counter'] and
                 reader.startup()['initial_area'] == 'milton', 'extended app lost its roster or entry')
         reader.resolve('!count-lines', 'line-counter')
+    # Build a whole release in an independent recipient checkout with a new project.
+    for name in ('BOOT.txt', 'release.json'):
+        shutil.copyfile(ROOT / name, checkout / name)
+    downloads = folder / 'recipient-release'
+    build_release(checkout, downloads)
+    epoch = json.loads((checkout / 'release.json').read_bytes())['build_epoch']
+    expected = downloads / f'art_ducko_project_line-counter_{epoch}.zip'
+    require(Reader(expected).release == Reader(sample).release, 'recipient release omitted the authored project')
+    packaged_app = downloads / f'art_ducko_app_system-builder_{epoch}.zip'
+    require(Reader(packaged_app).release == extended.release, 'recipient release omitted the changed app')
     standalone = folder / 'standalone-milton.zip'
     standalone.write_bytes(archive(construct(checkout, project_id='milton', core=official_core)))
     require(Reader(standalone).app_config()['areas'] == ['milton'], 'standalone inherited app areas')
 
 
-def qualify(output):
-    require(not output.exists() and output.parent.is_dir(), 'choose a new output directory')
-    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+def check_release(release):
+    core = (release / CORE).read_bytes()
+    epoch = json.loads((ROOT / 'release.json').read_bytes())['build_epoch']
+    app = release / f'art_ducko_app_system-builder_{epoch}.zip'
+    project = release / f'art_ducko_project_milton_{epoch}.zip'
+    with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        release = folder / 'release'
-        release.mkdir()
-        core = build_core(ROOT)
-        (release / CORE).write_bytes(core)
-        epoch = json.loads((ROOT / 'release.json').read_bytes())['build_epoch']
-        require(isinstance(epoch, str) and len(epoch) == 19 and epoch.isascii() and
-                epoch.isdecimal() and epoch[0] != '0', 'expected a 19-digit build epoch')
-        app = release / f'art_ducko_app_system-builder_{epoch}.zip'
-        app.write_bytes(archive(construct(ROOT, app_id='system-builder', core=core)))
-        project = release / f'art_ducko_project_milton_{epoch}.zip'
-        project.write_bytes(archive(construct(ROOT, project_id='milton', core=core)))
-        shutil.copyfile(ROOT / 'BOOT.txt', release / 'BOOT.txt')
-        shutil.copyfile(ROOT / 'LICENSE.txt', release / 'LICENSE.txt')
         notice = (release / 'LICENSE.txt').read_text(encoding='utf-8')
         require(json.loads(core)['runtime'].endswith('\n\n' + notice), 'embedded notice differs from download')
         reader_script = folder / 'embedded_reader.py'
@@ -149,12 +140,14 @@ def qualify(output):
                 require(receipt['package_verified'] and receipt['project'] == identity, 'wrong package opened')
                 check_entry(Reader(path), host, identity)
         check_example(folder, core)
-        sums = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in sorted(release.iterdir())]
-        (release / 'SHA256SUMS').write_text(''.join(sums), encoding='ascii')
-        release.rename(output)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, required=True)
-    qualify(parser.parse_args().output.resolve())
+    route = parser.add_mutually_exclusive_group(required=True)
+    route.add_argument('--output', type=Path, help='build and qualify the edition')
+    route.add_argument('--check-release', type=Path, help='qualify existing release downloads')
+    args = parser.parse_args()
+    if args.output:
+        build_release(ROOT, args.output)
+    check_release((args.output or args.check_release).resolve())
