@@ -1,0 +1,68 @@
+{
+  "commands": {
+    "skill.make-specialist-request": [
+      "!make-specialist-request"
+    ],
+    "skill.make-beat-spec": [
+      "!make-beat-spec",
+      "!make-beats"
+    ],
+    "skill.make-character-spec": [
+      "!make-character-spec"
+    ],
+    "skill.make-style-spec": [
+      "!make-style-spec"
+    ],
+    "skill.make-panel-spec": [
+      "!make-panel-spec"
+    ],
+    "skill.make-panel": [
+      "!make-panel"
+    ]
+  },
+  "visuals": {},
+  "workflows": [
+    "workflow.lounge-session",
+    "workflow.lounge-debate",
+    "workflow.lounge-critique",
+    "workflow.sequential-story"
+  ],
+  "details": {
+    "!make-beat-spec": {
+      "inputs": "approved script or scene; optional target panel count, wordless requirement, format, pacing, and required moments",
+      "outputs": "ordered visual beat plan",
+      "operands": "",
+      "aliases": "!make-beats"
+    },
+    "!make-character-spec": {
+      "inputs": "one or more canonical images for each participating character; applicable written canon; approved script and beat plan; optional user corrections",
+      "outputs": "character identity and scene-presentation specification",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-panel": {
+      "inputs": "one approved panel specification; current continuity state; rendering specification; applicable canonical images; accepted continuity-anchor panels",
+      "outputs": "one panel image; validation result; observed visible-state facts",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-panel-spec": {
+      "inputs": "approved beat plan; rendering specification; character identity and scene-presentation specifications; canonical images; optional panel format and user constraints",
+      "outputs": "continuity bible and ordered panel specifications",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-specialist-request": {
+      "inputs": "selected specialist, current user scope, task and relevant available evidence",
+      "outputs": "inspected specialist result and exact deliverables, or a concrete delegation blocker",
+      "operands": "explicitly role-labelled task evidence; optional exact specialist package/release",
+      "aliases": ""
+    },
+    "!make-style-spec": {
+      "inputs": "exactly one style-only reference image; optional simplification or production direction",
+      "outputs": "prose rendering specification and explicit exclusions",
+      "operands": "",
+      "aliases": ""
+    }
+  }
+}

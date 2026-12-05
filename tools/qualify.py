@@ -42,7 +42,8 @@ def check_entry(reader, host, identity):
     require(routes == {'renderer:runware'}, 'unexpected external renderer')
     for selector in ('!select-class', '!make-artifact', '!change-artifact', '!check-artifact',
                      '!finish-artifact', 'workflow:author-project', 'workflow:author-app',
-                     '!renderer', '!change-renderer', 'renderer:runware'):
+                     '!renderer', '!change-renderer', 'renderer:runware',
+                     '!check-handoff', '!make-handoff-brief', '!make-handoff-response'):
         require(reader.resolve(selector, 'milton')['records'], 'empty operation: ' + selector)
 
 
@@ -118,6 +119,26 @@ def check_example(folder, official_core):
     standalone = folder / 'standalone-milton.zip'
     standalone.write_bytes(archive(construct(checkout, project_id='milton', core=official_core)))
     require(Reader(standalone).app_config()['areas'] == ['milton'], 'standalone inherited app areas')
+
+    # An author can add issue handoffs to one project without enabling them for its neighbours.
+    handoff_spec = folder / 'handoff-desk.json'
+    handoff_spec.write_text(json.dumps(dict(id='handoff-desk', title='Handoff Desk',
+        description='Share work across a user-selected repository.', mission='Prepare a handoff when requested.',
+        modules=['github.issue-handoffs'])), encoding='utf-8')
+    invoke(checkout / 'tools/author.py', 'project', '--root', checkout, '--spec', handoff_spec)
+    test_app = dict(app_spec, areas=[*app_spec['areas'], 'handoff-desk'])
+    (checkout / 'apps/system-builder/app.json').write_text(json.dumps(test_app), encoding='utf-8')
+    path = folder / 'opt-in.zip'
+    path.write_bytes(archive(construct(checkout, app_id='system-builder', core=official_core)))
+    chat = Reader(path)
+    for reader in (chat, Reader(chat.deploy('work', folder / 'opt-in-work.zip'))):
+        for command in ('!check-handoff', '!make-handoff-brief', '!make-handoff-response'):
+            require(reader.resolve(command, 'handoff-desk')['workspace'] == 'handoff-desk',
+                    'recipient issue handoff did not resolve')
+            require(command not in reader.project_catalogue('line-counter')['selectors'],
+                    'issue handoff leaked into a neighbouring project')
+            require(reader.resolve(command, 'milton')['workspace'] == 'milton',
+                    'Milton lost the engineering repository handoff')
 
 
 def check_release(release):

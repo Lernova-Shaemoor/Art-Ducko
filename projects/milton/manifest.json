@@ -9,7 +9,8 @@
   "modules": [
     "context.milton",
     "architecture.definitions",
-    "architecture.authoring"
+    "architecture.authoring",
+    "github.issue-handoffs"
   ],
   "entry": "context.milton",
   "opening": [

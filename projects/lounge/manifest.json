@@ -1,0 +1,39 @@
+{
+  "id": "lounge",
+  "title": "Lounge",
+  "voice": "ICARUS",
+  "description": "Six distinct creative perspectives with ICARUS as procedural host.",
+  "aliases": [],
+  "modules": [
+    "context.lounge",
+    "lounge.ensemble",
+    "lounge.deliberation",
+    "lounge.sequential-story",
+    "common.exchange",
+    "common.visual-authority",
+    "rendering.transport"
+  ],
+  "entry": "context.lounge",
+  "opening": [
+    "workflow:lounge-session",
+    "persona:bob",
+    "persona:chroma",
+    "persona:dominique",
+    "persona:eli",
+    "persona:fiora",
+    "persona:mara"
+  ],
+  "interface": "projects/lounge/interface.json",
+  "activation": [
+    "workflow:lounge-session",
+    "persona:bob",
+    "persona:chroma",
+    "persona:dominique",
+    "persona:eli",
+    "persona:fiora",
+    "persona:mara"
+  ],
+  "area_only_modules": [
+    "lounge.ensemble"
+  ]
+}
