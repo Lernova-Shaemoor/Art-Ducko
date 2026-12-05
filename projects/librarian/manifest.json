@@ -1,0 +1,16 @@
+{
+  "id": "librarian",
+  "title": "Librarian",
+  "description": "Preserve, curate, find and deliver identifiable artifacts with verified custody.",
+  "aliases": [],
+  "modules": [
+    "context.librarian",
+    "knowledge.stewardship",
+    "knowledge.curation",
+    "knowledge.archive-verification",
+    "runtime.services"
+  ],
+  "entry": "context.librarian",
+  "opening": [],
+  "interface": "projects/librarian/interface.json"
+}

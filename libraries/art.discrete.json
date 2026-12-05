@@ -1,0 +1,177 @@
+{
+  "id": "art.discrete",
+  "title": "Editable discrete art",
+  "description": "ASCII, terminal and pixel art with exact editable/exportable source.",
+  "related": [
+    "art.bindings",
+    "art.execution"
+  ],
+  "bundles": {
+    "rules.discrete": [
+      "rules.discrete"
+    ],
+    "skill.make-ascii": [
+      "skill.make-ascii"
+    ],
+    "skill.make-pixel-art": [
+      "skill.make-pixel-art"
+    ],
+    "skill.change-pixel-art": [
+      "skill.change-pixel-art"
+    ],
+    "skill.make-terminal-art": [
+      "skill.make-terminal-art"
+    ],
+    "skill.change-terminal-art": [
+      "skill.change-terminal-art"
+    ],
+    "guide.studio_discrete_art_tools": [
+      "guide.studio_discrete_art_tools"
+    ],
+    "resource.discrete-export": [
+      "resource.discrete-export"
+    ],
+    "resource.discrete_art": [
+      "resource.discrete_art"
+    ],
+    "resource.discrete_art_runtime": [
+      "resource.discrete_art_runtime"
+    ],
+    "pixel-authoring": [
+      "skill.make-pixel-art",
+      "skill.change-pixel-art"
+    ],
+    "terminal-authoring": [
+      "skill.make-terminal-art",
+      "skill.change-terminal-art"
+    ],
+    "discrete-toolchain": [
+      "guide.studio_discrete_art_tools",
+      "resource.discrete-export",
+      "resource.discrete_art",
+      "resource.discrete_art_runtime"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.discrete",
+      "kind": "rule",
+      "text": "Editable discrete art\n\nIndexed pixel art is a rectangular integer grid of palette indices, dimensions,\nexplicit RGB palette and optional transparent index. Terminal art is a rectangular\ncell grid of printable ASCII characters and optional 16-color foreground and\nbackground numbers. Both retain source JSON as the editable master. Source\nreferences guide content but never replace that master. A preview alone cannot\nrecover editable cells or a palette with certainty. Changes preserve undeclared\ngrid, colors, cells and regions. Retain previous versions; never overwrite a\nsource as a side effect of export.\nUse the installed export resource with an actual host executor for deterministic\nPNG/text/ANSI output. Pixel PNG must remain indexed with no interpolated colors;\nterminal output must contain real text and only permitted color control codes.\nDo not use image generation to pretend to supply editable data. Inspection and\nartistic correction of the authored grid remain the assistant's task. If the\nexecutor or exact source is unavailable, report the blocker without a fake file.\nA simple image request is never automatically rerouted to this medium.\n\nFor the full editable-art operations, select guide:studio_discrete_art_tools, tool:discrete_art and tool:discrete_art_runtime. Materialize these exact independent Art Ducko modules together and use their validated project/batch API for create, inspect, transactional edits, compare, PNG-to-terminal conversion and full export/preview. Preserve earlier Art Ducko simple-grid masters: their resource.discrete-export still exports that format; an explicit conversion retains the old bytes and maps cells/palette without invention. No generation fallback.",
+      "requires": [
+        "rules.art",
+        "resource.discrete-export"
+      ],
+      "selectors": [],
+      "description": ""
+    },
+    {
+      "id": "skill.make-ascii",
+      "kind": "skill",
+      "text": "# Render ASCII Image Study\n\nRequire exactly one source image. Treat it as authority for visible subject,\ncomposition, crop, silhouette, contours, relative placement, scale, tonal\ngrouping, expression, gesture, and background. Recreate the full image or\nexplicit crop as one text-only raster using standard 7-bit ASCII characters.\nPrioritize recognizable major silhouettes and interior contours over smooth\ntonal accuracy; use character density for local value and sparse directional\ncharacters only where they strengthen important edges. Correct for text-cell\naspect, reduce detail that harms the large read, and honor any requested ignored\nor preserved fields. Do not invent unseen geometry, complete cropped forms,\nsymmetrize organic shapes, substitute generic symbols, or turn the result into\na schematic diagram. Return one ASCII code block. Success is a recognizable\ncontour-aware ASCII raster study with supporting tonal density.",
+      "requires": [
+        "contract.bindings",
+        "rules.discrete"
+      ],
+      "selectors": [
+        "!make-ascii",
+        "!ascii_study"
+      ],
+      "description": "Convert one source image into a recognizable contour-aware 7-bit ASCII raster study."
+    },
+    {
+      "id": "skill.make-pixel-art",
+      "kind": "skill",
+      "text": "1. Apply COMMON EXECUTION AND RETENTION. Resolve the intended subject, use and\n   any supplied reference's actual authority. Inspect references first. Plan\n   visible silhouette, large color clusters, negative space, focal details and\n   palette indices. Choose reasonable creative details within delegated scope;\n   ask only about material conflicts. Without dimension direction use 32x32.\n   Choose a compact palette, normally 4-16 entries, and explicit background or\n   transparent index suited to the request. Exact hardware emulation is not\n   available merely because a palette resembles Game Boy, NES or another system.\n2. Write a pixel create spec and run new. Construct the artwork with batched\n   rectangles, ellipses, one-pixel lines, fills and individual details. Read the\n   current digest from inspect and use it as base_sha256 in edit. Work directly\n   at the final grid; never generate a large raster and call its appearance\n   exact pixel art. The Hand supplies art-specific geometry through data.\n3. Export and inspect at native and nearest-neighbor scales. Assess silhouette,\n   proportions, outline rhythm, contrast and intentional asymmetry. Correct\n   coordinates or colors in a new revision and recheck. No automatic smoothing,\n   interpolation, antialiasing, dithering or undocumented palette expansion.\n4. Deliver the final master, true indexed PNG, preview and receipt under the\n   common provisions, with !change-pixel-art $<master-binding> for continuation.\n   Success is technically valid editable pixel artwork faithful to the request;\n   artistic limitations and unassessed user approval remain explicit.\n\nArt Ducko tool binding: select tool:discrete_art and tool:discrete_art_runtime at execution, together in one private directory. Use the complete selected guide and exact source; no external reference or repository launcher is a runtime dependency.",
+      "requires": [
+        "contract.bindings",
+        "guide.studio_discrete_art_tools",
+        "rules.discrete"
+      ],
+      "selectors": [
+        "!make-pixel-art"
+      ],
+      "description": "Create genuine editable indexed pixel artwork from artistic direction and optional explicitly selected visual references."
+    },
+    {
+      "id": "skill.change-pixel-art",
+      "kind": "skill",
+      "text": "1. Apply the common provisions and REVISION SOURCE RESOLUTION. Require kind=pixel.\n   Inspect the selected master, its palette, actual preview and the target region.\n   Resolve precisely what the correction permits; retain original dimensions,\n   indices outside that region and transparency unless directed otherwise.\n2. Turn direction such as \"make the eyes green\" into explicit coordinates and\n   palette values. Reuse an existing suitable index; if a new color is authorized,\n   append it with set_palette and change only the selected pixels. Replacing an\n   existing palette entry recolors every use of that index: use it only when\n   that global recoloring is intended. Never recolor unrelated features silently.\n3. Apply a batch against the exact current digest into a new master, compare\n   with the original and inspect the export. A stale-base failure means reread\n   and reconcile the intended source, not disable the digest check. Resolve any\n   unexpected cell or metadata changes before delivery.\n4. Deliver the new editable revision and exports with the changed/unchanged\n   findings; retain the prior master. Success is the intended correction with\n   undeclared content preserved, not a newly redrawn approximation.\n\nArt Ducko tool binding: select tool:discrete_art and tool:discrete_art_runtime at execution, together in one private directory. Use the complete selected guide and exact source; no external reference or repository launcher is a runtime dependency.",
+      "requires": [
+        "contract.bindings",
+        "guide.studio_discrete_art_tools",
+        "rules.discrete"
+      ],
+      "selectors": [
+        "!change-pixel-art"
+      ],
+      "description": "Revise selected editable pixel artwork while preserving every undeclared region and palette constraint."
+    },
+    {
+      "id": "skill.make-terminal-art",
+      "kind": "skill",
+      "text": "1. Apply the common provisions. Use profile ascii by default; for requested\n   supported color ANSI choose ansi16-ascii. Both use printable 7-bit glyphs.\n   The latter is modern 16-color SGR with ASCII characters, not historical\n   BBS/CP437. If the request requires CP437, VT52, Unicode, 256/truecolor or\n   animation, report the exact unavailable profile; never silently downgrade it.\n   Default to cell aspect width/height=0.5 and a useful grid, normally 80 columns;\n   choose direct-art rows from composition, or let conversion preserve aspect.\n2. For direct art, create a terminal spec and author text, fill_rect and set_cell\n   batches. The Hand constructs silhouettes, contours and glyph rhythms; do not\n   emit raster text as the primary artifact. For PNG conversion, inspect the\n   actual source and run convert-png with the selected columns/profile/aspect.\n   Preserve its visible composition and crop. Conversion is only a luminance\n   starting point: inspect and revise contours, contrast and noisy glyphs using\n   character operations. Do not claim the baseline converter is make-ascii's\n   complete contour-aware procedure. Animated input is unsupported.\n3. Export. Require the actual stream's independent emulator comparison to pass\n   before showing its decoded-state preview. Inspect the emitted TXT/ANS as well\n   as that preview. Glyph appearance and RGB theme are declared approximations\n   of a target terminal; no historical-font compatibility is implied.\n4. Deliver real text/control-sequence artwork, editable master, preview and\n   receipt, with !change-terminal-art $<master-binding> for continuation. Avoid\n   dumping raw ANSI escapes into chat. A plain ASCII code block may accompany\n   the actual TXT when useful. Preserve the existing make-ascii Skill's separate\n   image-to-text-only study behavior and exact output contract.\n\nArt Ducko tool binding: select tool:discrete_art and tool:discrete_art_runtime at execution, together in one private directory. Use the complete selected guide and exact source; no external reference or repository launcher is a runtime dependency.",
+      "requires": [
+        "contract.bindings",
+        "guide.studio_discrete_art_tools",
+        "rules.discrete"
+      ],
+      "selectors": [
+        "!make-terminal-art"
+      ],
+      "description": "Create authentic editable ASCII or restricted 16-color ANSI character art directly or from a selected single-frame PNG."
+    },
+    {
+      "id": "skill.change-terminal-art",
+      "kind": "skill",
+      "text": "1. Apply the common provisions and REVISION SOURCE RESOLUTION. Require\n   kind=terminal. Inspect cells in the intended region and the actual decoded\n   preview. Preserve grid dimensions, cell aspect, profile, other glyphs and\n   attributes unless the user directs a supported change.\n2. Resolve the correction into text, fill_rect or set_cell operations with\n   explicit glyph/foreground/background values. ASCII remains colorless;\n   unsupported glyphs or profile changes require a different qualified route,\n   not guessed Unicode substitutions or raster replacements.\n3. Edit against the selected digest, compare exact cells/metadata, export,\n   independently decode and visually inspect. Correct excessive density,\n   damaged contours or unintended changes through new targeted batches.\n4. Deliver the revised authentic stream and editable project under the common\n   provisions. Preserve the original. Success requires the intended visual\n   correction and intact unaffected cells, not just successful encoding.\n\nArt Ducko tool binding: select tool:discrete_art and tool:discrete_art_runtime at execution, together in one private directory. Use the complete selected guide and exact source; no external reference or repository launcher is a runtime dependency.",
+      "requires": [
+        "contract.bindings",
+        "guide.studio_discrete_art_tools",
+        "rules.discrete"
+      ],
+      "selectors": [
+        "!change-terminal-art"
+      ],
+      "description": "Revise selected editable terminal artwork's characters and colors while preserving its grid and declared target profile."
+    },
+    {
+      "id": "guide.studio_discrete_art_tools",
+      "kind": "rule",
+      "requires": [],
+      "selectors": [
+        "guide:studio_discrete_art_tools"
+      ],
+      "description": "Complete tool interface, setup and operating requirements.",
+      "text": "Art Ducko EXECUTION BINDING\nCode is in the named tool: resource records, never embedded Python fences in this guide. Read this full interface, resolve the selected resource and its complete declared dependencies, then materialize exact .py files in one private directory. Preserve pins and actual host permissions. Setup is task-specific, never boot work. Historical qualification observations below do not certify this host.\n\nArt Ducko REFERENCE: Studio DISCRETE ART TOOLS\n\nSTATUS\n- Art Ducko; Version v1; canonical executable source for the discrete-art Skills\n- Still indexed pixels, plain ASCII and restricted ansi16-ascii\n\nEXECUTION AND DELIVERY\nResolve tool:discrete_art and tool:discrete_art_runtime. Materialize their exact\nresource texts together as discrete_art.py and discrete_art_runtime.py. Read back\nbytes and retain release/module hashes; never reconstruct from prose or fetch a\nrepository substitute. These are independent Art Ducko modules.\n\nUse the actual host executor to run discrete_art_runtime.py. The qualified setup\nis Linux x86_64 / Python 3.12 with pip and permitted downloads from the official\nfiles.pythonhosted.org URLs pinned in the module. prepare downloads three exact\nwheels, checks sizes/SHA-256, installs them into a new workspace target using\noffline pip with --require-hashes and no source builds, then tests indexed PNG\nand all 256 ANSI foreground/background combinations. No global installation,\nnative Skill, repository fetch, provider account, image-generation service or\nresident server is involved. Pins are release data, not permission to upgrade.\nThe helper checks dependency bytes and versions before each job. This is an\nintegrity/reproducibility check, not a sandbox for hostile Python or a signature\nproving publisher identity. Observe actual host restrictions and permissions.\n\nPREPARATION AND CALLS\nFrom the directory containing both materialized modules, choose a fresh runtime\ndirectory whose parent already exists. Studio performs these steps for the user:\n\n    python discrete_art_runtime.py prepare RUNTIME\n    python discrete_art_runtime.py check RUNTIME\n    python discrete_art_runtime.py run RUNTIME new SPEC.json PROJECT.json\n    python discrete_art_runtime.py run RUNTIME inspect PROJECT.json --box 0 0 7 7\n    python discrete_art_runtime.py run RUNTIME edit PROJECT.json BATCH.json REVISION.json\n    python discrete_art_runtime.py run RUNTIME compare PROJECT.json REVISION.json\n    python discrete_art_runtime.py run RUNTIME export REVISION.json NEW_EXPORT_DIRECTORY\n    python discrete_art_runtime.py run RUNTIME convert-png SOURCE.png PROJECT.json --columns 80 --profile ascii --cell-aspect 0.5\n\nprepare is idempotent only for an intact matching runtime. It also accepts\n--wheels DIRECTORY containing the exact pinned wheel files when those files are\nalready available through an authorized route. No network access is needed after\npreparation. A denied download or unavailable platform is a concrete blocker;\ndo not silently use different dependencies. No script or shell execution is\naccepted in art specs. Data serialization and exact source materialization are\nhost file operations, not permission for Studio to author tool implementations.\n\nDATA INTERFACE\nAll JSON fields are exact; unknown fields, duplicate JSON keys, invalid values\nand clipped coordinates fail. Project schema is art-ducko.discrete-art/v1. Coordinates\nare zero-based and boxes include both ends. Maximum 1024 per axis / 262144 cells;\nmaximum 4096 batch operations; JSON at most 16 MiB. Small sprites/grids are the\nintended workload. The caller retains all prior snapshots and operation files.\n\nPixel create spec:\n{\"kind\":\"pixel\",\"width\":32,\"height\":32,\"palette\":[\"#000000\",\"#ffffff\",\"#7030a0\",\"#ff5070\"],\"transparent_index\":0,\"background\":0}\nPalette has 1..256 unique RGB colors; transparency is one optional binary index.\nUse null for no transparency. Background and all pixels are palette indices.\nnew returns inspect data containing the canonical project SHA-256, not a hash\nof incidental JSON whitespace. Copy that returned sha256 into the batch:\n{\"base_sha256\":\"<actual inspect sha256>\",\"operations\":[{\"op\":\"rectangle\",\"box\":[8,8,23,23],\"index\":2,\"filled\":true},{\"op\":\"set_pixel\",\"x\":12,\"y\":12,\"index\":1}]}\n\nPixel operations and their exact additional fields:\n- set_pixel, flood_fill: x, y, index\n- line: points [[x,y],...], index; one-pixel width\n- rectangle, ellipse: box [left,top,right,bottom], index, filled boolean\n- replace_color: old_index, index; replaces all occurrences\n- flip: axis horizontal or vertical; whole canvas\n- set_palette: colors [\"#RRGGBB\",...]; preserves indices, accepts an explicit\n  extension/replacement only if every current index/transparency still fits.\n  To recolor a region independently, append a color then edit only that region.\n\nTerminal create spec:\n{\"kind\":\"terminal\",\"width\":40,\"height\":12,\"profile\":\"ansi16-ascii\",\"cell_aspect\":0.5}\nProfiles: ascii and ansi16-ascii. Cells contain [glyph,foreground,background].\nGlyphs are printable ASCII 32..126. Foreground/background use 0..15; ascii\nrequires 7/0. Color numbers 0..7 are black/red/green/yellow/blue/magenta/cyan/white,\n8..15 their bright forms. The actual RGB preview theme is recorded in report.json.\n- set_cell: x, y, cell [glyph,fg,bg]\n- text: x, y, text, fg, bg; one row, must fit, no embedded controls\n- fill_rect: box [left,top,right,bottom], cell [glyph,fg,bg]\nExample batch operation: {\"op\":\"text\",\"x\":2,\"y\":3,\"text\":\"HELLO\",\"fg\":14,\"bg\":0}.\n\nconvert-png accepts a single-frame PNG, respects width/height cell aspect,\ncomposites transparency over black and samples a density ramp. Its Python\nfunction exposes matte and ramp explicitly if an existing authorized adapter\nuses that interface; this CLI does not expose those options. Do not improvise\nhelper modifications. PNG-derived cells remain editable with the same batch API.\nSource fidelity and glyph selection require the Hand's inspection and correction.\n\nINSPECTION, REVISION AND RETENTION\ninspect reports dimensions, kind, digest, palette/profile and used values;\n--box additionally returns at most 4096 cells in rows. compare requires matching\nkind/dimensions and reports changed cell count, unchanged count, changed metadata\nand up to 128 coordinate/value changes. A palette change can alter appearance\nwithout changing any index; inspect metadata and the preview as well.\n\nnew/edit/convert-png save only to new files. edit is transactional against the\nexact base digest. export writes an intact new directory containing project.json,\nart.png or art.txt/art.ans, preview.png and report.json. The report inventories\nfile hashes and records technical checks separately from artistic acceptance.\nSnapshots plus retained batches support restoration/replay; there is no resident\nundo service. Source files are never overwritten by these operations.\n\nFor inspect/edit/export/compare, an explicitly selected project JSON works alone.\nAn exported art.png, art.txt, art.ans or preview.png may select its master only\nwhen its same-directory report.json and complete inventoried bundle verify.\nMissing/mismatched provenance fails. A naked preview cannot recreate an editable\nproject. This supports exact existing $z provenance without changing image binding\ndefaults. Keep the receipt association when delivering/retaining the preview.\n\nPixel preview is nearest-neighbor enlargement of the actual decoded indexed PNG.\nTerminal export is actual text/control bytes; pyte independently decodes those\nbytes and every cell/color is compared before its state is rendered as preview.\nThe pinned pyte background-105 label typo is normalized, not its control semantics.\nTerminal font is Pillow default in fixed cells; no DOS font or physical terminal\nclaim. ansi16-ascii uses aixterm bright SGR codes, not historical ANSI BBS/CP437.\n\nLIMITS AND PROVENANCE\nNo layers, frames, animation, GIF conversion, VT52, CP437, Unicode glyphs,\n256/truecolor, arbitrary alpha, hardware emulation or automatic artistic approval.\nmake-ascii's text-only contour-aware study remains independently available.\nPillow/pyte/wcwidth are fetched from their original pinned wheel distributions,\nincluding upstream metadata/licenses; this package does not vendor their code.\nThe wheel metadata and license notices remain with the optional dependencies. Select the installed resource to use the matching tool.\n\nSelect tool:discrete_art to obtain discrete_art.py.\nSelect tool:discrete_art_runtime to obtain discrete_art_runtime.py.\n"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource.discrete-export",
+      "path": "portable/discrete_export.py",
+      "description": "Independent deterministic indexed PNG and ASCII/ANSI exporter.",
+      "requires": [],
+      "selectors": []
+    },
+    {
+      "id": "resource.discrete_art",
+      "path": "portable/studio/discrete_art.py",
+      "description": "Portable discrete_art.py; materialize exact complete source.",
+      "requires": [],
+      "selectors": [
+        "tool:discrete_art"
+      ]
+    },
+    {
+      "id": "resource.discrete_art_runtime",
+      "path": "portable/studio/discrete_art_runtime.py",
+      "description": "Portable discrete_art_runtime.py; materialize exact complete source.",
+      "requires": [
+        "resource.discrete_art"
+      ],
+      "selectors": [
+        "tool:discrete_art_runtime"
+      ]
+    }
+  ]
+}

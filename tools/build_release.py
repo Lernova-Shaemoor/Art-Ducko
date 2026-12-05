@@ -14,7 +14,11 @@ from loader import CORE, Reader, require
 def build_release(root, output):
     root, output = Path(root).resolve(), Path(output).resolve()
     require(not output.exists() and output.parent.is_dir(), 'choose a new output directory')
-    epoch = json.loads((root / 'release.json').read_bytes())['build_epoch']
+    config = json.loads((root / 'release.json').read_bytes())
+    epoch = config['build_epoch']
+    bundled = config.get('app_only_projects', [])
+    require(isinstance(bundled, list) and all(isinstance(name, str) for name in bundled)
+            and len(set(bundled)) == len(bundled), 'invalid app-only projects')
     require(isinstance(epoch, str) and len(epoch) == 19 and epoch.isascii()
             and epoch.isdigit() and epoch[0] != '0', 'expected a 19-digit build epoch')
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -30,6 +34,8 @@ def build_release(root, output):
                 identity = manifest.parent.name
                 require(json.loads(manifest.read_bytes())['id'] == identity,
                         f'{manifest}: manifest ID differs from directory name')
+                if kind == 'project' and identity in bundled:
+                    continue
                 path = release / f'art_ducko_{kind}_{identity}_{epoch}.zip'
                 built = construct(root, core=core, **{kind + '_id': identity})
                 path.write_bytes(archive(built))

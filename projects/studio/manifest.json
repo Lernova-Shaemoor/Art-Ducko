@@ -1,0 +1,39 @@
+{
+  "id": "studio",
+  "title": "Studio",
+  "voice": "Iris",
+  "description": "Create, revise and deliver portraits, scenes, illustrations, paintings and editable discrete art with Iris.",
+  "aliases": [
+    "iris"
+  ],
+  "modules": [
+    "context.studio",
+    "art.bindings",
+    "art.calibration",
+    "art.diagnostics",
+    "art.discrete",
+    "art.editorial",
+    "art.execution",
+    "art.form-language",
+    "art.illustration",
+    "art.marks",
+    "art.painting",
+    "art.scenes",
+    "art.subjects",
+    "art.surface",
+    "art.transforms",
+    "art.wardrobe-scopefit",
+    "art.workflows",
+    "common.exchange",
+    "common.visual-authority",
+    "rendering.transport",
+    "visual.definition-authoring",
+    "visual.handling",
+    "visual.logic",
+    "visual.style",
+    "runtime.services"
+  ],
+  "entry": "context.studio",
+  "opening": [],
+  "interface": "projects/studio/interface.json"
+}

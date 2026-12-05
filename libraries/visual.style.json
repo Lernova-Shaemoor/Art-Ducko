@@ -1,0 +1,499 @@
+{
+  "id": "visual.style",
+  "title": "Visual style registry",
+  "description": "Independent rendering style definitions.",
+  "related": [
+    "art.execution"
+  ],
+  "bundles": {
+    "visual.style_graphite_sketch": [
+      "visual.style_graphite_sketch"
+    ],
+    "visual.style_gesso_pencil": [
+      "visual.style_gesso_pencil"
+    ],
+    "visual.style_new_flat_ink": [
+      "visual.style_new_flat_ink"
+    ],
+    "visual.style_vapor_shape_ink": [
+      "visual.style_vapor_shape_ink"
+    ],
+    "visual.style_baroque_oil": [
+      "visual.style_baroque_oil"
+    ],
+    "visual.style_photo_real": [
+      "visual.style_photo_real"
+    ],
+    "visual.style_clean_toon": [
+      "visual.style_clean_toon"
+    ],
+    "visual.style_atelier_sable": [
+      "visual.style_atelier_sable"
+    ],
+    "visual.style_atelier_argent": [
+      "visual.style_atelier_argent"
+    ],
+    "visual.style_comic_flat_ink": [
+      "visual.style_comic_flat_ink"
+    ],
+    "visual.style_preparatory_color_sketch": [
+      "visual.style_preparatory_color_sketch"
+    ],
+    "visual.style_black_ink_line": [
+      "visual.style_black_ink_line"
+    ],
+    "visual.style_casting_scan": [
+      "visual.style_casting_scan"
+    ],
+    "visual.style_promo_flat_ink": [
+      "visual.style_promo_flat_ink"
+    ],
+    "visual.style_orpen_oil": [
+      "visual.style_orpen_oil"
+    ],
+    "visual.style_calligraphic_marker_ink": [
+      "visual.style_calligraphic_marker_ink"
+    ],
+    "visual.style_toon_oil": [
+      "visual.style_toon_oil"
+    ],
+    "visual.style_ink_watercolor_hierarchy": [
+      "visual.style_ink_watercolor_hierarchy"
+    ],
+    "visual.style_colored_graphite": [
+      "visual.style_colored_graphite"
+    ],
+    "visual.style_softprint": [
+      "visual.style_softprint"
+    ],
+    "visual.style_vintage_silver_print": [
+      "visual.style_vintage_silver_print"
+    ],
+    "visual.style_glaze_cel": [
+      "visual.style_glaze_cel"
+    ],
+    "visual.style_period_comic_halftone": [
+      "visual.style_period_comic_halftone"
+    ],
+    "visual.style_man_ray_experimental_silver": [
+      "visual.style_man_ray_experimental_silver"
+    ],
+    "visual.style_surreal_darkroom": [
+      "visual.style_surreal_darkroom"
+    ],
+    "visual.style_brushed_naturalism": [
+      "visual.style_brushed_naturalism"
+    ],
+    "visual.style_impasto_relief": [
+      "visual.style_impasto_relief"
+    ],
+    "all": [
+      "visual.style_graphite_sketch",
+      "visual.style_gesso_pencil",
+      "visual.style_new_flat_ink",
+      "visual.style_vapor_shape_ink",
+      "visual.style_baroque_oil",
+      "visual.style_photo_real",
+      "visual.style_clean_toon",
+      "visual.style_atelier_sable",
+      "visual.style_atelier_argent",
+      "visual.style_comic_flat_ink",
+      "visual.style_preparatory_color_sketch",
+      "visual.style_black_ink_line",
+      "visual.style_casting_scan",
+      "visual.style_promo_flat_ink",
+      "visual.style_orpen_oil",
+      "visual.style_calligraphic_marker_ink",
+      "visual.style_toon_oil",
+      "visual.style_ink_watercolor_hierarchy",
+      "visual.style_colored_graphite",
+      "visual.style_softprint",
+      "visual.style_vintage_silver_print",
+      "visual.style_glaze_cel",
+      "visual.style_period_comic_halftone",
+      "visual.style_man_ray_experimental_silver",
+      "visual.style_surreal_darkroom",
+      "visual.style_brushed_naturalism",
+      "visual.style_impasto_relief"
+    ]
+  },
+  "records": [
+    {
+      "id": "visual.style_graphite_sketch",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_graphite_sketch\nclass: style\nshort_alias: %graph\nlegacy_aliases: %graphite\nrules:\n- image-form: Monochrome graphite construction sketch on open paper.\n- ground: Preserve paper-white openness.\n- marks: Use faint geometric block-in, tight multi-pass search contours, visible correction lines, and selective reinforcement.\n- edges: Keep boundaries as bounded pencil line corridors rather than finished single contours.\n- value: Use light tonal masses sparingly to clarify broad form.\n- color: Remain monochrome graphite and paper tone.\n- hierarchy: Reinforce recognition-bearing structure while leaving exploratory and subordinate marks lighter.\n- texture: Preserve graphite tooth and line accumulation without decorative smudging.\n- finish: Read as an active controlled construction sketch.\n- avoid: Ink certainty, heavy rendering, color, painterly surface, photographic modeling, and imposed geometry.",
+      "selectors": [
+        "%style_graphite_sketch",
+        "%graph",
+        "%graphite"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_gesso_pencil",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_gesso_pencil\nclass: style\nshort_alias: %gpen\nlegacy_aliases: %gesso_pencil\nrules:\n- image-form: Preparatory graphite or graphite-brown drawing on a gesso painting surface.\n- ground: Use white or warm off-white matte gesso with slight tooth and restrained preparation irregularity.\n- marks: Use economical contour, light search lines, placement marks, value-boundary indications, and selective reinforcement.\n- edges: Keep edges provisional and functional, firm only where later paint placement needs clarity.\n- value: Leave the surface mostly open with sparse tonal cues.\n- color: Restrict color to graphite-neutral or graphite-brown marks against ground.\n- hierarchy: Solve major placement and recognition-bearing boundaries while leaving minor information unstated.\n- texture: Preserve subtle gesso tooth without decorative surface texture.\n- finish: Read as a solved artist's map before painting.\n- avoid: Painted color passages, polished drawing finish, dense shading, invented composition, and implied later paint.",
+      "selectors": [
+        "%style_gesso_pencil",
+        "%gpen",
+        "%gesso_pencil"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_new_flat_ink",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_new_flat_ink\nclass: style\nshort_alias: %nfi\nlegacy_aliases: %new_flat_ink\nrules:\n- image-form: Clean contour-and-fill illustration with warm print-like ink-on-paper character.\n- ground: Let subtle paper grain remain visible beneath clean color fields.\n- marks: Use confident contour and sparse selective interior linework.\n- edges: Keep important edges hard and clean with controlled printed irregularity.\n- shape-fill: Organize local color into clear hard-edged grouped shapes.\n- value: Compress values into a small readable set without continuous modeling.\n- color: Preserve source or task color relationships through warm print-like fields and restrained accents.\n- light-shadow: Translate existing shadow or highlight into clear shapes without imposing lighting.\n- hierarchy: Give recognition-bearing shapes the clearest separation and simplify subordinate information.\n- texture: Use subtle paper and ink variation without broad grain.\n- finish: Produce polished immediate readability with tactile printed character.\n- avoid: Photographic modeling, airbrush gradients, uniform microdetail, glossy digital polish, construction changes, and fixed sampled palette.",
+      "selectors": [
+        "%style_new_flat_ink",
+        "%nfi",
+        "%new_flat_ink"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_vapor_shape_ink",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_vapor_shape_ink\nclass: style\nshort_alias: %vsi\nlegacy_aliases: %vapor_shape_ink\nrules:\n- image-form: Clean contour-and-fill illustration with warm print-like fields and shape-built luminous diffusion.\n- ground: Let subtle paper grain remain visible beneath layered color shapes.\n- marks: Use confident contour, sparse interior marks, and layered semi-opaque shape clusters.\n- edges: Combine hard recognition-bearing edges with traceably softened cluster boundaries.\n- shape-fill: Build local color and atmospheric passages from closed overlapping shapes.\n- value: Compress ordinary values while layered clusters mediate existing luminous transitions.\n- color: Preserve source or task relationships through warm print-like color and controlled stacking.\n- light-shadow: Express existing luminous or shadow diffusion through layered closed shapes rather than haze.\n- hierarchy: Keep primary structure crisp and supporting diffusion broader.\n- atmosphere: Translate existing atmospheric softness without inventing atmosphere.\n- texture: Use subtle paper and ink variation.\n- finish: Resolve as polished ink-on-paper clarity with shape-based vapor handling.\n- avoid: Blur, volumetric haze, photographic glow, painterly blending, duplicate NFI behavior, and construction requirements.",
+      "selectors": [
+        "%style_vapor_shape_ink",
+        "%vsi",
+        "%vapor_shape_ink"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_baroque_oil",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_baroque_oil\nclass: style\nshort_alias: %baroq\nlegacy_aliases: %oil_baroque\nrules:\n- image-form: Material-driven baroque oil painting built from mass, layered pigment, and controlled realism.\n- ground: Let prepared painting surface support depth without exposed sketch-ground behavior.\n- marks: Shape passages through paint mass, glazing, and selective loaded brushwork.\n- edges: Use paint-built lost-and-found transitions with selective structural firmness.\n- value: Preserve value organization while giving light pigment presence and shadows dimensional weight.\n- color: Keep color controlled, tonally deep, and subtly warm while preserving hue relationships.\n- light-shadow: Express existing light and shadow as pigment depth and painted mass without manufacturing chiaroscuro.\n- hierarchy: Resolve focal form and material most fully while allowing broader supporting economy.\n- texture: Use layered oil surface and restrained brush evidence.\n- finish: Produce rich tonal depth and material weight without specific staging.\n- avoid: Lens behavior, flat digital fill, uniform impasto, invented lighting, and subject or composition requirements.",
+      "selectors": [
+        "%style_baroque_oil",
+        "%baroq",
+        "%oil_baroque"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_photo_real",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_photo_real\nclass: style\nshort_alias: %photo\nlegacy_aliases: none\nrules:\n- image-form: Camera-real photographic rendering governed by plausible optical capture.\n- marks: Use no drawn marks; variation follows capture, focus, exposure, sensor or film response, and material reflectance.\n- edges: Let boundaries follow focus, motion, depth, contrast, and lens behavior.\n- value: Use continuous plausible tonal transitions and grounded dynamic range.\n- color: Preserve source or task color relationships through coherent capture response.\n- light-shadow: Preserve supplied illumination and express plausible falloff, bounce, reflection, and exposure.\n- hierarchy: Let focus, depth, contrast, and composition supplied by other authorities determine detail priority.\n- texture: Render material texture at capture-appropriate resolution.\n- finish: Read as optically coherent photography.\n- avoid: Drawn contour, painterly marks, impossible depth of field, synthetic gloss, oversharpening, unsolicited retouching, and changed circumstances.",
+      "selectors": [
+        "%style_photo_real",
+        "%photo"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_clean_toon",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_clean_toon\nclass: style\nshort_alias: %cltn\nlegacy_aliases: %cleantoon, %basic_toon, %flattoon\nrules:\n- image-form: Flat-color cartoon illustration with a strict clean graphic finish.\n- marks: Use sparse intentional interior marks and no sketch search, hatching, or decorative surface noise.\n- edges: Use thick confident contour with clear hierarchy and readable boundaries.\n- shape-fill: Use smooth flat local-color blocks and a small number of crisp grouped shadow shapes.\n- value: Keep values compressed into immediately legible graphic groups with minimal gradients.\n- color: Preserve source or task color relationships through clean controlled local-color blocks.\n- light-shadow: Express existing light and shadow as sparse hard-edged graphic shapes without inventing illumination.\n- hierarchy: Concentrate contour emphasis and limited interior detail on recognition-bearing structure.\n- texture: Use almost no texture.\n- finish: Resolve as a polished but non-glossy clean cartoon or strip-like image.\n- avoid: Anime key art, comic cross-hatching, painterly modeling, semi-real surface, glossy mascot polish, photography, sketch residue, and construction rules.",
+      "selectors": [
+        "%style_clean_toon",
+        "%cltn",
+        "%cleantoon",
+        "%basic_toon",
+        "%flattoon"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_atelier_sable",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_atelier_sable\nclass: style\nshort_alias: %sable\nlegacy_aliases: %atelier_sable\nrules:\n- image-form: Silk-glazed baroque oil painting under restrained neoclassical discipline.\n- ground: Let layered translucent pigment imply a prepared classical ground without exposed sketch media.\n- marks: Keep visible brushstroke minimal and build depth through glazing.\n- edges: Use calm lost-and-found edges, firmer at structural light breaks and softer through turning shadow.\n- value: Organize existing illumination into light mass, transitional midtone, and unified shadow field.\n- color: Translate source color through warm-brown grounding and restrained warm-cool separation.\n- light-shadow: Preserve source light placement; keep highlights concentrated and shadow fields coherent when those conditions exist.\n- hierarchy: Give focal structure the clearest value separation and edge control.\n- texture: Maintain luminous non-glossy silk-glaze surface.\n- finish: Produce structurally grounded classical oil with disciplined contrast and material weight.\n- avoid: Invented lighting, glow, rim theatrics, haze, blur, sharpening, cosmetic sheen, and content requirements.",
+      "selectors": [
+        "%style_atelier_sable",
+        "%sable",
+        "%atelier_sable"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_atelier_argent",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_atelier_argent\nclass: style\nshort_alias: %argen\nlegacy_aliases: %atelier_argent\nrules:\n- image-form: Silk-glazed neoclassical baroque oil painting with pale warm-silver radiance.\n- ground: Use a luminous prepared ground supporting pearlescent atmosphere without bare-paper behavior.\n- marks: Build smooth pigment depth through restrained glazing with minimal visible brushstroke.\n- edges: Use refined softened transitions and selective structural firmness without digital blur.\n- value: Translate values toward expanded high-key organization while preserving relative dark-light relationships.\n- color: Keep color pale, warm-silver, restrained, and pearlescent without erasing source hue relationships.\n- light-shadow: Express existing light as luminous mass and existing shadows as softened coherent fields without manufacturing a new key.\n- hierarchy: Preserve focal clarity through value separation and edge choice.\n- texture: Use smooth layered oil surface with subtle pearlescent depth.\n- finish: Resolve as suspended luminous classical paint with quiet atmospheric weight.\n- avoid: Blue cast, blown highlights, invented backlight, hard graphic shadow, impasto, lens behavior, and classical staging requirements.",
+      "selectors": [
+        "%style_atelier_argent",
+        "%argen",
+        "%atelier_argent"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_comic_flat_ink",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_comic_flat_ink\nclass: style\nshort_alias: %comic\nlegacy_aliases: %og_comic, %legacy_comic\nrules:\n- image-form: Clean sequential comic illustration built from line and flat color.\n- marks: Use smooth controlled ink lines and sparse motion accents only when supplied content contains motion.\n- edges: Use strong readable black contour with silhouette priority and economical interior divisions.\n- shape-fill: Resolve local color and existing shadow into flat grouped shapes.\n- value: Keep tonal structure simple, even, and immediately readable.\n- color: Preserve source or task relationships through a bright cohesive print-like palette.\n- light-shadow: Translate existing illumination into sparse graphic shapes without relighting.\n- hierarchy: Keep primary action and recognition-bearing silhouettes clearest.\n- texture: Use limited clean print or ink texture.\n- finish: Produce polished sequential-art readability with controlled graphic rhythm.\n- avoid: Photographic modeling, painterly blending, anime key-art polish, microdetail, elastic anatomy imposed by style, and invented narrative content.",
+      "selectors": [
+        "%style_comic_flat_ink",
+        "%comic",
+        "%og_comic",
+        "%legacy_comic"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_preparatory_color_sketch",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_preparatory_color_sketch\nclass: style\nshort_alias: %pcs\nlegacy_aliases: none\nrules:\n- image-form: Quiet preparatory colored-pencil and graphite-brown sketch on warm light paper.\n- ground: Keep substantial warm paper visible and active.\n- marks: Use faint construction strokes, soft colored-pencil layering, sparse cross-contour, and restrained handmade variation.\n- edges: Favor calm lightly reinforced contours and selective refinement.\n- value: Build low-contrast form through gentle tonal accumulation and open-paper light.\n- color: Keep local color pale, subdued, and utility-oriented while preserving source or task relationships.\n- hierarchy: Refine recognition-bearing passages selectively and leave supporting construction lightly incomplete.\n- texture: Preserve paper grain and dry pencil texture without decorative noise.\n- finish: Read as a useful paper-first working study.\n- avoid: Saturated decoration, gloss, photography, painterly surface, heavy shading, vector fill, and presentation requirements.",
+      "selectors": [
+        "%style_preparatory_color_sketch",
+        "%pcs"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_black_ink_line",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_black_ink_line\nclass: style\nshort_alias: %ink\nlegacy_aliases: %inkline\nrules:\n- image-form: Monochrome black-ink illustration on a light paper-like ground.\n- ground: Use crisp open paper and negative space as active structure.\n- marks: Build form from confident contour, disciplined hatching, stipple, and economical black fill.\n- edges: Use crisp high-contrast boundaries with line density controlling local softness.\n- value: Express tone entirely through mark density, spacing, silhouette, and black fill.\n- color: Use black ink and ground tone only.\n- hierarchy: Concentrate darkest fill and densest marks where structure or focus requires them.\n- texture: Keep all texture visibly ink-made.\n- finish: Resolve as disciplined high-contrast ink work.\n- avoid: Color, wash, graphite softness, airbrush tone, painterly blending, photographic gradients, and construction changes.",
+      "selectors": [
+        "%style_black_ink_line",
+        "%ink",
+        "%inkline"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_casting_scan",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_casting_scan\nclass: style\nshort_alias: %cscan\nlegacy_aliases: %casting_scan\nrules:\n- image-form: Semi-real illustrated casting-preview rendering between finished color study and photography.\n- marks: Use restrained blended illustration marks with little visible sketch residue.\n- edges: Keep edges naturalistic, firmer at recognition-bearing structure and softer in subordinate transitions.\n- value: Use moderate tonal modeling with a quick coherent read rather than optical completion.\n- color: Preserve believable local color and clear material separation without editorial saturation.\n- light-shadow: Translate supplied lighting softly and coherently without glamour effects.\n- hierarchy: Give face, silhouette, and identifying form the clearest resolution.\n- texture: Simplify surface texture and omit pore-level microdetail.\n- finish: Remain visibly illustrated, plausible at a glance, and lighter than photo realism.\n- avoid: Heavy sketch roughness, photographic completeness, glamour polish, editorial gloss, beauty correction, and human-only content requirements.",
+      "selectors": [
+        "%style_casting_scan",
+        "%cscan",
+        "%casting_scan"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_promo_flat_ink",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_promo_flat_ink\nclass: style\nshort_alias: %pfi\nlegacy_aliases: %promo_flat_ink\nrules:\n- image-form: Polished promotional flat-ink illustration with modern key-art clarity.\n- marks: Use clean confident contour and precise sparse accent marks.\n- edges: Keep recognition-bearing silhouettes sharp and internal boundaries crisp.\n- shape-fill: Build from clean color blocks and grouped semi-flat shadow shapes.\n- value: Use high-contrast groups with limited gradients only where necessary.\n- color: Preserve source or task relationships through controlled saturation and accent concentration.\n- light-shadow: Translate existing light and shadow into crisp grouped shapes without inventing promotional lighting.\n- hierarchy: Give focal silhouettes and key accents highest clarity.\n- texture: Keep texture limited and subordinate to graphic shape.\n- finish: Resolve as ultra-clean poster or key-art polish without vector sterility.\n- avoid: Anime anatomy imposed by style, chibi or doll construction, photorealism, painterly blending, airbrush softness, mud, clutter, and staging requirements.",
+      "selectors": [
+        "%style_promo_flat_ink",
+        "%pfi",
+        "%promo_flat_ink"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_orpen_oil",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_orpen_oil\nclass: style\nshort_alias: %orpen\nlegacy_aliases: %orpen_oil\nrules:\n- image-form: Loose early-modern oil study built from broad matte pigment masses and observational economy.\n- ground: Let prepared ground or thin underpaint remain perceptible through unresolved passages when compatible.\n- marks: Use broken loaded-brush strokes, scrubbed scumble, wide patches, and occasional contour-following stroke-lines.\n- edges: Use lost-and-found broken edges partially swallowed by surrounding paint.\n- shape-fill: Build visible forms from interlocked paint masses rather than optical surface description.\n- value: Compress tone into broad groups while preserving supplied dark-light organization.\n- color: Translate relationships through muted earth-biased color and restrained warm-cool shifts.\n- light-shadow: Preserve illumination and express it as broad paint masses with subdued accents.\n- hierarchy: Keep recognition through silhouette rhythm, gesture, and major value grouping; allow nonessential passages unresolved.\n- texture: Make broad handwork and matte pigment evident without uniform decorative texture.\n- finish: Read as a restrained intimate oil study with material ambiguity.\n- avoid: Uniform facial refinement, lens behavior, beauty polish, gloss, academic finish, forced figure content, and construction changes.",
+      "selectors": [
+        "%style_orpen_oil",
+        "%orpen",
+        "%orpen_oil"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_calligraphic_marker_ink",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_calligraphic_marker_ink\nclass: style\nshort_alias: %cmi\nlegacy_aliases: none\nrules:\n- image-form: Layered ink-and-marker illustration built from colored chisel-tip calligraphic marks.\n- ground: Keep open paper visible between transparent or semi-transparent marks.\n- marks: Let each mark shift from narrow edge to broad stroke through angle, turn, and pressure; build tone with layered flecks, touches, dashes, and stamps.\n- edges: Define structure through clustered placement and selective sharp edges rather than continuous outline.\n- shape-fill: Build grouped forms from accumulated translucent marks rather than solid fill.\n- value: Construct gradients and value only through layer density and overlapping nib contact.\n- color: Preserve source or task relationships through transparent marker layering.\n- hierarchy: Concentrate denser varied nib logic in recognition-bearing passages and leave supporting areas open.\n- texture: Keep texture tied to chisel-tip contact and paper response.\n- finish: Feel hand-built, lively, elegant, and structurally clear.\n- avoid: Round stipple, cross-hatching, parallel hatching, airbrush tone, smooth blending, flat digital fill, and construction requirements.",
+      "selectors": [
+        "%style_calligraphic_marker_ink",
+        "%cmi"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_toon_oil",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_toon_oil\nclass: style\nshort_alias: %toil\nlegacy_aliases: %toon_oil, %acg\nrules:\n- image-form: Silk-glazed oil illustration with strong graphic readability and quiet painterly atmosphere.\n- ground: Use a prepared painted ground supporting smooth pigment depth without dry sketch residue.\n- marks: Keep brushstroke minimal and build form through layered pigment and selective paint-drawn accents.\n- edges: Use refined clear focal edges and softer supporting transitions.\n- shape-fill: Organize visible content into coherent painted color and shadow masses.\n- value: Preserve relationships through clearly grouped light, midtone, and shadow.\n- color: Translate relationships through restrained color rhythm and controlled warm-cool variation.\n- light-shadow: Preserve supplied illumination and express it with pigment depth and coherent painted shadow.\n- hierarchy: Maintain graphic recognition at focal passages and broader economy elsewhere.\n- texture: Use restrained oil surface without dry sketch texture or synthetic gloss.\n- finish: Resolve as cohesive illustration-led oil where graphic clarity and painterly atmosphere coexist.\n- avoid: Compressed proportions imposed by style, lens behavior, flat digital fill, decorative impasto, gloss, and invented lighting.",
+      "selectors": [
+        "%style_toon_oil",
+        "%toil",
+        "%toon_oil",
+        "%acg"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_ink_watercolor_hierarchy",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_ink_watercolor_hierarchy\nclass: style\nshort_alias: %iwash\nlegacy_aliases: none\nrules:\n- image-form: Warm paper-based ink-and-color illustration with transparent watercolor character.\n- ground: Let visible paper participate actively rather than covering it uniformly.\n- marks: Use confident organic ink, selective descriptive line, transparent washes, dry pigment edges, and directional gestures.\n- edges: Use contrast-relative articulation: dark marks against lighter masses and paper-bright or light accents against dark masses.\n- shape-fill: Establish important local-color regions as clear groups before softer wash variation.\n- value: Favor discrete readable groups with internal wash modulation; retain intentional dark masses.\n- color: Preserve source or task relationships through warm softened pigment and localized stronger accents.\n- light-shadow: Express existing shadows as grouped wash-varied shapes and highlights as paper-bright openings or sparse accents.\n- complex-form: Organize organic complexity into large overlapping masses before selective divisions.\n- geometry: Preserve important hard geometry through ink edges and medium-native shapes.\n- hierarchy: Make resolution fall substantially from recognition-bearing and focal information toward subordinate information.\n- focal: Use clearest contour hierarchy, shape separation, controlled color, and selective detail.\n- supporting: Use fewer internal marks, broader color shapes, softer transitions, and reduced finish.\n- peripheral: Allow broad translucent washes, broken edges, simplified masses, directional gestures, and exposed paper.\n- texture: Use paper grain, dry pigment irregularity, and restrained wash variation only where they support shape.\n- finish: Remain handmade, airy, illustrative, and paper-forward while keeping important structure clear.\n- avoid: Photographic modeling, airbrush gradients, uniform finish, indiscriminate fine line, strand rendering, glossy polish, destructive softness, and sampled content requirements.",
+      "selectors": [
+        "%style_ink_watercolor_hierarchy",
+        "%iwash"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_colored_graphite",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_colored_graphite\nclass: style\nshort_alias: %avel\nlegacy_aliases: %avelune\nrules:\n- image-form: Colored-graphite study rendering on open paper.\n- ground: Keep visible paper active across the image.\n- marks: Use clean outer contour, restrained cross-contour, sparse plane-change marks, localized hatch clusters, and broken dry-media color patches.\n- edges: Establish structure through silhouette, overlap, contour direction, and selective reinforcement rather than uniform outline.\n- shape-fill: Build local-color regions from separate graphite-like marks and lightly layered pencil patches.\n- value: Use discrete value steps and hatch density rather than smooth blended modeling.\n- color: Preserve source or task relationships through a small low-saturation set of clear hue and value regions.\n- hierarchy: Concentrate contour and hatch information where form recognition requires it; leave supporting passages more open.\n- texture: Preserve paper grain and broken dry-media contact.\n- finish: Remain schematic, line-led, handmade, and study-oriented.\n- avoid: Paint, marker, ink-wash, photographic modeling, glossy polish, required figure content, and anatomy or proportion instructions.",
+      "selectors": [
+        "%style_colored_graphite",
+        "%avel",
+        "%avelune"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_softprint",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_softprint\nclass: style\nshort_alias: %sprnt\nlegacy_aliases: %softprint\nrules:\n- image-form: Warm paper-based limited-palette spot-color illustration.\n- ground: Use a visible paper-toned ground.\n- marks: Use dark organic ink contour and sparse interior ink lines.\n- edges: Keep printed edges gently imperfect with subtle ink-density variation.\n- shape-fill: Build broad unmodeled spot-color fields.\n- value: Compress tone into paper, ink, and a few clear color-value groups.\n- color: Translate source or task relationships into two or three muted spot colors plus paper tone.\n- light-shadow: Express existing light and shadow through spot-color grouping without gradients or relighting.\n- hierarchy: Give recognition-bearing contour the clearest organization and reduce subordinate interior description.\n- texture: Use dry screenprint grain and paper response.\n- finish: Read as tactile organic spot printing rather than digital simulation.\n- avoid: Gradients, gloss, photography, painterly modeling, vector-perfect fills, smooth digital surfaces, and content or construction rules.",
+      "selectors": [
+        "%style_softprint",
+        "%sprnt",
+        "%softprint"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_vintage_silver_print",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_vintage_silver_print\nclass: style\nshort_alias: %silver\nlegacy_aliases: %vintage_silver_print\nrules:\n- image-form: Monochrome photographic rendering with a materially printed vintage silver-print response.\n- ground: Let a restrained fiber-paper character remain perceptible through the photographic surface without decorative aging.\n- marks: Form the image through optical exposure, fine photographic grain, print density, and subtle material irregularity rather than drawn or painted marks.\n- edges: Use slight optical softness, compact dark boundaries, and gently resolved shadow transitions without computational edge enhancement.\n- value: Keep deep compact blacks, restrained highlights, broad continuous midtones, gently compressed shadow information, and modest local contrast.\n- color: Translate source or task color relationships into monochrome value separation without visible colorization.\n- light-shadow: Preserve supplied illumination and express it through sustained tonal mass and directional photographic light rather than expanded digital separation.\n- hierarchy: Give recognition-bearing structure sufficient tonal separation while allowing subordinate detail to settle into softer grain and compressed shadow.\n- texture: Preserve fine organic photographic grain and tactile silver-print surface response without overlay-like distress.\n- finish: Read as a materially printed monochrome photograph with restrained resolution and quiet physical irregularity.\n- avoid: Modern HDR, computational sharpening, digital clarity, synthetic crispness, drawn contour, painterly marks, fake-vintage filtering, glossy contemporary polish, and changed lighting.",
+      "selectors": [
+        "%style_vintage_silver_print",
+        "%silver",
+        "%vintage_silver_print"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_glaze_cel",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_glaze_cel\nclass: style\nshort_alias: %gcel\nlegacy_aliases: %glaze_cel\nrules:\n- image-form: Polished illustration combining cel-like graphic separation with smooth glazed tonal modeling.\n- ground: Use a clean illustration ground that supports smooth depth without visible sketch residue or canvas texture.\n- marks: Keep visible marks minimal; use strong dark contour, crisp shape boundaries, and selectively layered ribbon-like accents in high-information passages.\n- edges: Reinforce major silhouettes and recognition-bearing internal divisions while softening selected turning transitions inside bounded forms.\n- shape-fill: Organize content into broad clean local-color masses, restrained hard-edged shadow groups, and selectively glazed internal modeling.\n- value: Preserve clear grouped values while using smooth tonal transitions only where they strengthen volume inside the graphic structure.\n- color: Preserve source or task color relationships through clean local-color masses and controlled warm-cool depth without fixed sampled hues.\n- light-shadow: Translate supplied light into compact highlights, clearly grouped shadow shapes, and selectively softened transitions without relighting.\n- hierarchy: Give focal silhouettes and high-information passages the strongest contour and layered modeling; keep quieter surfaces broad and economical.\n- texture: Maintain a smooth refined low-texture surface with subtle pigment-like depth and minimal brush evidence.\n- finish: Preserve the tension between crisp cel-like readability and softly glazed volume in a cohesive polished illustration.\n- avoid: Flat cartoon fill, heavy comic hatching, loose oil brushwork, photographic rendering, airbrushed realism, glossy 3D polish, and construction rules.",
+      "selectors": [
+        "%style_glaze_cel",
+        "%gcel",
+        "%glaze_cel"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_period_comic_halftone",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_period_comic_halftone\nclass: style\nshort_alias: %pch\nlegacy_aliases: none\nrules:\n- image-form: Printed period-comic illustration built from black line art, discrete flat color separations, and mechanically patterned halftone tone.\n- ground: Let the light paper or print ground remain implicit beneath color separations and visible through screened tonal passages.\n- marks: Use decisive drawn black contour and interior descriptive marks, supplemented by regular printed dot screens rather than hand-rendered tonal texture.\n- edges: Keep silhouettes and important internal divisions sharply ink-defined; let screened tone terminate cleanly against linework and flat color boundaries.\n- shape-fill: Construct local color from broad discrete print shapes, reserving screened fields for controlled intermediate tone, modeled turning, or secondary color mixture.\n- value: Build tonal structure from paper or light fill, flat mid-value color, screened intermediate tone, and solid or near-solid dark ink.\n- color: Derive a compact printable palette from required local-color relationships, using a small set of base separations and screened or overprinted mixtures without prescribing sampled hues.\n- light-shadow: Translate existing illumination into flat shadow shapes, solid ink masses, or bounded halftone fields rather than continuous gradients.\n- hierarchy: Give focal and recognition-bearing structure the strongest contour definition, cleanest color separation, and most controlled screening; simplify subordinate regions.\n- texture: Use regular halftone dots, print-screen pattern, slight registration or ink-density character, and restrained paper interaction as image-forming texture.\n- finish: Read as finished late-20th-century color comic printing: graphic, mechanically reproduced, materially printed, and distinct from modern digitally flat comics.\n- avoid: Smooth digital gradients, airbrush modeling, painterly blending, photographic tone, unrelated texture overlays, arbitrary fixed palettes, uniform dot coverage, vector-perfect flatness, and construction rules.",
+      "selectors": [
+        "%style_period_comic_halftone",
+        "%pch"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_man_ray_experimental_silver",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_man_ray_experimental_silver\nclass: style\nshort_alias: %manray\nlegacy_aliases: none\nrules:\n- image-form: Experimental early-20th-century monochrome photography with materially plausible silver-print and darkroom character.\n- ground: Let restrained fiber-paper response support the photograph without decorative borders, inscriptions, or artificial distress.\n- marks: Form the image through optical exposure, fine grain, print density, selective halation, and restrained darkroom-like tonal response rather than drawn marks or digital effects.\n- edges: Let ordinary boundaries remain optically soft while strong supplied silhouettes, cast-shadow divisions, and locally reversed passages resolve as deliberate graphic edges.\n- value: Organize tone into concentrated illuminated mass, sustained midtone transition, and deep unified shadow, with restrained local tonal reversal where the photographic system warrants it.\n- color: Translate all supplied color relationships into monochrome separation without tinting or colorization.\n- light-shadow: Preserve supplied directional light and express it as a primary photographic structure through compact highlights, graphic shadow mass, subordinate reflected fill, and restrained chemically plausible reversal.\n- hierarchy: Keep recognition-bearing structure readable while allowing subordinate hair, wardrobe, environment, or object passages to merge selectively into shadow or optical abstraction.\n- atmosphere: Use optical simplicity, controlled negative tonal space, and restrained photographic ambiguity without inventing haze or narrative symbolism.\n- texture: Preserve fine organic grain, slight optical softness, subtle halation, and tactile silver-print irregularity.\n- finish: Read as a believable experimental vintage photograph whose unusual tonal behavior remains subordinate to recognition and photographic coherence.\n- avoid: Automatic solarization, arbitrary double exposure, surrealist collage, unrelated symbolic objects, digital glitch, decorative effect stacking, modern HDR, synthetic sharpness, painterly treatment, and imposed composition.",
+      "selectors": [
+        "%style_man_ray_experimental_silver",
+        "%manray"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_surreal_darkroom",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_surreal_darkroom\nclass: style\nshort_alias: %sdark\nlegacy_aliases: %mr3, %style_surreal_darkroom_intervention\nrules:\n- image-form: Experimental gelatin-silver photographic rendering in which believable optical capture remains the base and at least one consequential darkroom event materially destabilizes how an important depicted form is perceived.\n- ground: Preserve restrained fiber-paper response, print density, and physical darkroom character, but never let aged paper, border wear, chemical staining, or surface distress serve as the principal experimental event.\n- marks: Form the image through exposure, grain, print density, optical softness, contact-shadow behavior, and chemically plausible development; use one selected process intervention such as solarization, negative reversal, masking, contact exposure, halation, enlargement distortion, or local dissolution as structural photographic evidence rather than decoration.\n- edges: Keep ordinary passages optically photographic, then make selected consequential edges behave impossibly but photographically through dark-light reversal, luminous contour, contact silhouette, partial dissolution, or abrupt exposure boundary.\n- shape-fill: Preserve continuous photographic mass across most of the image; within the selected intervention, allow an important form or spatial relationship to collapse into luminous, dark, reversed, translucent, or contact-derived photographic shape.\n- value: Build substantial monochrome tonal mass from deep unified darks, continuous midtones, and controlled highlights, then introduce a localized tonal contradiction strong enough to alter the reading of form rather than merely age the print.\n- color: Translate supplied color into monochrome silver-print separation without tinting or decorative colorization.\n- light-shadow: Preserve supplied illumination as the physical basis of the photograph while making one bounded region of light or shadow behave as an active photographic event through reversal, banding, silhouette, contact shadow, halation, or sharply bounded exposure.\n- hierarchy: Establish an intelligible conventionally photographic world, then concentrate the strongest intervention in one or a few structurally or psychologically important passages so the strange is unmistakable because the surrounding normal remains credible.\n- focal: Make the primary passage carry a decisive photographic contradiction that intersects recognition-bearing form, gesture, or spatial structure while preserving enough traceability for the viewer to recognize what has been transformed.\n- supporting: Keep supporting forms materially photographic and comparatively stable, using grain, optical softness, print density, and restrained tonal manipulation to make the focal contradiction believable.\n- peripheral: Let peripheral information simplify into deep tone, enlargement softness, negative space, broad exposure mass, or partial disappearance only when it strengthens the internal photographic event rather than functioning as generic vignette or distressed framing.\n- atmosphere: Produce uncanniness through contradiction between credible photographic description and impossible photographic behavior, not through fantasy scenery, theatrical haze, or antique-print decoration.\n- texture: Use organic silver grain, subtle halation, physical print response, and restrained chemical irregularity as supporting material evidence; surface texture and border damage alone never satisfy the style.\n- finish: Read as a materially credible experimental darkroom photograph whose limited internal intervention changes the perception of reality; a conventional portrait or portrait with vintage monochrome treatment is incomplete.\n- avoid: Experimental evidence confined to borders or surface distress, generic antique filtering, conventional glamour or studio photography with aged texture, automatic whole-image solarization, weak decorative halos, effect stacking, arbitrary surreal objects, invented composition, modern HDR, computational sharpness, glossy digital monochrome, and painterly or drawn treatment.",
+      "selectors": [
+        "%style_surreal_darkroom",
+        "%sdark",
+        "%mr3",
+        "%style_surreal_darkroom_intervention"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_brushed_naturalism",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_brushed_naturalism\nclass: style\nshort_alias: %brnat\nlegacy_aliases: none\nrules:\n- image-form: Opaque, oil-like naturalist painting on textured canvas, combining softly modeled focal passages with openly brushed supporting passages.\n- marks: Blend small overlapping strokes within smoothly turning forms; use broader dragged strokes, short dabs, and directional streaks where surface complexity or subordinate description permits visibly separate marks.\n- edges: Keep important silhouettes clear but hand-painted, with small irregularities and selective dark reinforcement; soften internal turning transitions without a continuous graphic outline.\n- value: Model focal volume through connected midtones and gradual transitions; resolve supporting passages through broader tonal patches while retaining the supplied light-dark relationships.\n- color: Preserve local-color relationships and relative color intensity differences, keeping quiet mixtures nuanced and stronger color fields clear; vary adjacent paint notes subtly in temperature rather than imposing a fixed palette.\n- light-shadow: Translate existing illumination into softly joined opaque paint tones, with restrained highlights and color shadow mixtures rather than glossy accents.\n- hierarchy: Give recognition-bearing passages finer tonal and edge control while allowing surrounding description to remain broader and more visibly brushed; maintain this difference within one continuous painted surface.\n- complex-form: Express existing fibrous or irregular surface detail through selective directional streaks and clustered dabs over broader color masses, varying mark scale with descriptive importance.\n- texture: Let fine canvas weave and modest brush ridges remain perceptible through the paint, with quieter brush relief in blended passages and stronger stroke evidence in broken passages.\n- finish: Read as a complete, matte to low-sheen hand-painted image with resolved focal modeling and economical surrounding description.\n- avoid: Uniformly loose block-in, uniformly smooth glazing, heavy impasto, outlined flat-color illustration, airbrushed gradients, photographic microdetail, and decorative texture overlays.",
+      "selectors": [
+        "%style_brushed_naturalism",
+        "%brnat"
+      ],
+      "description": "style definition"
+    },
+    {
+      "id": "visual.style_impasto_relief",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: %style_impasto_relief\nclass: style\nshort_alias: %impast\nlegacy_aliases: %impasto\nrules:\n- image-form: Construct the image as a materially convincing impasto oil painting, with forms represented through applied pigment rather than photographic surfaces or simulated paint filters.\n- ground: Establish a prepared painting ground beneath opaque and semi-opaque pigment passages; allow the ground to contribute to tonal unity where naturally exposed.\n- marks: Use loaded brushwork and palette-knife application with visible directional ridges, compressed edges, broken deposits, and varied mark scale. Marks should follow and reinforce depicted form.\n- edges: Organize firm, broken, and lost edges through pigment placement, directional strokes, and adjoining color masses. Preserve focal clarity without photographic sharpening.\n- value: Establish coherent light, transitional, and shadow masses. Maintain structural readability through deliberate value relationships rather than uniformly increasing local detail.\n- color: Build color through substantial pigment mixtures, adjacent color passages, and selective broken-color interactions. Preserve scene-derived color relationships without imposing a fixed palette.\n- light-shadow: Translate established illumination into painted value and color relationships. Keep physical paint relief coherent with supported artwork-reproduction illumination, distinct from depicted scene light; pigment load or thickness does not independently increase brightness or create a highlight on every ridge.\n- hierarchy: Concentrate structural definition and controlled finer handling at focal features. Distribute heavier impasto according to form, material, and compositional importance rather than uniformly across the image.\n- texture: Express tactile paint thickness through accumulated pigment, palette-knife ridges, brush deposits, and localized surface relief. Distinguish the physical painting surface from textures belonging to depicted objects.\n- finish: Present a unified, tactile oil painting with convincing pigment mass, deliberate mark-making, and coherent painterly construction. Permit high-fidelity reproduction of the physical artwork without converting the represented subject into a photograph.\n- avoid: Photographic skin rendering, digital oil-paint filters, uniform embossed texture, indiscriminate microdetail, arbitrary paint chips, repeated disconnected polygonal deposits, uniform small facets with isolated bright highlights, artificial sharpening, invented lighting, decorative texture unrelated to form, and subject-specific content requirements.",
+      "selectors": [
+        "%style_impasto_relief",
+        "%impast",
+        "%impasto"
+      ],
+      "description": "style definition"
+    }
+  ],
+  "resources": []
+}

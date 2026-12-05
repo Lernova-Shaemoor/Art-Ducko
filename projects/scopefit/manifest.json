@@ -1,0 +1,12 @@
+{
+  "id": "scopefit",
+  "title": "SCOPEFIT",
+  "description": "Resolve a caller's named field, classify supplied evidence within it and describe distinct designs at an exact SCOPE and FIT. The caller owns source permissions, edit targets, rendering and delivery.",
+  "aliases": [],
+  "modules": [
+    "scopefit.semantics"
+  ],
+  "entry": "context.scopefit",
+  "opening": [],
+  "interface": "projects/scopefit/interface.json"
+}

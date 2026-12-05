@@ -19,12 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       release_tag: ${{ steps.version.outputs.tag }}
+      apps: ${{ steps.targets.outputs.apps }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python tools/build_release.py --output "$RUNNER_TEMP/release"
+      - name: Discover launch targets
+        id: targets
+        run: |
+          targets=$(python tools/recipient_actions.py targets)
+          apps=$(jq -c '[.include[] | select(.kind == "app") | .id]' <<< "${targets#targets=}")
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: art-ducko-release
@@ -48,9 +55,40 @@ jobs:
           fi
           [[ "$tag" =~ ^art-ducko-[a-z0-9]+([.-][a-z0-9]+)*$ ]]
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-  publish:
-    if: needs.qualify.outputs.release_tag != ''
+  launch_package:
     needs: qualify
+    if: needs.qualify.outputs.apps != '[]'
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.qualify.outputs.apps) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: art-ducko-release
+          path: ${{ runner.temp }}/release
+      - name: Select the verified application
+        env:
+          APP_ID: ${{ matrix.app }}
+        run: |
+          set -euo pipefail
+          [[ "$APP_ID" =~ ^[a-z0-9][a-z0-9_-]*$ ]]
+          cd "$RUNNER_TEMP/release"
+          sha256sum --check SHA256SUMS
+          mkdir "$RUNNER_TEMP/launch"
+          files=(art_ducko_app_"${APP_ID}"_[0-9]*.zip)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" ]]
+          cp -- "${files[0]}" "$RUNNER_TEMP/launch/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launch-${{ matrix.app }}
+          path: ${{ runner.temp }}/launch/*.zip
+          if-no-files-found: error
+  publish:
+    needs: [qualify, launch_package]
+    if: >-
+      always() && needs.qualify.result == 'success' && needs.qualify.outputs.release_tag != '' &&
+      (needs.launch_package.result == 'success' || needs.qualify.outputs.apps == '[]')
     runs-on: ubuntu-latest
     concurrency: publish-${{ needs.qualify.outputs.release_tag }}
     permissions:
@@ -72,6 +110,8 @@ jobs:
           files="$RUNNER_TEMP/release"
           (cd "$files" && sha256sum --check SHA256SUMS)
 
+          python tools/launch_notes.py "$files" --repository "$GH_REPO" --tag "$RELEASE_TAG" \
+            --commit "$(git rev-parse HEAD)" --run "$GITHUB_RUN_ID" > "$RUNNER_TEMP/launch-notes.md"
           ref="refs/tags/$RELEASE_TAG"
           remote_tag=$(git ls-remote --refs origin "$ref")
           if [[ -z "$remote_tag" ]]; then
@@ -83,7 +123,7 @@ jobs:
           draft=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
             jq -r --arg tag "$RELEASE_TAG" '.[] | select(.tag_name == $tag) | .draft')
           if [[ -z "$draft" ]]; then
-            gh release create "$RELEASE_TAG" --draft --verify-tag --generate-notes
+            gh release create "$RELEASE_TAG" --draft --verify-tag --notes-file "$RUNNER_TEMP/launch-notes.md"
             draft=true
           fi
           [[ "$draft" == true || "$draft" == false ]]
@@ -93,5 +133,5 @@ jobs:
           gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/published"
           diff -qr "$files" "$RUNNER_TEMP/published"
           if [[ "$draft" == true ]]; then
-            gh release edit "$RELEASE_TAG" --draft=false
+            gh release edit "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/launch-notes.md" --draft=false
           fi

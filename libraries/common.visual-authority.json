@@ -1,0 +1,30 @@
+{
+  "id": "common.visual-authority",
+  "title": "Visual authority",
+  "description": "Visual intent, references, preservation, actual output and renderer composition.",
+  "related": [],
+  "bundles": {
+    "contract.visual": [
+      "contract.visual"
+    ],
+    "all": [
+      "contract.visual"
+    ],
+    "default": [
+      "contract.visual"
+    ]
+  },
+  "records": [
+    {
+      "id": "contract.visual",
+      "kind": "rule",
+      "requires": [],
+      "selectors": [
+        "contract:visual"
+      ],
+      "description": "Field-specific visual authority and actual finished-target preparation.",
+      "text": "Identify the requested subject, action, visual treatment, composition, framing and deliverable. Distinguish what each reference supplies: likeness, pose, costume, scene, or surface treatment. Preserve the subject’s identifiable features, visible clothing, coverage and material contact points unless the person authorizes a specific wardrobe edit. Apply the selected treatment to the intended image. Explicitly resolve conflicts between source framing and a requested new pose or layout. Before dispatch, compare the planned image with the requested changes. After rendering, inspect the actual returned image against the same criteria. Report any unresolved mismatch to the user. Keep credentials, private artifacts and unrelated images out of provider calls."
+    }
+  ],
+  "resources": []
+}

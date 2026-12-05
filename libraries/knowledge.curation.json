@@ -1,0 +1,28 @@
+{
+  "id": "knowledge.curation",
+  "title": "Artifact curation tools",
+  "description": "Content inspection, versioned annotation and resumable private bulk-selection helpers for Librarian.",
+  "related": [
+    "knowledge.stewardship"
+  ],
+  "bundles": {
+    "default": [
+      "resource.librarian_curation"
+    ],
+    "all": [
+      "resource.librarian_curation"
+    ]
+  },
+  "records": [],
+  "resources": [
+    {
+      "id": "resource.librarian_curation",
+      "path": "portable/runtime/librarian_curation.py",
+      "description": "Inspect actual content, validate annotations, prepare amendments and budgeted candidate plans.",
+      "requires": [
+        "resource.service_controls"
+      ],
+      "selectors": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "wayfinder",
+  "title": "Wayfinder",
+  "voice": "Aeris",
+  "description": "Career evidence, discovery, strategy, action and portable state.",
+  "aliases": [
+    "aeris",
+    "career"
+  ],
+  "modules": [
+    "context.wayfinder",
+    "career.discovery",
+    "career.foundations",
+    "career.operations",
+    "career.state",
+    "career.strategy",
+    "common.exchange",
+    "rendering.transport"
+  ],
+  "entry": "context.wayfinder",
+  "opening": [],
+  "interface": "projects/wayfinder/interface.json"
+}

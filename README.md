@@ -2,36 +2,38 @@
 
 # Art Ducko
 
-Art Ducko packages an assistant’s instructions, tools and project files so someone else can open the project and use it. Its Core reads and verifies a release. Milton is the architecture project. System Builder is the app that opens with Milton and can bring additional projects into the same workspace.
+Hand your AI this request:
 
-This repository publishes Art Ducko releases and their matching builder source.
+> Open https://github.com/Lernova-Shaemoor/Art-Ducko and help me start Art Ducko.
 
-## Choose a download
+“Start Art Ducko” means **Art Ducko Studio**, the visual workspace with Iris. For a different app, name it or describe what you want to do. **Art Ducko Photobooths** is for a phone portrait, **Wayfinder** helps with career decisions and applications, and **System Builder** opens with Milton for building projects or requesting an independent PR review. Each release lists the apps it actually ships.
 
-**Start with the System Builder app.** You can talk through an idea there, then build it with Milton in the same workspace. Work is the recommended host for building. The release also includes Milton as a standalone project for anyone who specifically wants that form.
+## Start an app in Work
 
-| What you want to do | ZIP to download |
-| --- | --- |
-| Chat with Milton or build projects in an extensible workspace | `art_ducko_app_system-builder_<epoch>.zip` |
-| Open Milton as one standalone project | `art_ducko_project_milton_<epoch>.zip` |
+1. Choose a published stable release. For a new installation, use the latest stable release. Your AI can find your app under **Start an app** and give you its entire Instructions block. If that release lacks the app you requested, tell the user what is available before choosing anything else.
+2. In your Work project, open **••• → Project settings → Instructions**, paste the block and save. Use a project with a GitHub connection that can read this public repository and with Python execution available.
+3. Open a **new conversation** in that project and send `.` or `start`. Wait for the app’s READY banner and greeting. Your saved Instructions keep using the version you picked. To upgrade or roll back, replace them with that app’s block from the release you want.
 
-The 19 digits in place of `<epoch>` identify the release build in Unix nanoseconds. Choose one ZIP. Both start with Milton. System Builder has its own app manifest where you can add projects as areas or services in your copy of the source.
+[Choose a release](https://github.com/Lernova-Shaemoor/Art-Ducko/releases) · [Launcher verification and repair](LAUNCH.md)
 
-## Start a build in Work
+## Build an app from source
 
-1. Open **Releases** on this repository’s home page. From the same release, download `BOOT.txt` and the **System Builder app** ZIP under **Assets**.
-2. Give a fresh Work project the unopened ZIP and put the contents of `BOOT.txt` in its project instructions. Use a host that can read the complete ZIP and execute its Python reader.
-3. Send a first message. Milton introduces himself and helps connect your GitHub copy of Art Ducko. To explore first, try “Show me the skills available for building a project.” To build one, try “Help me make a project that counts nonblank lines in a poem.”
+Tell your AI “Build and verify Art Ducko Studio” or name another app. Use a clean checkout of a tag that includes that app, Python 3.11 or newer on Linux, and a new output directory. To build and verify every shipped download from the repository root, run:
 
-Opening a published project requires no repository or external account. To have Milton build and maintain one for you, send Milton the link to **the GitHub repository you want to build in** when he asks. An empty repository works. If GitHub access needs fixing, tell him when it’s fixed and he’ll continue. Once your empty repository is connected, Milton copies the matching tagged source into it, verifies the full tree and tells you the commit. The copy runs the same release builder as this distribution. Milton checks the release in your repository against the original downloads and sends you its link. Later issues, pull requests and releases for your projects belong in your copy. After you merge a project, its ZIP appears in your repository’s Releases. The builder uses Python 3.11 or newer on Linux. The host guide explains the two package entries, optional image providers and what to do if a capability is missing.
+```sh
+python3 tools/qualify.py --output downloads
+(cd downloads && sha256sum --check SHA256SUMS)
+```
 
-[Host setup and troubleshooting](docs/hosts/setup.md) · [Build your first project](docs/build-a-project.md) · [Architecture](docs/architecture.md)
+The requested app’s file is `downloads/art_ducko_app_<app-id>_<epoch>.zip`. Match the app to its manifest under `apps/`. Return the actual filename and its SHA-256 from `downloads/SHA256SUMS` after verification.
 
-To build the same downloads from the repository root, run `python tools/build_release.py --output downloads` with a fresh output folder. The included workflow runs that command and publishes the resulting files to this repository’s Releases page.
+To build your own project with Milton, start System Builder and give him your repository link. To request a review, give him the pull request link. Its repository is the review target. Your build project stays selected.
+
+[Host setup](docs/hosts/setup.md) · [Build your first project](docs/build-a-project.md) · [Architecture](docs/architecture.md)
 
 ## Sharing a project
 
-You can give someone your own project ZIP for free with its unchanged Art Ducko Core inside. Keep the original credits and notice, and identify your own contributions. Contact the Art Ducko repository owner for permission before selling Art Ducko, Milton, or a project that includes Core.
+You can give someone your own project ZIP for free with its unchanged Art Ducko Core inside. Keep the original credits and notice, and identify your own contributions. Contact the Art Ducko repository owner for permission before selling Art Ducko, its included apps, projects or services, or a project that includes Core.
 
 [Read the preview terms](LICENSE.txt)
 
@@ -44,7 +46,3 @@ The original 1,254 × 1,254 PNG is in the brand assets folder. Keep the proporti
 ## Reporting problems
 
 For a problem with your copy, open an issue in your own repository and include the release version, what you tried and what happened. Report security concerns privately to the repository owner.
-
-## First edition
-
-This edition includes the standalone Core, Milton, the matching source builder and a repeatable Line Counter example. Each release includes the boot text, Core, standalone Milton project ZIP, System Builder app ZIP, preview terms and SHA-256 checksums. The source archive for that release tag supplies the builder.

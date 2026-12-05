@@ -1,0 +1,15 @@
+{
+  "id": "prompt-retention",
+  "title": "Prompt Retention",
+  "description": "Preserve and inspect exact assistant-authored image-call evidence.",
+  "aliases": [],
+  "modules": [
+    "context.prompt-retention",
+    "art.diagnostics",
+    "common.exchange",
+    "runtime.services"
+  ],
+  "entry": "context.prompt-retention",
+  "opening": [],
+  "interface": "projects/prompt-retention/interface.json"
+}

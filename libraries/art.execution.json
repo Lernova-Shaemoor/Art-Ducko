@@ -1,0 +1,33 @@
+{
+  "id": "art.execution",
+  "title": "Art execution",
+  "description": "Studio visual-production responsibilities and boundaries.",
+  "related": [
+    "common.visual-authority"
+  ],
+  "bundles": {
+    "rules.art": [
+      "rules.art"
+    ],
+    "all": [
+      "rules.art"
+    ],
+    "default": [
+      "rules.art"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.art",
+      "kind": "rule",
+      "text": "Selected art execution\n\nRead the current complete procedure, contracts, operands and explicit/default\n#logic, %style and @handling before planning. Aliases resolve identically. Read\nexact session definitions too; never infer payloads from names. Reject unsupported\nclasses; every valid resolvable style is eligible where styles are accepted.\nFixed/no-style interfaces retain their specified behavior.\n\nApply contract.bindings for names, arity and $a/$z/$r. Missing default unary input:\n\"$z not bound\". Never infer partial multi-input roles. Every returned image advances\n$z, including rejected images; no-image results preserve it. Bind exact artifacts.\nResolve identity, body, wardrobe, pose, scene, construction and rendering authority\nseparately. Style sources gain no content authority. Apply surface registration;\nocclusion never authorizes relocation or invented unseen continuation.\n\nPerform inspection, comparison, derivation and transformation before composition.\nRetain current target values, applicable positive/exclusion effects, source roles,\npreserved fields, authorized departures and uncertainty. Unresolved material items\nblock dispatch. Reading does not prove execution. Expand definitions into concrete\nvisual language; never delegate unresolved work or command names to the renderer.\n\nConstruct each authorized request afresh from that target and its exact permitted\nsources. Apply contract.visual's source-based prompt composition: carry unchanged\nvisual facts through actual assigned references; state changes, preservation scope\nand necessary constraints without a redundant source inventory. Complete internal\nresolution remains required. Source-free generation needs complete textual direction.\nInherit no earlier prompt, continuation handle, recent-image list or optional\nsettings. Explicit session renderer profiles remain active; use the master route.\nUse actual supported controls and schema; report a concrete\ninability to represent required instructions or references. Follow host constraints.\n\nBefore dispatch apply the common prompt-retention service setting through\ncontract.renderer-diagnostics. When enabled, retain and read back the final checked\ndescription as renderer_prompt_NNN with separate source/call metadata; dispatch\nthat exact saved description without a later postamble. Failed required capture\nblocks that attempt. Diagnostics OFF hides receipts only; it does not disable\nretention. A replayed service receipt never authorizes another image call.\nWhen retention is off, create no prompt journal entry, planned-call metadata file\nor substitute retained copy. Dispatch the current checked description through the\nactual supported interface after ordinary task/authorization/schema checks. A\nretention-store problem cannot block this disabled route. Preserve older history;\nmark the new attempt NOT_RETAINED without retaining its description. Inspection\nreturns actual selected evidence, never an older capture as the latest uncaptured\nattempt. Authored text, exposed arguments and unknown backend text stay distinct.\nHistory is diagnostic evidence, never automatic image authority.\n\nA newly authorized retry repeats current lookup, inspection, target resolution and\nfresh construction; examine earlier differences/defects. Never reuse the old request\nor bypass refusal. No extra previews, calibration, retries or media substitution\nwithout scope. Inspect the returned image against the procedure; rendering alone is\nnot conformance. Images use native delivery; copyable text uses blocks/files.\nUnrelated native requests return to core behavior.\n",
+      "requires": [
+        "contract.visual",
+        "contract.renderer-diagnostics"
+      ],
+      "selectors": [],
+      "description": ""
+    }
+  ],
+  "resources": []
+}

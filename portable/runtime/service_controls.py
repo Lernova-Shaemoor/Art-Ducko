@@ -20,8 +20,7 @@ class ServiceError(ValueError):
 
 
 def stored_format(value, domain):
-    """Accept the public service record for the requested domain."""
-    return value == f'art-ducko-{domain}'
+    return value == 'art-ducko-' + domain
 
 
 def require(condition, message):
@@ -207,6 +206,14 @@ class Services:
             else:
                 require(handle is None, 'unverified worker handle')
         for identity, row in state['services'].items():
+            require(type(row.get('suspended', False)) is bool and
+                    (row.get('local_instance') is None or isinstance(row['local_instance'], str)),
+                    'invalid logical service instance')
+            retire = row.get('retirement')
+            if retire:
+                require(retire['operation'] in ('stop', 'restart') and
+                        retire['child_id'] == row.get('worker', {}).get('child_id'),
+                        'retirement does not identify the bound instance')
             if 'last_call' in row:
                 require(calls.get(row['last_call'], {}).get('service') == identity,
                         'service history lost its original call')
@@ -316,6 +323,10 @@ class Services:
                     'availability': 'unchecked' if entry['implemented'] else 'unavailable',
                     'blocker': None, 'last_execution': None}
                     for identity, entry in self.definitions.items()}, 'executions': {}}
+        if self.deployment:
+            for service in self.deployment['local_services']:
+                row = state['services'][service]
+                row['local_instance'] = str(uuid.uuid4()) if row['enabled'] else None
         with (self.root / 'state.json').open('xb') as stream:
             stream.write(encoded(state))
         return self._boot_status()
@@ -387,7 +398,12 @@ class Services:
                 rows[-1]['worker'] = item.get('worker')
             if self.deployment and self.ticket is None:
                 rows[-1]['backend'] = 'worker' if key in self.deployment['workers'] else 'local'
-                rows[-1]['launches'] = [v for v in state.get('worker_starts', {}).values() if v['service'] == key]
+                launches = [v for v in state.get('worker_starts', {}).values() if v['service'] == key]
+                rows[-1]['launches'] = launches
+                instance = self._instance(item, key, launches, state.get('closed', False))
+                rows[-1].update(configured=True, starts_on_boot=definition['default_enabled'],
+                                instance=instance, retirement=item.get('retirement'),
+                                last_response=item.get('last_response'), current_responsiveness='unverified')
             if call:
                 rows[-1]['call_mode'] = call['mode']
             if call and key == call['service'] and call['mode'] == 'explicit':
@@ -407,6 +423,29 @@ class Services:
     def _local_target(self, service):
         return 'local/' + self.deployment['app'] + '/' + service
 
+    def _local_instance(self, row, identity):
+        # Earlier installed ledgers used their logical route as the local instance.
+        return row.get('local_instance', self._local_target(identity) if row['enabled'] else None)
+
+    def _instance(self, row, identity, launches, closed):
+        if identity in self.deployment['local_services']:
+            handle = None if closed or row.get('suspended') else self._local_instance(row, identity)
+            status = 'active' if handle else 'failed' if row.get('local_failure') else 'stopped'
+            return {'state': status, 'id': handle}
+        worker = row.get('worker')
+        if worker:
+            status = 'stopping' if closed or row.get('retirement') else 'bound'
+            return {'state': status, 'id': worker['child_id']}
+        if row.get('suspended') or closed:
+            status = 'stopped'
+        elif any(v['status'] == 'starting' for v in launches):
+            status = 'starting'
+        elif row.get('availability') == 'blocked':
+            status = 'failed'
+        else:
+            status = 'stopped'
+        return {'state': status, 'id': None}
+
     def _boot_status(self):
         result = self.list()
         if self.deployment:
@@ -421,7 +460,8 @@ class Services:
         actions = []
         for identity in identities:
             row = state['services'][identity]
-            if identity not in self.deployment['workers'] or row.get('worker') or not (row['enabled'] or explicit):
+            if (identity not in self.deployment['workers'] or row.get('worker') or row.get('suspended')
+                    or row.get('retirement') or not (row['enabled'] or explicit)):
                 continue
             if any(v['service'] == identity and v['status'] == 'starting' for v in state.get('worker_starts', {}).values()):
                 continue
@@ -470,7 +510,8 @@ class Services:
                     'worker reservation needs a unique live handle')
             launch.update(status='ready', child_id=handle)
             worker = {k: report[k] for k in ('parent_id', 'release', 'service', 'child_id')}
-            row.update(worker=worker, availability='available', blocker=None)
+            row.update(worker=worker, availability='available', blocker=None,
+                       last_response={'instance': handle, 'at': now(), 'kind': 'boot'})
             for call in state.get('calls', {}).values():
                 if call['service'] == identity and call['status'] == 'prepared':
                     require(call.get('replaced_child_id') and call['expected_child_id'] is None,
@@ -513,6 +554,7 @@ class Services:
                 require(launch['host_status'] == report['host_status'], 'worker loss evidence conflict')
                 return {'status': 'lost', 'actions': [], 'replayed': True}
             row = state['services'][identity]
+            require(not row.get('retirement'), 'use worker-stopped to settle this retirement')
             require(row.get('worker', {}).get('child_id') == report['child_id'] and
                     not any(c['service'] == identity and c['status'] in ('prepared', 'ready')
                             for c in state.get('calls', {}).values()) and
@@ -534,27 +576,110 @@ class Services:
                     and all(op['status'] != 'pending' for op in state['executions'].values())
                     and all(v['status'] != 'starting' for v in state.get('worker_starts', {}).values()),
                     'reconcile active calls, effects and worker launches before shutdown')
-            pending = [row['worker'] for row in state['services'].values() if row.get('worker')]
-            actions = [] if state.get('closed') else [dict(action='stop_worker', **worker) for worker in pending]
+            bound = [row for row in state['services'].values() if row.get('worker')]
+            pending = [row['worker'] for row in bound]
+            actions = [] if state.get('closed') else [
+                dict(action='stop_worker', **row['worker']) for row in bound if not row.get('retirement')]
             state['closed'] = True
         return {'closed': True, 'actions': actions, 'pending_stops': pending}
 
     def worker_stopped(self, identity, report):
+        """A host observation of this handle completes the requested retirement."""
         self._parent()
-        require(type(report) is dict and set(report) == {'child_id', 'host_status'}
-                and report['host_status'] in ('stopped', 'gone'), 'confirmed worker shutdown required')
+        require(type(report) is dict and {'child_id', 'host_status'} <= set(report)
+                <= {'child_id', 'host_status', 'slot_released'} and
+                report['host_status'] in ('stopped', 'gone', 'unknown') and
+                ('slot_released' not in report or type(report['slot_released']) is bool),
+                'report host stop evidence for the exact worker')
         with self._transaction() as state:
-            require(state.get('closed'), 'app shutdown required')
             launch = next((v for v in state.get('worker_starts', {}).values() if
                            v['service'] == identity and v.get('child_id') == report['child_id']), None)
             require(launch and launch['status'] in ('ready', 'stopped'), 'unknown worker stop acknowledgement')
-            if launch['status'] != 'stopped':
-                row = state['services'][identity]
-                require(row.get('worker', {}).get('child_id') == report['child_id'],
-                        'stop acknowledgement does not match the current worker')
-                del row['worker']
-                launch['status'] = 'stopped'
-        return {'status': 'stopped', 'child_id': report['child_id']}
+            if launch['status'] == 'stopped':
+                require(report['host_status'] != 'unknown', 'worker retirement already confirmed')
+                return {'status': 'stopped', 'child_id': report['child_id'], 'actions': [], 'replayed': True}
+            row = state['services'][identity]
+            retire = row.get('retirement') or {}
+            require((state.get('closed') or retire.get('child_id') == report['child_id'])
+                    and row.get('worker', {}).get('child_id') == report['child_id'],
+                    'no matching retirement for current worker')
+            if report['host_status'] == 'unknown':
+                row.update(availability='blocked', blocker='Host has not confirmed worker retirement.')
+                return {'status': 'unknown', 'child_id': report['child_id'], 'actions': []}
+            del row['worker']
+            row.pop('retirement', None)
+            launch.update(status='stopped', host_status=report['host_status'],
+                          slot_released=report.get('slot_released'), stopped_at=now())
+            row.update(availability='unchecked', blocker=None)
+            actions = []
+            if retire.get('operation') == 'restart' and not state.get('closed'):
+                row['suspended'] = False
+                actions = self._reserve_workers(state, [identity], explicit=True)
+        return {'status': 'stopped', 'child_id': report['child_id'], 'actions': actions}
+
+    def lifecycle(self, identity, operation, request_id):
+        """Reserve one scoped transition. Keep the original request ID across retries."""
+        self._parent()
+        definition = self._definition(identity)
+        require(self.deployment and definition['implemented'], 'implemented installed service required')
+        require(operation in ('start', 'stop', 'restart') and type(request_id) is str and
+                0 < len(request_id.strip()) <= 200, 'supply a stable lifecycle request ID')
+        with self._transaction() as state:
+            require(not state.get('closed'), 'app session is shut down')
+            ledger = state.setdefault('lifecycle_requests', {})
+            key = digest([identity, request_id])
+            if key in ledger:
+                require(ledger[key] == operation, 'lifecycle request identity conflict')
+                return {'action': 'reconcile', 'service': identity, 'actions': [], 'replayed': True}
+            row = state['services'][identity]
+            if row.get('retirement'):
+                return {'action': 'reconcile_retirement', 'retirement': row['retirement'], 'actions': []}
+            starting = any(v['service'] == identity and v['status'] == 'starting'
+                           for v in state.get('worker_starts', {}).values())
+            if starting:
+                return {'action': 'reconcile_launch', 'service': identity, 'actions': []}
+            if operation != 'start':
+                require(not any(c['service'] == identity and c['status'] in ('prepared', 'ready')
+                                for c in state.get('calls', {}).values()) and
+                        not any(e['service'] == identity and not e.get('direct_area') and e['status'] == 'pending'
+                                for e in state['executions'].values()),
+                        'reconcile this service’s active call or effect before retirement')
+            ledger[key] = operation
+            actions = []
+            worker = row.get('worker')
+            if operation != 'start' and worker:
+                row['retirement'] = {'child_id': worker['child_id'], 'operation': operation, 'request_id': request_id}
+                row['suspended'] = True
+                actions = [dict(worker, action='stop_worker')]
+            else:
+                row['suspended'] = operation == 'stop'
+                if identity in self.deployment['local_services']:
+                    old = self._local_instance(row, identity)
+                    if operation == 'stop':
+                        row.update(local_instance=None, availability='unchecked', blocker=None, local_failure=False)
+                    elif operation == 'restart' or old is None:
+                        row.update(local_instance=str(uuid.uuid4()), availability='unchecked', blocker=None, local_failure=False)
+                        actions = [dict(action='initialize_local', service=identity, instance=row['local_instance'])]
+                    else:
+                        row['local_instance'] = old
+                elif operation != 'stop':
+                    actions = self._reserve_workers(state, [identity], explicit=True)
+        return {'action': operation, 'service': identity, 'actions': actions, 'replayed': False}
+
+    def local_failed(self, identity, report):
+        """Record a failed Chat project reload against its exact logical instance."""
+        self._parent()
+        require(self.deployment and identity in self.deployment['local_services'] and type(report) is dict
+                and set(report) == {'instance', 'problem'} and isinstance(report['instance'], str)
+                and isinstance(report['problem'], str) and report['problem'].strip(), 'local initialization failure required')
+        with self._transaction() as state:
+            row = state['services'][identity]
+            require(self._local_instance(row, identity) == report['instance'], 'local instance no longer current')
+            require(not any(c['service'] == identity and c['status'] in ('ready', 'prepared')
+                            for c in state.get('calls', {}).values()), 'settle pending local calls first')
+            row.update(local_instance=None, suspended=True, local_failure=True,
+                       availability='blocked', blocker=report['problem'])
+        return {'service': identity, 'status': 'failed', 'actions': []}
 
     def set_instance_alias(self, alias):
         self._parent()
@@ -583,7 +708,14 @@ class Services:
         require(not enabled or definition['implemented'], 'service implementation unavailable: ' + identity)
         with self._transaction() as state:
             require(not state.get('closed'), 'app session is shut down')
-            state['services'][identity]['enabled'] = enabled
+            item = state['services'][identity]
+            if enabled and self.deployment:
+                require(not item.get('retirement'), 'reconcile pending service retirement before enabling')
+                if identity in self.deployment['local_services'] and not self._local_instance(item, identity):
+                    item['local_instance'] = str(uuid.uuid4())
+                    item.update(local_failure=False, availability='unchecked', blocker=None)
+                item['suspended'] = False
+            item['enabled'] = enabled
             actions = self._reserve_workers(state, [identity]) if enabled else []
         result = self.list(identity)
         if self.deployment:
@@ -597,6 +729,7 @@ class Services:
                  'availability': state['services'][identity]['availability']}
                 for identity, entry in self.definitions.items()
                 if not state.get('closed') and entry['implemented'] and state['services'][identity]['enabled'] and
+                not state['services'][identity].get('suspended') and
                 event in entry['events'] and ('*' in entry['areas'] or area in entry['areas'])]
 
     def begin(self, identity, event_id, event, area, fingerprint):
@@ -704,8 +837,14 @@ class Services:
                 require(old['request_sha256'] == fingerprint, 'service call event identity conflict')
                 return {'action': 'reconcile', 'status': old['status'], 'call': envelope, 'replayed': True}
             require(not state.get('closed'), 'app session is shut down')
+            row = state['services'][identity]
+            if row.get('retirement'):
+                return {'action': 'reconcile_retirement', 'service': identity, 'status': 'stopping'}
+            if row.get('suspended'):
+                return {'action': 'start_required' if request['mode'] == 'explicit' else 'none',
+                        'service': identity, 'status': 'stopped'}
             if request['mode'] == 'automatic':
-                if not state['services'][identity]['enabled']:
+                if not row['enabled']:
                     return {'action': 'none', 'status': 'disabled', 'replayed': False}
                 require(request['event'] in definition['events'] and
                         ('*' in definition['areas'] or request['area'] in definition['areas']),
@@ -727,7 +866,9 @@ class Services:
             row['last_call'] = call_id
             if self.deployment and identity in self.deployment['local_services']:
                 del call['expected_child_id']
-                call.update(backend='local', status='ready', child_id=self._local_target(identity), ready_at=now())
+                instance = self._local_instance(row, identity) or str(uuid.uuid4())
+                row['local_instance'] = instance
+                call.update(backend='local', instance=instance, status='ready', child_id=self._local_target(identity), ready_at=now())
                 return {'status': 'ready', 'action': 'execute_local', 'call': envelope,
                         'ticket': self._ticket(call), 'replayed': False}
             if worker:
@@ -876,6 +1017,9 @@ class Services:
                     'child cannot claim completion with failed handler work')
             call.update(status=status, evidence=dict(evidence), problem=result['problem'],
                         return_sha256=digest(result), finished_at=now())
+            if status == 'completed' and self.deployment and 'lost_child_host_status' not in call:
+                state['services'][call['service']]['last_response'] = {
+                    'instance': call.get('instance', call['child_id']), 'at': call['finished_at'], 'kind': 'call'}
             state['services'][call['service']].update(last_call=call['call_id'],
                 availability='available' if status == 'completed' else 'blocked', blocker=result['problem'])
         return dict(call, replayed=False)
@@ -918,7 +1062,7 @@ def main(argv=None):
     start.add_argument('service', nargs='?')
     start.add_argument('--explicit', action='store_true')
     sub.add_parser('shutdown')
-    for action in ('worker-ready', 'worker-failed', 'worker-lost', 'worker-stopped'):
+    for action in ('worker-ready', 'worker-failed', 'worker-lost', 'worker-stopped', 'local-failed'):
         worker = sub.add_parser(action)
         worker.add_argument('service')
         worker.add_argument('report', type=Path)
@@ -934,6 +1078,10 @@ def main(argv=None):
     setting.add_argument('--set', dest='label')
     setting.add_argument('--clear', action='store_true')
     status = sub.add_parser('status'); status.add_argument('service')
+    for action in ('start', 'stop', 'restart'):
+        control = sub.add_parser(action)
+        control.add_argument('service')
+        control.add_argument('--request-id', required=True)
     for action in ('on', 'off'):
         sub.add_parser(action).add_argument('service')
     plan = sub.add_parser('plan'); plan.add_argument('event'); plan.add_argument('--area', required=True)
@@ -952,6 +1100,9 @@ def main(argv=None):
         services = Services(args.directory, args.registry)
         if args.action == 'init': result = services.initialize(args.release)
         elif args.action == 'deployment-start': result = services.deployment_start(args.service, args.explicit)
+        elif args.action in ('start', 'stop', 'restart'):
+            result = services.lifecycle(args.service, args.action, args.request_id)
+        elif args.action == 'local-failed': result = services.local_failed(args.service, read(args.report))
         elif args.action == 'worker-ready': result = services.worker_ready(args.service, read(args.report))
         elif args.action == 'worker-failed': result = services.worker_failed(args.service, read(args.report))
         elif args.action == 'worker-lost': result = services.worker_lost(args.service, read(args.report))

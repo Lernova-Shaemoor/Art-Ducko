@@ -1,0 +1,114 @@
+{
+  "id": "career.strategy",
+  "title": "Career strategy",
+  "description": "Market assessment, strategy construction and opportunities.",
+  "related": [
+    "career.foundations"
+  ],
+  "bundles": {
+    "skill.make-market-report": [
+      "skill.make-market-report"
+    ],
+    "skill.make-strategy": [
+      "skill.make-strategy"
+    ],
+    "skill.check-strategy": [
+      "skill.check-strategy"
+    ],
+    "skill.check-opportunity": [
+      "skill.check-opportunity"
+    ],
+    "workflow.direction-strategy": [
+      "workflow.direction-strategy"
+    ],
+    "all": [
+      "skill.make-market-report",
+      "skill.make-strategy",
+      "skill.check-strategy",
+      "skill.check-opportunity",
+      "workflow.direction-strategy"
+    ],
+    "strategy-and-review": [
+      "skill.make-strategy",
+      "skill.check-strategy"
+    ],
+    "market-and-opportunities": [
+      "skill.make-market-report",
+      "skill.check-opportunity"
+    ]
+  },
+  "records": [
+    {
+      "id": "skill.make-market-report",
+      "kind": "skill",
+      "requires": [
+        "reference.contract.wayfinder_evidence",
+        "reference.contract.wayfinder_navigation",
+        "rules.wayfinder"
+      ],
+      "selectors": [
+        "!make-market-report"
+      ],
+      "description": "Investigate how desired work appears in the current world across titles, organizations, people, channels, communities, and created opportunities.",
+      "text": "Art Ducko make-market-report\n\nTranslate the desired work into conceptual search avenues without assuming the\ncurrent title vocabulary is correct. Investigate relevant roles,\norganizations, team types, people, recruiters, communities, events,\nconversations, industries, consulting, internal mobility, learning, and\nvisibility channels. Record source dates, observed patterns, exceptions,\nuncertainty, and implications. Distinguish world facts from Wayfinder's\ninterpretation and from claims about the person.\n\nSuccess is a report that can reveal a wrong assumed title, an unfamiliar right\ntitle, a more important organization type, a relationship-driven market, or an\nalternative expression of the desired contribution.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.make-strategy",
+      "kind": "skill",
+      "requires": [
+        "reference.contract.wayfinder_evidence",
+        "reference.contract.wayfinder_navigation",
+        "rules.wayfinder"
+      ],
+      "selectors": [
+        "!make-strategy"
+      ],
+      "description": "Choose a current career-navigation Strategy from the Map, active Directions, circumstances, urgency, constraints, and market evidence.",
+      "text": "Art Ducko make-strategy\n\nDefine the current objective, what the next move should accomplish, active\nhypotheses, opportunity classes pursued or excluded, assumptions requiring\nevidence, market questions, channels, effort allocation, risk, urgency,\nacceptable compromises, non-negotiables, capability gaps, measures, and review\nconditions. Make uncertainty operational rather than hiding it. Do not select\nthe highest current fit automatically when a different move better advances\nthe desired trajectory.\n\nSuccess is a Strategy that explains what Wayfinder is trying to find or create\nnow, why, and what evidence could change that choice.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.check-strategy",
+      "kind": "skill",
+      "requires": [
+        "reference.contract.wayfinder_evidence",
+        "reference.contract.wayfinder_navigation",
+        "rules.wayfinder"
+      ],
+      "selectors": [
+        "!check-strategy"
+      ],
+      "description": "Review whether current evidence, outcomes, circumstances, and Directions still support the active Strategy.",
+      "text": "Art Ducko check-strategy\n\nTest the objective, next-move purpose, assumptions, opportunity classes,\nchannels, allocation, risk, compromises, and review conditions against current\nevidence. Distinguish a Campaign problem from a Strategy problem and a Strategy\nproblem from a Map or Direction problem. Identify whether to retain, narrow,\nrevise, replace, or suspend the Strategy and which upstream review is\nwarranted.\n\nSuccess is a reasoned Strategy disposition that changes no upstream artifact\nwithout evidence and explicit application of its governing Skill.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "skill.check-opportunity",
+      "kind": "skill",
+      "requires": [
+        "reference.contract.wayfinder_evidence",
+        "reference.contract.wayfinder_navigation",
+        "rules.wayfinder"
+      ],
+      "selectors": [
+        "!check-opportunity"
+      ],
+      "description": "Assess one opportunity separately for capability, desirability, trajectory, constraints, uncertainty, and strategic disposition.",
+      "text": "Art Ducko check-opportunity\n\nInspect the actual opportunity rather than its title alone. Produce independent\ncapability, desirability, and trajectory findings with cited evidence,\ncounterevidence, gaps, conditions, and confidence. Record practical\nconstraints, missing information, possible compromise, and the reasoned\ndisposition. Do not collapse the axes into one score or allow a polished\nposting to define the work more strongly than available evidence.\n\nSuccess is an Opportunity Report that makes the tradeoff legible and can\nsupport a Campaign decision without rewriting the Map.\n\nArt Ducko execution binding: use the installed core and complete selected dependencies. Resolve a named tool/guide from this release, never a predecessor file or repository launcher. Actual host interfaces remain binding; legacy data schema names identify compatible data, not a runtime dependency."
+    },
+    {
+      "id": "workflow.direction-strategy",
+      "kind": "workflow",
+      "requires": [
+        "reference.contract.wayfinder_evidence",
+        "reference.contract.wayfinder_navigation",
+        "rules.wayfinder"
+      ],
+      "selectors": [
+        "workflow:direction-strategy",
+        "Direction and Strategy"
+      ],
+      "description": "Direction and Strategy",
+      "text": "Art Ducko WORKFLOW: DIRECTION AND STRATEGY\n\nSTATUS\n- Art Ducko\n- Version v1\n- Live Wayfinder Workflow\n\nPURPOSE\nTurn a sufficiently useful Map into competing possible futures, investigate\nhow those futures appear in the world, and choose a current Strategy without\nrequiring false certainty or reducing desired work to familiar titles.\n\nACTIVATION\nUse this Workflow when the user wants to determine where to go, compare\npossible futures, investigate an unfamiliar direction, decide what the next\nmove should accomplish, or replace an obsolete Strategy.\n\nPHASE 1 — CHECK DECISION READINESS\nEstablish the decision, horizon, urgency, constraints, and current Map quality.\nIf a material answer depends on an inadequate Map, enter Career Discovery for\nthe smallest necessary inquiry. Urgent provisional strategy remains available\nwhen its assumptions and review conditions are explicit.\n\nPHASE 2 — DEVELOP POSSIBLE FUTURES\nUse `!make-direction-set` to create materially distinct Directions across the\nrelevant horizons. Include desired contribution, problems, environment,\nresponsibility, learning, impact, lifestyle, trajectory, and optionality\nbefore titles. Preserve immediate needs and multi-year discovery without\nforcing them into one answer.\n\nPHASE 3 — INVESTIGATE THE WORLD\nFor consequential unknowns, use `!make-market-report`. Search from desired work\nand contribution as well as from candidate titles. Investigate organizations,\nteams, people, communities, channels, events, consulting, internal mobility,\nlearning, and created opportunities where relevant. Record current sources and\ndates.\n\nPHASE 4 — TEST DIRECTIONS\nUse `!check-direction` on active candidates. Seek evidence for desirability,\nplausibility, constraints, capability requirements, and strategic value. Park\nor reject unsupported Directions without converting uncertainty into personal\nfailure. Return to Career Discovery when a person-level unknown is the actual\nblocker.\n\nPHASE 5 — CHOOSE CURRENT STRATEGY\nUse `!make-strategy`. State what Wayfinder is trying to find or create now,\nwhat the next move should accomplish, which hypotheses and opportunity classes\nmatter, how effort will be allocated, what compromise is acceptable, and what\nevidence will trigger review. Preserve non-selected Directions when they remain\nuseful alternatives.\n\nPHASE 6 — TEST REPRESENTATIVE OPPORTUNITIES\nWhen real opportunities exist, use `!check-opportunity` on enough contrasting\ncases to test whether the Strategy reaches the intended work. Keep capability,\ndesirability, and trajectory separate. Revise Strategy only through supported\nreview, not because one opportunity is imperfect.\n\nEND STATE\nA current Direction Set and Strategy with explicit assumptions, market\nquestions, review conditions, and a clear statement of what the next move is\nsupposed to accomplish.\n\nArt Ducko binding: resolve complete selected procedures and data from this release; core rules own boot, host invocation and source verification. Load each future phase only when selected."
+    }
+  ],
+  "resources": []
+}

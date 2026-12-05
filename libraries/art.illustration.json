@@ -1,0 +1,125 @@
+{
+  "id": "art.illustration",
+  "title": "Illustration",
+  "description": "Cartoons, caricatures, dreams, engravings, portraits, reveals and scribble studies.",
+  "related": [
+    "art.bindings",
+    "art.execution",
+    "art.form-language"
+  ],
+  "bundles": {
+    "skill.make-cartoon": [
+      "skill.make-cartoon"
+    ],
+    "skill.make-caricature": [
+      "skill.make-caricature"
+    ],
+    "skill.make-dream": [
+      "skill.make-dream"
+    ],
+    "skill.make-engraving": [
+      "skill.make-engraving"
+    ],
+    "skill.make-portrait": [
+      "skill.make-portrait"
+    ],
+    "skill.make-reveal": [
+      "skill.make-reveal"
+    ],
+    "all": [
+      "skill.make-cartoon",
+      "skill.make-caricature",
+      "skill.make-dream",
+      "skill.make-engraving",
+      "skill.make-portrait",
+      "skill.make-reveal"
+    ]
+  },
+  "records": [
+    {
+      "id": "skill.make-cartoon",
+      "kind": "skill",
+      "text": "# Create Clean Cartoon Character\n\nRequire exactly one input image with one unambiguous central figure. Preserve\nlarge-read identity through body-type category, silhouette, head shape, facial\nspacing, hair mass and color relationships, expression category, posture,\ngarment blocks, major accessories, asymmetry, and recognizable shape rhythms.\nReplace realistic substrate with symbolic cartoon construction: intentionally\nnon-anatomical proportions, modest symbolic features, broad shape grouping,\nthick contour hierarchy, flat color, minimal interior detail, sparse hard-edged\nshadow, and nearly no gradients. Default to one centered character on a minimal\nsupport background and normalize pose and framing for production readability.\nDo not preserve photoreal detail, painterly modeling, realistic anatomy, skin,\nfabric, or hair strands. Success is a stable, silhouette-clear clean-cartoon\ncharacter suitable for sequential production.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-cartoon",
+        "!tooner"
+      ],
+      "description": "Reconstruct the central anchored figure as a clean, flat, consistency-oriented cartoon character."
+    },
+    {
+      "id": "skill.make-caricature",
+      "kind": "skill",
+      "text": "# Create Caricature Portrait Scene\n\nRequire exactly one anchor image. Treat it as authority for recognition\nenvelope, face structure, hair identity, expression and body-language\ntendencies, major silhouette, and useful wardrobe cues. Identify a small set of\nhigh-signal facial and personality traits, exaggerate them coherently, and keep\nthe face primary and hair secondary. Resolve optional scene, activity, props,\nanimals, vehicles, environment, pose, camera, and light as support for the\nportrait rather than competing narrative. Render as warm paper-based editorial\ncaricature with visible graphite-and-ink construction, organic line variation,\nselective colored-pencil texture, restrained marker or watercolor support,\nlively hair, and concentrated facial detail; keep secondary forms economical.\nSuccess reads as caricature portrait first, personality statement second, and\nsupported scene third, with recognizable identity and intentional exaggeration.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-caricature",
+        "!cari"
+      ],
+      "description": "Create a personality-first caricature portrait from one anchored identity with supporting scene elements."
+    },
+    {
+      "id": "skill.make-dream",
+      "kind": "skill",
+      "text": "# Render Surreal Dream State\n\nRequire exactly one anchor image. Treat the anchor's subjects, objects, architecture, silhouettes, directional lines, colors, materials, motifs, emotional tone, and major visual masses as source material for symbolic reconstruction. Preserve broad compositional gravity, gesture flow, recognition cues, and psychological traceability while allowing local continuity, gravity, scale, hierarchy, and figure boundaries to destabilize. Redistribute, elongate, suspend, fracture, dissolve, duplicate, flatten, hollow, fuse, or recombine source-derived forms as thought-forms, memory fragments, identity echoes, and psychic architecture. Make the subject materially continuous with the same reconstruction rather than an intact figure placed in surreal scenery. Use a dreamlike flat-mass painted-poster language with rich symbolic color, restrained detail, and suspended non-realistic light. Generate one image. Success reads as an inner world rather than ordinary reality, fantasy illustration, decorative puzzle, or a literal subject surrounded by symbolic props.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-dream",
+        "!surreal"
+      ],
+      "description": "Reconstruct one anchor as a non-literal symbolic dream-state using anchor-derived subjects, objects, motifs, and emotional traces."
+    },
+    {
+      "id": "skill.make-engraving",
+      "kind": "skill",
+      "text": "# Render Flexible Engraving\n\nRequire exactly one anchor image. Preserve the anchor-derived identity or\nsubject structure while suppressing irrelevant source context. Resolve portrait,\nbust, figure, object, scene, vista, or automatic composition and an appropriate\nsquare, vertical, or horizontal format. Construct the image through line-\ndominant broken stipple, ordered engraved dash fields on smooth surfaces,\nlonger contour-following marks for hair, fibers, and fabric, controlled\nchiaroscuro, material-specific mark hierarchy, and contours implied through\ntone rather than outlines. Retain substantial open paper. Use optional localized\nbacking, diffuse support, pale vertical rhythm, and outward-emerging ornament\nonly to support hierarchy; they may not contain the subject. Permit restrained\nmulti-ink behavior. Include no typography, symbols, currency, certificates,\nidentification, borders, medallions, or other document cues. Success is a clear,\nanchor-faithful constructed intaglio image at the required compositional scale.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-engraving",
+        "!engravew"
+      ],
+      "description": "Render an anchored portrait, figure, object, scene, or vista as a flexible-format constructed intaglio print without document semantics."
+    },
+    {
+      "id": "skill.make-portrait",
+      "kind": "skill",
+      "text": "# Render Engraved Portrait\n\nRequire exactly one anchor image with a readable portrait identity. Preserve facial identity, apparent age, proportions, face shape, hairline and mass, expression baseline, asymmetry, and defining traits without beautification or genericization. Suppress source status and institutional context. Compose a square, tight shoulders-up or upper-bust portrait in three-quarter view by default or profile when requested. Render facial skin through ordered line-dominant broken stipple with dots only as subordinate infill, material-specific engraved marks, contour implied through tone, open paper, a localized dark-to-mid backing field, and a broader diffuse support field. Optional pale vertical pattern and outward-emerging ornament remain behind the backing field; they never contain the portrait. Use charcoal-black primary ink by default and confine secondary inks to subtle background or ornament variation. Generate one image with no text, numbers, symbols, frames, currency, certificate, identification, or other document cues. Success is an identity-faithful constructed print whose face dominates and whose material read is engraved rather than photographic, painterly, noisy, or conventionally hatched.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-portrait",
+        "!engravep"
+      ],
+      "description": "Render one anchored identity as a square non-documentary intaglio portrait with line-dominant broken-stipple construction."
+    },
+    {
+      "id": "skill.make-reveal",
+      "kind": "skill",
+      "text": "# Reveal Latent Forms\n\nRequire exactly one selected image and one declared read stating what the user\nsees there. The image is sole visual-source authority; the declaration is sole\ninterpretive-target authority. Preserve any declared count, class, relationship,\nposture, location, orientation, and mood. Locate the strongest source-supported\nrealization of that read and clarify it through embedded drawn-media marks,\nedges, and tonal emphasis made from the source material. Preserve composition\nand material continuity outside the reveal. Do not choose another reading, add\nunrelated hidden figures or symbols, replace the source with a literal new\nscene, or turn the result into a general fantasy-populated image. Success is one\nunified reveal image in which exactly the declared forms become legible while\nremaining inseparable from the originating visual material.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-reveal",
+        "!para"
+      ],
+      "description": "Clarify one user-declared latent read within an image while keeping the revealed forms materially continuous with the source."
+    }
+  ],
+  "resources": []
+}

@@ -1,0 +1,144 @@
+{
+  "id": "scopefit.semantics",
+  "title": "SCOPEFIT fields and coordinates",
+  "description": "Resolve a caller's named field, classify supplied evidence within it and describe distinct designs at an exact SCOPE and FIT. The caller owns source permissions, edit targets, rendering and delivery.",
+  "related": [],
+  "bundles": {
+    "entry": [
+      "context.scopefit"
+    ],
+    "operations": [
+      "contract.scopefit",
+      "skill.make-scopefit-spec",
+      "skill.make-field",
+      "skill.make-outfit",
+      "skill.make-outfit-grid",
+      "skill.make-fitting",
+      "skill.make-sample-spec",
+      "skill.make-sample-grid"
+    ]
+  },
+  "records": [
+    {
+      "id": "context.scopefit",
+      "kind": "rule",
+      "description": "Resolve a caller's named field, classify supplied evidence within it and describe distinct designs at an exact SCOPE and FIT. The caller owns source permissions, edit targets, rendering and delivery.",
+      "selectors": [
+        "project:scopefit"
+      ],
+      "requires": [
+        "contract.scopefit"
+      ],
+      "text": "Accept one bounded operation through the configured SCOPEFIT project. Use the caller's selected evidence, field, requested coordinate and constraints. Resolve the field before any FIT decision. A field, classification or sample can be called independently by an authorized project. Request missing evidence or disambiguation when needed. Return a semantic artifact with its provenance and unresolved limits. The caller keeps its source bindings, optional palette direction, edit domain, rendering, inspection and delivery. Text for classification or sampling never launches an image operation."
+    },
+    {
+      "id": "contract.scopefit",
+      "text": "Art Ducko CONTRACT: SCOPEFIT\n\nFIELD AND AUTHORITY\nSCOPE is the resolved family of subjects to which this comparison applies. Resolve the intended meaning before interpreting a coordinate. Preserve the caller's original wording, meaningful restrictions and any semantic hint. Distinguish a physical table from a spreadsheet table. A furniture hint establishes the physical domain; it does not choose the number of seats. If the evidence and hint leave materially different meanings, return the unresolved alternatives. A field or hint confers no authority to edit an image.\n\nFIT is exactly three digits in Form–Intimacy–Trim order, each an integer from 1 through 7 inclusive. Reject wrong lengths, non-integers and out-of-range axes; do not clamp or reinterpret them. In each field define observable low and high values. F measures construction, shaping and structural control. I measures proximity or usable access relative to the field's named reference. T measures field-native surface activity at fixed FI. State the design features and functional/physical limits those changes must preserve.\n\nANCHORS AND INTERPOLATION\nEvery field describes five distinct FI anchors grounded in valid instances: 11 low F/low I, 17 low F/high I, 44 ordinary F/ordinary I, 71 high F/low I, 77 high F/high I. Use recognizable construction and spatial relationships at every anchor. FI 44 describes the ordinary case inside the named scope, free of editorial bias. Interpolate the remaining coordinates between the five anchors without changing the field or confusing the axes. Two subjects with the same three digits in different fields can have quite different physical designs. Changing T alone must preserve construction, outline, spatial relationships and field-defining functions.\n\nEVIDENCE AND LOCKS\nClassification selects one subject in the evidence. Keep observed constraints separate from unresolved facts and from new design choices. A supplied coordinate or one carried to a new resolved field is an exact input: preserve all three digits. Only an explicit request to infer a coordinate from evidence requires comparison to neighboring coordinates. A later reading of a rendered result is a separate observation; retain the requested coordinate and record any drift separately.\n\nA sample identifies its resolved SCOPE, shared three-digit FIT and concrete defining features. Declare the authoritative representation. The default semantic return is text. If the caller supplies a separately authorized authoritative visual reference, identify its role and maintain the corresponding locks. Sample concrete and distinct designs by varying only features compatible with all three digits and evidence constraints. Preserve selected facts through transfer; only named changes can vary them. Describe relative proportions where useful. Supply measurements when the task needs them. Edit domain, anchors, palette, scene, renderer prompts and delivery belong to the caller. An unresolved request returns its missing field, evidence or constraint rather than an invented design.\n\nWARDROBE\nRetain the original clothing interpretation for swimwear, casualwear, rainwear, formalwear, officewear, outerwear, workwear, resortwear, streetwear, activewear, sleepwear, loungewear and other valid wardrobe worlds. F measures tailoring, shaping, construction, engineering, corsetry or silhouette control. I measures garment distance and relationship to the wearer's body. T measures color complexity, print, pattern, visible seam treatment, hardware, embellishment and accessory density. Each anchor identifies valid garment families, construction, body-distance logic, silhouette and ontology limits. FI 44 reflects ordinary coverage, support, ease, silhouette and garment identity for that wardrobe world. Avoid shifting the midpoint toward revealing, trendy or minimal garments. Other FI points can vary garment subtype within the field. T cannot change garment category, body distance, construction, layer structure or coverage.\n\nRecord SCOPE, FIT, FI region and T intensity; garment identities and count, layers and order, body coverage, construction, silhouette, wearing ease, materials, color relationships, patterns, closures, seams, hems, edges, footwear and included accessories as applicable. Keep garments wearable and recognizable. Once selected, these facts and the declared authoritative representation bind any fitting. Natural drape, scale, pose response, perspective and visibility may accommodate the same outfit. A lookbook governs display only. Treat ambiguous or incompatible facts as unresolved. Never substitute a different outfit.\n\nEVERYDAY HAIRSTYLES\nF measures cutting, sectioning, shaping and structural braids that hold the style or determine its outline. I measures the visible hair envelope's proximity to head and nape. A loose, full texture can lie close, and a tightly secured ponytail can project far from the nape. Tension, curl texture and natural fullness alone cannot determine I. T measures surface activity: evidenced dye contrast, placement and coverage, adornments and accent braids that leave hold and outline intact. A braid holding a silhouette counts toward F; a purely decorative braid counts toward T. Ink strokes, paper highlights and lighting alone do not establish dyed strands. A caller may separately direct a hue while preserving the selected Trim intensity. Describe crown, sides, nape, ends, outline, visible structure and surface features as applicable. Treat missing ends or obscured sections as unknown when they could alter the reading. At 11 a simple loose shape may stand well clear of the nape; at 17 a simple crop follows it closely. At 44 use ordinary shaping and ease. At 71 deliberate sections can hold a broad silhouette away from the head; at 77 structural shaping can follow the head and nape closely. Texture by itself selects none of these anchors.\n\nFOUR-SEAT DINING TABLES\nF measures shaping and construction of the tabletop, edges, supports, joinery and bracing. I measures how much useful surface is comfortably reachable from the intended seats: lower I means farther reach; higher I means nearer reach. Ground it in the top's relative span, usable depth and a seated person's approach and clearance. Preserve four viable seats, legroom, stability, usable top and sensible proportions. T measures finish, color contrast, grain treatment, edge accents or inlay at unchanged construction and clearances. A changed support or blocked knee space is a structural or access change. Describe the top/support relationship and usable reach in visually meaningful terms. A simple broad top on four straight legs can illustrate 11 and a simple compact top with accessible center 17. At 44 use an ordinary four-place table with average shaping and seated reach. An extensively shaped trestle with a broad far center can express 71; a shaped compact oval on an engineered base with clear approaches can express 77. These examples ground the axes; another supported field needs its own consistent semantics and five anchors.",
+      "requires": [],
+      "selectors": [
+        "contract:scopefit"
+      ],
+      "kind": "rule",
+      "description": "Scoped field resolution, FIT invariants, exact sampling and locked semantic facts."
+    },
+    {
+      "id": "skill.make-scopefit-spec",
+      "kind": "skill",
+      "text": "Use the supplied field or first resolve the named field and optional meaning hint. With no field, the legacy clothing classifier identifies the dominant wardrobe ontology from clothing evidence, resolves it, then estimates FIT. An explicit non-wardrobe field takes priority over wardrobe and limits which feature is examined. An inaccessible reference, an incompatible requested field, or insufficient visible evidence remains unresolved. Do not infer invisible structure or choose a more convenient field.\n\nEstimate F, I and T provisionally from the selected subject and the five anchors. Before confirming an inferred FIT, compare relevant immediate neighbors inside the same field: change just one digit by one, keep the other two fixed, and stay in 1–7. Consider both available directions where the evidence leaves a boundary open. Evaluate the concrete semantic distinction against visible evidence on each axis, including T when surface evidence matters. Confirm the closer fit or revise it and check the new boundary. If evidence still cannot discriminate, retain the plausible alternate or unresolved axis. Never generate comparison samples or renders to do this.\n\nFor a provisional rainwear 353, compare 453 for extra constructed shaping at the same ease and trim, 343 for additional distance at the same cut and trim, and 352/354 when surface detail is in doubt. A burgundy shell with clearly structured shaping can support 453 with 353 still plausible. Hue alone does not establish that difference. In hair, compare 526 with 536 only by how close the visible hair lies to head/nape; for 531 versus 532 inspect evidenced surface accents, discounting ink or paper highlights. Use the actual evidence; these coordinates are examples, never defaults.\n\nReturn the normal compact result: `SCOPE = [scope]; FIT = [three digits]; [mode]; [compact constraints]`. Preserve Full-Outfit or Single-Piece in wardrobe, garment/layer facts and evidenced trim. Else identify the selected feature or object and its evidenced constraints. Exclude irrelevant identity, camera, scene or visual style from scoring. If unresolved, identify the uncertainty instead of supplying false precision. A caller requesting validation may receive a separate concise internal diagnostic naming the provisional coordinates, neighbors considered, distinguishing evidence and outcome. The ordinary reply has no neighbor-comparison prose. A supplied or carried exact FIT is not inferred, revised or rescored by this operation.",
+      "requires": [
+        "contract.scopefit"
+      ],
+      "selectors": [
+        "!make-scopefit-spec",
+        "!scopefit-from-image",
+        "!sfi",
+        "!sf-image",
+        "!scopefit-image"
+      ],
+      "description": "Classify selected evidence in a resolved field and check inferred digits against nearby coordinates."
+    },
+    {
+      "id": "skill.make-field",
+      "kind": "skill",
+      "text": "Take an explicit scope name or prose and an optional semantic hint. Identify the subject and limits first. Reuse a supplied compatible field; if the name is ambiguous, use the hint or supplied context, or ask which meaning the caller intends. “Tables” with “furniture” concerns physical tops, supports and usable reach; “spreadsheets” points to tabular data, where a furniture field cannot apply. A new meaning needs coherent observable axes before it can be used.\n\nReturn the resolved scope and meaning, relevant boundary/hint, concrete F/I definitions and native T range, all five FI anchors (11, 17, 44, 71, 77) with subject examples, and how intermediate points preserve the stated limits. Ground 44 in the ordinary case. In rainwear, a simple hanging poncho and a close simple shell distinguish 11 and 17; an everyday rain jacket with normal layering room is 44; structured distant and structured close forms distinguish 71 and 77. State what remains fixed as T varies. This artifact can be retained for classification, sampling and later takes.",
+      "requires": [
+        "contract.scopefit"
+      ],
+      "selectors": [
+        "!make-field",
+        "SCOPEFIT scope lock"
+      ],
+      "description": "Resolve the requested scope and optional meaning hint into a reusable five-anchor field."
+    },
+    {
+      "id": "skill.make-outfit",
+      "kind": "skill",
+      "text": "Wardrobe compatibility operation. Require a wardrobe field and use !make-sample-spec to compose exactly one wearable outfit at the exact FIT. Include every applicable outfit fact in the contract, declare the authoritative representation, and return the selected locks with the outfit. A lookbook may guide display treatment only. The caller owns binding, catalog presentation and wearer transfer. Keep the historical one-outfit result for !make-outfit and its aliases.",
+      "requires": [
+        "skill.make-sample-spec"
+      ],
+      "selectors": [
+        "!make-outfit",
+        "!fit-single",
+        "!fs",
+        "!single-fit"
+      ],
+      "description": "Describe one locked wardrobe option at the exact requested FIT."
+    },
+    {
+      "id": "skill.make-outfit-grid",
+      "kind": "skill",
+      "text": "Wardrobe compatibility operation. Require a wardrobe field. Use !make-sample-grid to return the requested number of distinct wearable outfits at one exact FIT. Vary subtype, layer arrangement, material, colorway, pattern, closures, seam strategy, trim placement, accessories and local silhouette only within the fixed field, FI region and T intensity. Record the complete conforming facts for each outfit. Preserve the same comparison artifact and stable labels for !make-outfit-grid and its aliases. The caller handles any lookbook treatment, visual grid, selection or fitting.",
+      "requires": [
+        "skill.make-sample-grid"
+      ],
+      "selectors": [
+        "!make-outfit-grid",
+        "!fit-grid",
+        "!fg",
+        "!grid-fit"
+      ],
+      "description": "Return a wardrobe comparison set with stable labels and a shared exact coordinate."
+    },
+    {
+      "id": "skill.make-fitting",
+      "kind": "skill",
+      "text": "Check the selected outfit artifact against the contract's required authority and locked facts. Return the outfit identity and all evidenced locks, the declared representation, expressly authorized changes and any material unknowns to the caller. Apply the contract’s locking and sampling constraints. The caller performs the fitting against the wearer and delivers any finished image.",
+      "requires": [
+        "contract.scopefit"
+      ],
+      "selectors": [
+        "!make-fitting",
+        "!fit-final",
+        "!ff",
+        "!final-fit"
+      ],
+      "description": "Validate the selected wardrobe artifact and return evidenced outfit locks and permitted changes."
+    },
+    {
+      "id": "skill.make-sample-spec",
+      "kind": "skill",
+      "description": "Describe one distinct design at an exact field and FIT.",
+      "text": "Require a resolved field (or resolve the supplied scope/hint first), a valid exact three-digit FIT, and the caller's evidence constraints. Keep the same scope, all three digits, FI region and Trim intensity in each option. Use field-specific physical facts to make the requested coordinate legible, including all required locks for wardrobe. For a new take, retain the field and exact FIT and use the prior labeled descriptions supplied by the caller to exclude previous designs. Keep new choices distinguishable across takes. Vary meaningful design features, not just wording or names. Report incompatible constraints or insufficient freedom rather than duplicating an earlier design. Do not infer a new FIT, render an image or specify an edit target.\n\nReturn exactly one complete, independently usable labeled text description with its resolved scope and coordinate, concrete defining facts, newly chosen details and applicable locks. Keep prior takes available to the caller.",
+      "selectors": [
+        "!make-sample-spec"
+      ],
+      "requires": [
+        "contract.scopefit"
+      ]
+    },
+    {
+      "id": "skill.make-sample-grid",
+      "kind": "skill",
+      "description": "Describe a requested number of distinct labeled options at one exact field and FIT.",
+      "text": "Use the exact-coordinate sampling and retake rules of !make-sample-spec. Require a positive integer count or obtain it from the selected workflow; ask when the requested cardinality is missing or invalid. Return precisely that many distinct, individually usable descriptions with stable human-readable option labels and their common resolved SCOPE and FIT. Check every option against the same three digits, field and locks. Distinguish each from its siblings and the supplied previous takes, including prior comparison panels. If a valid set cannot be composed, report the conflict. Supply text; the caller owns any visual panel layout, rendering and selection.",
+      "selectors": [
+        "!make-sample-grid"
+      ],
+      "requires": [
+        "skill.make-sample-spec"
+      ]
+    }
+  ],
+  "resources": []
+}

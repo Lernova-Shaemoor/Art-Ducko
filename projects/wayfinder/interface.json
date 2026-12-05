@@ -1,0 +1,238 @@
+{
+  "commands": {
+    "skill.check-handoff": [
+      "!check-handoff"
+    ],
+    "skill.make-handoff-brief": [
+      "!make-handoff-brief"
+    ],
+    "skill.make-handoff-response": [
+      "!make-handoff-response"
+    ],
+    "skill.make-specialist-request": [
+      "!make-specialist-request"
+    ],
+    "skill.make-evidence-set": [
+      "!make-evidence-set"
+    ],
+    "skill.make-episode-study": [
+      "!make-episode-study"
+    ],
+    "skill.make-map": [
+      "!make-map"
+    ],
+    "skill.change-map": [
+      "!change-map"
+    ],
+    "skill.check-map": [
+      "!check-map"
+    ],
+    "skill.make-question-set": [
+      "!make-question-set"
+    ],
+    "skill.make-direction-set": [
+      "!make-direction-set"
+    ],
+    "skill.check-direction": [
+      "!check-direction"
+    ],
+    "skill.make-market-report": [
+      "!make-market-report"
+    ],
+    "skill.make-strategy": [
+      "!make-strategy"
+    ],
+    "skill.check-strategy": [
+      "!check-strategy"
+    ],
+    "skill.check-opportunity": [
+      "!check-opportunity"
+    ],
+    "skill.make-campaign": [
+      "!make-campaign"
+    ],
+    "skill.check-campaign": [
+      "!check-campaign"
+    ],
+    "skill.make-week-plan": [
+      "!make-week-plan"
+    ],
+    "skill.make-itinerary": [
+      "!make-itinerary"
+    ],
+    "skill.make-outcome": [
+      "!make-outcome"
+    ],
+    "skill.make-representation": [
+      "!make-representation"
+    ],
+    "skill.make-state-bundle": [
+      "!make-state-bundle"
+    ],
+    "skill.check-state-bundle": [
+      "!check-state-bundle"
+    ],
+    "skill.change-state": [
+      "!change-state"
+    ]
+  },
+  "visuals": {},
+  "workflows": [
+    "workflow.career-discovery",
+    "workflow.direction-strategy",
+    "workflow.campaign-operation",
+    "workflow.state-handoff"
+  ],
+  "details": {
+    "!change-map": {
+      "inputs": "current Map, applicable Evidence Set, and authorized update material",
+      "outputs": "revised Wayfinder Map and Question Frontier",
+      "operands": "",
+      "aliases": ""
+    },
+    "!change-state": {
+      "inputs": "supplied WPS snapshot, established user identity and active state when present, and common ancestry for branch reconciliation",
+      "outputs": "restored personal state, retained corpus, and concise resume report or an unchanged-state conflict report",
+      "operands": "",
+      "aliases": ""
+    },
+    "!check-campaign": {
+      "inputs": "active Campaign, Outcome Set, opportunity state, and current Strategy",
+      "outputs": "Campaign finding and bounded change brief",
+      "operands": "",
+      "aliases": ""
+    },
+    "!check-direction": {
+      "inputs": "one Direction, Map, Evidence Set, and relevant Market Reports",
+      "outputs": "Direction finding and evidence agenda",
+      "operands": "",
+      "aliases": ""
+    },
+    "!check-handoff": {
+      "inputs": "explicit issue pointer, current user direction and actual Config",
+      "outputs": "source-linked handoff assessment with applicability, evidence gaps and proposed next action",
+      "operands": "exact issue URL or number and task-authorized evidence links",
+      "aliases": ""
+    },
+    "!check-map": {
+      "inputs": "Map, Evidence Set, and current decision context",
+      "outputs": "Map finding and smallest supported repair brief",
+      "operands": "",
+      "aliases": ""
+    },
+    "!check-opportunity": {
+      "inputs": "complete opportunity evidence, Map, Direction Set, and current Strategy",
+      "outputs": "Wayfinder Opportunity Report",
+      "operands": "",
+      "aliases": ""
+    },
+    "!check-state-bundle": {
+      "inputs": "one WPS candidate and current state or known identity when available",
+      "outputs": "validation and semantic-readiness report; active state unchanged",
+      "operands": "",
+      "aliases": ""
+    },
+    "!check-strategy": {
+      "inputs": "Strategy, Map, Direction Set, Campaign findings, Market Reports, Opportunity Reports, and Outcome Set",
+      "outputs": "Strategy finding and bounded revision brief",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-campaign": {
+      "inputs": "current Strategy, Map, active opportunities, constraints, and available capacity",
+      "outputs": "Wayfinder Campaign",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-direction-set": {
+      "inputs": "current Map, constraints, horizon, and current-world findings when available",
+      "outputs": "Wayfinder Direction Set",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-episode-study": {
+      "inputs": "one episode source or bounded episode interview",
+      "outputs": "evidence-linked Episode Study",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-evidence-set": {
+      "inputs": "supplied source material and current Evidence Set when one exists",
+      "outputs": "new or extended Wayfinder Evidence Set",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-handoff-brief": {
+      "inputs": "current user direction, task context, actual Config, evidence and explicit recipient",
+      "outputs": "verified issue link or complete manual-transfer brief with publication status",
+      "operands": "supplied evidence and authorized exact issue/artifact links",
+      "aliases": ""
+    },
+    "!make-handoff-response": {
+      "inputs": "current response authority, complete thread, Config identity and actual findings",
+      "outputs": "verified comment link or complete manual-transfer response with publication status",
+      "operands": "exact issue/comment pointer and accessible supporting evidence",
+      "aliases": ""
+    },
+    "!make-itinerary": {
+      "inputs": "Week Plan, current deadlines, availability, location, and real-world event facts when available",
+      "outputs": "Wayfinder Itinerary",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-map": {
+      "inputs": "Evidence Set, Episode Studies, current user assertions, and discovery findings",
+      "outputs": "Wayfinder Map and active Question Frontier",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-market-report": {
+      "inputs": "Direction or Strategy question and authorized current-world sources",
+      "outputs": "sourced Wayfinder Market Report",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-outcome": {
+      "inputs": "completed action, direct result, feedback, and related Campaign or opportunity state",
+      "outputs": "Wayfinder Outcome Record with typed candidate implications",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-question-set": {
+      "inputs": "current Map, Evidence Set, Question Frontier, and decision context",
+      "outputs": "prioritized adaptive Question Set with evidence routes",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-representation": {
+      "inputs": "requested representation kind, audience, purpose, Evidence Set, Map, Strategy, and target context",
+      "outputs": "one supportable Wayfinder Representation",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-specialist-request": {
+      "inputs": "selected specialist, current user scope, task and relevant available evidence",
+      "outputs": "inspected specialist result and exact deliverables, or a concrete delegation blocker",
+      "operands": "explicitly role-labelled task evidence; optional exact specialist package/release",
+      "aliases": ""
+    },
+    "!make-state-bundle": {
+      "inputs": "current personal state, authorized sources, session changes, and prior package ancestry when available",
+      "outputs": "delivered WPS 1.1 career ZIP with recognizable filenames, current selections, navigation, continuity, and explicit gaps",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-strategy": {
+      "inputs": "Map, Direction Set, current circumstances, constraints, and applicable Market Reports",
+      "outputs": "current Wayfinder Strategy",
+      "operands": "",
+      "aliases": ""
+    },
+    "!make-week-plan": {
+      "inputs": "active Campaign, current state, calendar constraints when available, and prior outcomes",
+      "outputs": "Wayfinder Week Plan",
+      "operands": "",
+      "aliases": ""
+    }
+  }
+}

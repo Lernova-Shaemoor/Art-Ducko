@@ -1,0 +1,157 @@
+{
+  "id": "art.scenes",
+  "title": "Scene composition",
+  "description": "Single and group scenes, spatial relationships and reusable scene specifications.",
+  "related": [
+    "art.bindings",
+    "art.execution",
+    "art.subjects",
+    "art.wardrobe-scopefit"
+  ],
+  "bundles": {
+    "rules.scene": [
+      "rules.scene"
+    ],
+    "contract.scene": [
+      "contract.scene"
+    ],
+    "skill.make-scene": [
+      "skill.make-scene"
+    ],
+    "skill.make-scene-spec": [
+      "skill.make-scene-spec"
+    ],
+    "skill.make-scene-spec-from-image": [
+      "skill.make-scene-spec-from-image"
+    ],
+    "skill.make-group-scene": [
+      "skill.make-group-scene"
+    ],
+    "skill.make-group-scene-spec": [
+      "skill.make-group-scene-spec"
+    ],
+    "all": [
+      "rules.scene",
+      "contract.scene",
+      "skill.make-scene",
+      "skill.make-scene-spec",
+      "skill.make-scene-spec-from-image",
+      "skill.make-group-scene",
+      "skill.make-group-scene-spec"
+    ],
+    "single-scene": [
+      "skill.make-scene",
+      "skill.make-scene-spec",
+      "skill.make-scene-spec-from-image"
+    ],
+    "group-scene": [
+      "skill.make-group-scene",
+      "skill.make-group-scene-spec"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.scene",
+      "kind": "rule",
+      "text": "Record format: art-ducko/scene/1.\n\nScene exchange\n\nA scene record has id/revision, kind (single/group/environment), sources, aspect,\ncamera, setting, ground/supports, light, spatial layout, actions, contact,\nocclusion/depth order, exact requested text and intentionally open choices.\nGive each figure a stable label with role, pose, placement, scale and orientation.\nAssign identity and wardrobe independently to each label. Record every required\ncasting slot as resolved or blocked; do not quietly invent missing cast members.\nExtracted staging does not import source people, wardrobe, medium or lighting\nfacts that were not actually observed. Final medium remains separate authority.\nConsumers honor all labelled relationships, supports and contacts, check each\nrole's available source, and preserve record constraints without substituting\nanother scene. Conflicting or missing mandatory casting blocks rendering.",
+      "requires": [
+        "rules.art",
+        "rules.subject",
+        "rules.wardrobe"
+      ],
+      "selectors": [],
+      "description": ""
+    },
+    {
+      "id": "contract.scene",
+      "text": "Art Ducko scene requirements. Core Runtime and Session Rules own host invocation and package loading; references below select installed records, from this release.\n\nArt Ducko CONTRACT: SCENE SPEC HANDOFF\n\nSTATUS\n- Art Ducko\n- Version v1\n- Revision 3: reusable casting slots and independent wardrobe instances\n- Shared static Contract\n- Canonical Studio scene producer-to-consumer interface\n\nPURPOSE\nDefine one textual, style-neutral, versioned scene-specification interface for\nsingle-figure, multi-figure, and environment scenes.\n\nPRODUCERS\n- Studio `!make-scene-spec`\n- Studio `!make-group-scene-spec`\n- Studio `!make-scene-spec-from-image`\n\nCONSUMERS\n- Studio `!make-scene`\n- Studio `!make-group-scene`\n\nSCHEMA IDENTITY\nEvery handoff declares:\n\n    schema: art-ducko.scene-spec/v1\n    kind: single-figure | multi-figure | environment\n\nWrite new scene specifications with `art-ducko.scene-spec/v1`. The v1 fields describe the staging handoff. When reading an earlier v1 specification, validate the same fields and resolve its actual sources and bindings before using it. Preserve the supplied original.\nDo not relabel a saved specification merely because its consuming project is Art Ducko.\nA future format change needs an explicit compatibility or migration decision\ncovering producers and consumers together; a generation change alone is not one.\n\nREQUIRED TOP-LEVEL FIELDS\n- `schema`\n- `kind`\n- `scene_id`: stable task-local identifier\n- `geometry`: output aspect ratio or dimensions and framing basis\n- `subject_hierarchy`: focal order and visual priority\n- `environment`: place, support surfaces, spatial constraints, and atmosphere\n- `physical_moment`: the coherent action or condition being depicted\n- `camera`: viewpoint, distance, angle, lens intent when material, and crop\n- `composition`: placement, negative space, depth, occlusion, and boundaries\n- `lighting`: source, direction, quality, time cues, and visibility purpose\n- `figures`: zero or more figure records\n- `props`: scene objects and ownership or interaction\n- `omissions`: deliberately unspecified fields Studio may resolve\n\nFIGURE RECORD\nEvery figure record declares:\n- `label`: unique neutral identifier;\n- `role`: scene role without invented identity;\n- `anchor_binding`: explicit binding when an external figure controls\n  identity or wardrobe, otherwise `none`;\n- `authority`: identity, wardrobe, and other protected source roles;\n- `action`, `pose`, `placement`, `orientation`, and `scale`;\n- `support`, `contact`, `interaction`, and `occlusion`;\n- `visibility`: required readable features and permitted concealment.\n\nLABEL AND AUTHORITY RULES\nLabels are unique and stable across the handoff. Multi-figure specifications\ndo not rely on pronouns where attribution could be ambiguous. A bound anchor\ncontrols only the figure fields assigned to it. Identity, wardrobe, or traits\nnever cross between labels.\n\nPORTABLE CASTING AND SUPPORTING FIGURES\nA portable specification may leave a role's `anchor_binding` as `none` while\nits `authority` explicitly requires an external identity/wardrobe assignment.\nThat role is pending, not delegated and not render-ready. Before consumption,\ncreate an execution-specific revision assigning the actual supplied figure to\neach required role. Validate those bindings and preserve the role-based template\nseparately. Rebinding a role changes its assigned authority, not its staging.\nDo not fabricate future binding names or populate required roles generically.\n\nAn unanchored supporting role may instead explicitly delegate identity and\nwardrobe within stated limits in `authority` and `omissions`. It still receives\na complete labelled figure record when its count, action, contact or interaction\nmatters. An incidental crowd may be described as an environmental mass only\nwhen individual count and relationships are immaterial. Grouping is never an\nexcuse to omit required figures, lose contacts or bypass necessary casting.\n\nScene roles preserve observable articulation and spatial relationships, not the\noriginal subject's body measurements. Prepared-figure assignments retain their\nown identity, form, wardrobe and recorded wardrobe-caused physical effects.\nReconcile staging with those authorities before rendering; a contact conflict\ncannot silently reshape a figure or redesign its clothing. For unworn garments,\nprop authority retains the exact wardrobe revision and item labels under\n`contract.wardrobe`; scene state owns drape and placement.\n\nREGISTERED SURFACE AUTHORITY\nApply `contract.surface`. Within each figure's existing\n`authority` field, retain or exactly reference material feature records with\ntheir source and owning surface. Within `occlusion` and `visibility`, resolve\ntheir scene visibility separately from preservation importance. Prop records\ncarry equivalent authority when a marked object matters. Preserve owner labels\nand garment ownership; no feature crosses figures, props, surfaces, or layers\nmerely to stay visible. Required readability that conflicts with fixed pose,\ncamera, or covering is a scene conflict to resolve before rendering, not\npermission to move a feature or silently change staging.\n\nThese records refine existing fields without changing `art-ducko.scene-spec/v1` or\nrequiring a new top-level field. An explicit source reference must resolve;\na hidden image alone cannot supply missing registration detail. Source-image\nscene extraction does not import source surface features when identity or\nwardrobe is outside its authorized extraction domains. Known authority remains\nseparate from omissions delegated for scene construction.\n\nSTYLE NEUTRALITY\nThe specification contains no `%style`, renderer, medium, brush, or\nmark-making instruction. Studio may preserve source style authority as a\nseparate bound input, but Studio resolves final visual style under the Visual\nAuthority Contract and its active Skill.\n\nOMISSION\nOmitted identity and wardrobe remain controlled by bound anchors when present.\nOmitted scene fields listed in `omissions` are delegated to Studio. Omission\nnever authorizes identity substitution, wardrobe redesign, figure creation,\nor removal of a required figure. A field that is material to physical\ncoherence, label resolution, or protected authority must not be omitted.\n\nSINGLE-FIGURE CONSUMPTION\n`!make-scene $figure <scene-spec>` requires one figure binding when the spec\ncontains one anchored or externally-required figure. The binding must match\nthe figure record; a pending required slot blocks consumption.\nEnvironment-only specs require no figure binding.\n\nMULTI-FIGURE CONSUMPTION\n`!make-group-scene` requires one explicit binding for every anchored or\nexternally-required figure label. Missing, duplicate, or extra ambiguous\nbindings fail before rendering. Only explicitly delegated supporting roles\nmay remain unanchored; a pending principal slot cannot be treated as an omission.\n\nCONFORMANCE\nStudio emits every required field and valid figure records. Studio validates the\nschema and bindings before rendering, consumes the declared scene authority\nwithout reinterpretation, and reports a field-level error rather than silently\nrepairing an invalid handoff.\n\nSUCCESS\nOne Studio scene specification can be consumed by the matching Studio Skill\nwithout conversational reconstruction, style leakage, identity crossing, or\nfield-name translation.\n\nEND CONTRACT",
+      "requires": [],
+      "selectors": [
+        "contract:scene"
+      ],
+      "kind": "rule",
+      "description": "Complete scene semantics and conformance."
+    },
+    {
+      "id": "skill.make-scene",
+      "kind": "skill",
+      "text": "# Compose Scene\n\nRequire one scene specification conforming to `art-ducko.scene-spec/v1`. For a\nsingle-figure scene, resolve the figure binding required by the specification.\nFor an environment scene, require an empty figures list and no figure binding. Validate schema identity, kind, required fields, the\nfigure label, and its binding before rendering. Treat the binding as authority\nfor recognizable identity, wardrobe, and declared protected traits. Treat the\nspecification as authority for pose, camera, framing, lighting, environment,\nprops, placement, and interaction. Resolve only fields listed under\n`omissions`. Do not redesign, replace, beautify, genericize, age-shift, or\nre-costume the figure. Resolve final visual style under the Visual Authority\nContract, generate one image, and update `$z` with the returned image while preserving input bindings. Success\nis a contract-conforming scene with no unauthorized identity or presentation\ndrift.",
+      "requires": [
+        "contract.bindings",
+        "contract.scene",
+        "rules.scene"
+      ],
+      "selectors": [
+        "!make-scene",
+        "!scene_prop"
+      ],
+      "description": "Render a single-figure or environment scene from a validated scene specification and its declared figure authority."
+    },
+    {
+      "id": "skill.make-scene-spec",
+      "kind": "skill",
+      "text": "Apply the Scene Spec Handoff Contract and emit\n`schema: art-ducko.scene-spec/v1`. Write a concrete staging plan rather than a\nrendered scene. Supply every required top-level field and one labelled figure\nrecord when a figure is present. Preserve bound anchor identity, wardrobe,\ncoverage, and visual authority; the plan may direct pose and placement but may\nnot redesign the anchor. Keep the specification style-neutral and free of\nrenderer or medium instructions. Choose geometry from explicit direction or\nscene needs and list only genuinely delegated fields under `omissions`.\nSuccess is a valid directly consumable specification for scene production's\n`make-scene` Skill.",
+      "requires": [
+        "contract.bindings",
+        "contract.scene",
+        "rules.scene"
+      ],
+      "selectors": [
+        "!make-scene-spec",
+        "!scene_builder",
+        "!build_scene",
+        "!scene_spec"
+      ],
+      "description": "Turn an idea, anchor, or prose direction into a style-neutral single-figure or environment scene specification for scene production."
+    },
+    {
+      "id": "skill.make-scene-spec-from-image",
+      "kind": "skill",
+      "text": "Apply the Scene Spec Handoff Contract and emit\n`schema: art-ducko.scene-spec/v1` with `kind: multi-figure`. Treat the source\nimage as authority for scene structure only. Identify each figure with a\nunique stable neutral label, supply every required top-level field and figure\nrecord, and describe observable body configuration only as needed for pose and\ninteraction. Do not transfer face, identity, wardrobe, body type, age, gender\npresentation, ethnicity, or visual style unless the user explicitly\nauthorizes a compatible field. Apply adjustments only to named fields. Success\nis a valid identity-neutral, style-neutral artifact that different labelled\nfigure bindings can populate without losing the source staging logic.",
+      "requires": [
+        "contract.bindings",
+        "contract.scene",
+        "rules.scene"
+      ],
+      "selectors": [
+        "!make-scene-spec-from-image",
+        "!mextract",
+        "!multi_scene_extract",
+        "!scene_extract"
+      ],
+      "description": "Recover a portable labelled scene specification from a multi-figure source image without transferring source identities or style."
+    },
+    {
+      "id": "skill.make-group-scene",
+      "kind": "skill",
+      "text": "# Compose Multi-Figure Scene\n\nRequire one `art-ducko.scene-spec/v1` multi-figure specification and one explicit\nbinding for every anchored or externally-required figure label. Keep only\nexpressly delegated supporting roles unanchored under Scene Spec Handoff.\nValidate required fields and reject\nmissing, duplicate, extra ambiguous, or mismatched bindings before rendering.\nEach binding controls only its figure's identity, body-type signal, apparent\nage range, wardrobe, coverage, and protected traits. The specification\ncontrols roles, actions, placement, pose relationships, interaction, scale,\nocclusion, camera, framing, lighting, environment, props, and physical moment.\nResolve only declared omissions, keep identity and wardrobe from crossing\nlabels, resolve one unified style under the Visual Authority Contract, and\ngenerate one coherent scene rather than a collage. Update `$z` with the returned image while preserving input bindings. Success includes every labelled figure and one shared perspective,\nground, light, atmosphere, and depth.",
+      "requires": [
+        "contract.bindings",
+        "contract.scene",
+        "rules.scene"
+      ],
+      "selectors": [
+        "!make-group-scene",
+        "!mscene"
+      ],
+      "description": "Place multiple labelled figure anchors into one coherent requested scene while preserving each figure's distinct identity and presentation."
+    },
+    {
+      "id": "skill.make-group-scene-spec",
+      "kind": "skill",
+      "text": "Apply the Scene Spec Handoff Contract and emit\n`schema: art-ducko.scene-spec/v1` with `kind: multi-figure`. Construct the scene\nbefore assigning figure details. Give every figure a unique stable neutral\nlabel and complete figure record. Keep identity and wardrobe authority with\nthe matching labelled binding and prevent traits from crossing between\nfigures. Supply every required top-level field, avoid ambiguous pronouns, and\nkeep final visual style and rendering outside the artifact. Success is a valid\nportable specification directly consumable with matching labelled bindings by\nthe `make-group-scene` Skill.",
+      "requires": [
+        "contract.bindings",
+        "contract.scene",
+        "rules.scene"
+      ],
+      "selectors": [
+        "!make-group-scene-spec",
+        "!multi_scene_builder",
+        "!mbuild"
+      ],
+      "description": "Construct a portable labelled multi-figure scene specification from prose, ideas, roles, and optional anchors."
+    }
+  ],
+  "resources": []
+}

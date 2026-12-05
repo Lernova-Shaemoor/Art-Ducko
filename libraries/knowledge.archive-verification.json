@@ -1,0 +1,28 @@
+{
+  "id": "knowledge.archive-verification",
+  "title": "Archive read-back verification",
+  "description": "Fresh provider download and deterministic accession representation for Librarian.",
+  "related": [
+    "knowledge.stewardship"
+  ],
+  "bundles": {
+    "default": [
+      "resource.artifact_readback"
+    ],
+    "all": [
+      "resource.artifact_readback"
+    ]
+  },
+  "records": [],
+  "resources": [
+    {
+      "id": "resource.artifact_readback",
+      "path": "portable/runtime/artifact_readback.py",
+      "description": "Verify a fresh Dropbox download and stamp a separate presentation copy.",
+      "requires": [
+        "resource.artifact_store"
+      ],
+      "selectors": []
+    }
+  ]
+}

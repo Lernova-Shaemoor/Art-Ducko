@@ -12,6 +12,7 @@ from author_common import stage_projects, stage_source
 from build import ROOT, archive, construct
 from build_release import build_release
 from loader import CORE, Reader, require
+from launch_notes import qualify_app, qualify_service_startup
 
 
 def invoke(*args, expect=0):
@@ -83,8 +84,8 @@ def check_example(folder, official_core):
         require('Cannot read input' in invoke(files[0], folder / 'absent.txt', expect=2), 'unreadable-input behavior')
 
     # Extend the app in the recipient's source and check that Milton still builds independently.
-    stage_projects(ROOT, checkout, ['milton'])
     app_spec = json.loads((ROOT / 'apps/system-builder/app.json').read_bytes())
+    stage_projects(ROOT, checkout, app_spec['areas'] + app_spec['services'])
     app_spec['areas'].append('line-counter')
     spec_path = checkout / 'apps/system-builder/app.json'
     spec_path.parent.mkdir(parents=True)
@@ -124,6 +125,9 @@ def check_release(release):
     epoch = json.loads((ROOT / 'release.json').read_bytes())['build_epoch']
     app = release / f'art_ducko_app_system-builder_{epoch}.zip'
     project = release / f'art_ducko_project_milton_{epoch}.zip'
+    for manifest in sorted((ROOT / 'apps').glob('*/app.json')):
+        identity = manifest.parent.name
+        qualify_app(ROOT, release / f'art_ducko_app_{identity}_{epoch}.zip', identity)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         notice = (release / 'LICENSE.txt').read_text(encoding='utf-8')
@@ -139,6 +143,8 @@ def check_release(release):
                 receipt = json.loads(invoke(reader_script, path, 'boot'))
                 require(receipt['package_verified'] and receipt['project'] == identity, 'wrong package opened')
                 check_entry(Reader(path), host, identity)
+                if identity == 'milton':
+                    qualify_service_startup(Reader(path))
         check_example(folder, core)
 
 

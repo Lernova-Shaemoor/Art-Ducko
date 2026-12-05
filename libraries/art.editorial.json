@@ -1,0 +1,124 @@
+{
+  "id": "art.editorial",
+  "title": "Editorial artwork",
+  "description": "Advertisements, covers, spreads, posters and collectible graphics.",
+  "related": [
+    "art.bindings",
+    "art.execution"
+  ],
+  "bundles": {
+    "skill.make-ad": [
+      "skill.make-ad"
+    ],
+    "skill.make-cover": [
+      "skill.make-cover"
+    ],
+    "skill.make-spread": [
+      "skill.make-spread"
+    ],
+    "skill.make-cinema-poster": [
+      "skill.make-cinema-poster"
+    ],
+    "skill.make-graphic-poster": [
+      "skill.make-graphic-poster"
+    ],
+    "skill.make-collectible": [
+      "skill.make-collectible"
+    ],
+    "all": [
+      "skill.make-ad",
+      "skill.make-cover",
+      "skill.make-spread",
+      "skill.make-cinema-poster",
+      "skill.make-graphic-poster",
+      "skill.make-collectible"
+    ]
+  },
+  "records": [
+    {
+      "id": "skill.make-ad",
+      "kind": "skill",
+      "text": "# Create Editorial Advertisement\n\nRequire one completed editorial cover image. Treat it as authority for issue\ncompatibility, subject identity when reused, rendering fidelity, limited palette\ncues, finish level, and general visual language, but do not copy its layout.\nResolve one product, service, offer, brand, or concept and build a simplified\nhigh-impact single-page composition with a dominant focal subject, low text\ndensity, a clear headline or primary concept, one supporting line, and a brand,\nproduct, offer, or call-to-action signal. The advertisement may be more direct,\nenergetic, saturated, tightly cropped, or contrastive than the surrounding\neditorial while remaining visibly part of the same issue. Do not use article\nformatting, multi-panel editorial layouts, narrative continuation, or excessive\ntypography. Success reads unmistakably as an advertisement and communicates one\nstrong message at a glance.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-ad",
+        "!ad"
+      ],
+      "description": "Create a single-page advertisement compatible with a supplied editorial issue while delivering one immediate commercial message."
+    },
+    {
+      "id": "skill.make-cover",
+      "kind": "skill",
+      "text": "# Create Editorial Cover\n\nRequire one anchor image. Preserve recognizable adult-presenting identity, face\nrelationships, face shape, hair category and mass, expression baseline, and\ndistinctive signals while applying controlled caricature. Derive the main\nvisible outfit from the anchor and alter it only as much as needed for a\ncoherent cover state. Establish one coordinated inner styling layer through\nexactly two small but unmistakable visible continuity cues: one belonging to\nthe upper-garment system and one to the lower-garment system. Give each cue a\nspecific unobstructed location and visible material artifact; coordinate them\nthrough at least two traits while keeping the main outfit dominant. Resolve a\nstable editorial pose, neutral camera, clean negative space, masthead, issue or\ntheme line, concise cover lines, and barcode without obscuring face or cues.\nRender as polished color sketch rather than photography, vector-flat art, or\nairbrushed glamour. Success is a readable magazine cover with preserved\nidentity, controlled caricature, plausible wardrobe, and two usable continuity\ncues for later editorial production.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-cover",
+        "!cover"
+      ],
+      "description": "Create a vertical caricature magazine cover from one anchored subject with coordinated wardrobe-continuity cues."
+    },
+    {
+      "id": "skill.make-spread",
+      "kind": "skill",
+      "text": "# Create Editorial Interior\n\nRequire one completed cover image as sole authority for subject identity,\ncaricature structure, rendering style, editorial mood, visible typography cues,\nfeature language, and wardrobe continuity. Resolve one article direction from\nexplicit instruction, readable cover text, issue theme, or cover mood. Build a\nhorizontal interior spread with headline, deck, body-copy blocks, optional pull\nquote, and restrained folio elements; do not recreate a cover. Extract the\ncover-established coordinated inner styling layer as the only worn wardrobe\nsystem and preserve its color, material, edge, trim, construction, silhouette,\nand role across every image zone. Treat all other cover garments as off-body\nprops only. Present settled final states without transitional undressing or\nwardrobe-malfunction framing. Preserve the cover's polished color-sketch\nlanguage. Success is a coherent editorial feature spread whose identity, style,\nand wardrobe state visibly continue from the cover.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-spread",
+        "!interior"
+      ],
+      "description": "Turn one completed editorial cover into a horizontal magazine feature spread with identity, style, and wardrobe continuity."
+    },
+    {
+      "id": "skill.make-cinema-poster",
+      "kind": "skill",
+      "text": "# Create Cinematic Poster\n\nRequire one or more unambiguously resolved anchor images. Treat the first as\nlead authority by default and later anchors as supporting subjects, objects,\ncreatures, vehicles, environments, or atmosphere unless the user assigns other\nroles. Preserve each subject's recognizable identity, apparent age, body-type\nsignal, costume cues, major accessories, and high-salience design features.\nDevelop a new fictional theatrical-poster composition; pose, expression, gaze,\ninteraction, placement, scale hierarchy, staging, background, light, montage,\nand crop may change in service of the poster concept. Resolve an original title\nwhen none is supplied, optional tagline and credit texture, one appropriate\nstructural logic, and one coherent visual style. Build strong key-art hierarchy,\nlarge readable title typography, and a tall subordinate billing block without\nobscuring primary identities. Success is an original wall-poster-ready fictional\nmovie artifact that remains traceable to every supplied authority.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-cinema-poster",
+        "!cine"
+      ],
+      "description": "Develop one or more anchored subjects or elements into an original fictional theatrical poster with cinematic hierarchy and typography."
+    },
+    {
+      "id": "skill.make-graphic-poster",
+      "kind": "skill",
+      "text": "# Create Graphic Poster\n\nRequire exactly one anchor image. Preserve subject class, apparent age range, safe coverage, broad recognition, high-salience face and hair cues, major silhouette, palette accents, and distinctive props or emblems unless explicit structural logic authorizes change. By default, strongly recast compatible wardrobe or surface cues into modern streetwear or light techwear, apply a flat promotional ink treatment, replace source rendering style, and use a vertical white or near-white poster field. Build a controlled poster hierarchy from off-center full or near-full subject placement, diagonal geometric flow, minimal high-contrast palette, subject-derived signature color, optional subordinate ghost echo, restrained energy marks, and short legible title or label text only when useful or supplied. User direction may replace any default without weakening preserved authority. Generate one image. Success is an ultra-clean poster artifact whose recast, graphics, typography, and effects remain subordinate to a recognizable anchor-derived subject.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-graphic-poster",
+        "!posterize"
+      ],
+      "description": "Recast one anchor as a clean modern graphic-poster hybrid with controlled typography, geometric structure, and subject-derived accents."
+    },
+    {
+      "id": "skill.make-collectible",
+      "kind": "skill",
+      "text": "# Create Boxed Collectible\n\nRequire one subject anchor and accept at most one separately identified package-\nstyle anchor. The subject anchor governs identity, facial structure, hair,\ncostume or silhouette, major props, and character energy. The package-style\nanchor governs line continuity such as architecture, graphic language,\ntypography family, palette, badges, side panels, copy voice, and product-photo\nsetup; it never becomes subject authority by implication. Resolve a fictional\nproduct name, line identity, collectible type, coherent package architecture,\naccessories, retail copy, badges, warnings, metadata, printed package art, and\nphysically plausible cardboard, plastic, windows, inserts, compartments, folds,\nreflections, and wear. Present the result as a photograph of one real packaged\nobject, not as flat package art or an unpackaged character illustration. A\ngenerated package may serve as a later style anchor only when explicitly bound\nto that role. Success is a recognizable collectible with legible retail\nhierarchy, coherent physical construction, and intentional packaging-line\nidentity.",
+      "requires": [
+        "contract.bindings",
+        "rules.art"
+      ],
+      "selectors": [
+        "!make-collectible",
+        "!boxed"
+      ],
+      "description": "Turn one anchored subject into a photoreal fictional retail collectible package, optionally continuing a supplied packaging line."
+    }
+  ],
+  "resources": []
+}

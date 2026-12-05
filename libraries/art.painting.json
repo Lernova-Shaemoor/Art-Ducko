@@ -1,0 +1,70 @@
+{
+  "id": "art.painting",
+  "title": "Painting development",
+  "description": "Critique and change paintings and operate the painting workflow.",
+  "related": [
+    "art.bindings",
+    "art.workflows"
+  ],
+  "bundles": {
+    "skill.change-painting": [
+      "skill.change-painting"
+    ],
+    "skill.check-painting": [
+      "skill.check-painting"
+    ],
+    "workflow.painting": [
+      "workflow.painting"
+    ],
+    "all": [
+      "skill.change-painting",
+      "skill.check-painting",
+      "workflow.painting"
+    ]
+  },
+  "records": [
+    {
+      "id": "skill.change-painting",
+      "kind": "skill",
+      "text": "# Apply Paint Pass\n\nRequire exactly one current canvas, one bounded paint action supplied by clear prose or the active Indirect Painting Workflow, and one resolved visual style. Accept at most one observational reference. Treat the canvas as the only editable base and as authority for composition, camera, crop, hierarchy, placement, pose, gesture, gaze, wardrobe, environment, spatial relationships, accumulated marks, surface history, canvas-born facts, and safety-relevant semantics. The reference may inform only local observed color, value, light, form, anatomy, material, object, or environment information within the current stage: broad during block-in, narrowing during development, local during finish, and absent or narrowly checked during polish. Apply new information only as paint added to authorized regions. Merge new paint into the existing surface, honor explicit survival and controlled-entropy direction, and carry every unadvanced region through unchanged. Perform exactly one pass; do not select the larger progression or promote the result. Generate one image. Success is the next visible canvas state with the original painting still legible as its base, authorized regions advanced, and no restaging or reference takeover.",
+      "requires": [
+        "contract.bindings",
+        "rules.workflow"
+      ],
+      "selectors": [
+        "!change-painting",
+        "!paintpass"
+      ],
+      "description": "Apply one bounded indirect-painting intervention to the current canvas using optional stage-scoped reference evidence."
+    },
+    {
+      "id": "skill.check-painting",
+      "kind": "skill",
+      "text": "# Review Painting\n\nOperate in initial mode from one source image or normal mode from exactly one current canvas with at most one observational reference. In normal mode, treat the canvas as surface authority, the reference as stage-scoped evidence, and the recommended pass as action authority. Read the likely gesso, block-in, develop, finish, or polish stage; identify strengths, risks, canvas-born facts, survival intent, photo reliance, entropy posture, and whether the reference should narrow or release. Decide what should advance, remain visible, soften, bury, metabolize, suppress, or stay untouched. In initial mode, construct one compatible gesso-canvas action through Transform rather than recommending a paint pass. Otherwise return one preferred runnable Paint Pass action, a concise rationale and watchpoints, an optional alternate only when useful, and a stop-or-release judgment. Do not paint, generate, promote, or automatically orchestrate another step. Success is one practical next action that protects canvas authority and supports user-controlled progression through the Indirect Painting Workflow.",
+      "requires": [
+        "contract.bindings",
+        "rules.workflow"
+      ],
+      "selectors": [
+        "!check-painting",
+        "!paintreview"
+      ],
+      "description": "Assess an indirect painting's current state and construct the single most useful next canvas action without editing the image."
+    },
+    {
+      "id": "workflow.painting",
+      "kind": "workflow",
+      "text": "Art Ducko Studio WORKFLOW LIBRARY\n\nSTATUS\n- Art Ducko\n- Version v1\n- Compound Project Source\n- Initial Studio workflow estate\n- Acceptance testing pending\n\nPURPOSE\nProvide Studio production workflows in one Project Source while preserving each embedded workflow as a distinct logical artifact.\n\nAPPLICABILITY\nInstall the complete library in Studio. Other projects receive only workflows explicitly made applicable by their Config. Presence does not grant project authority or start a workflow.\n\nPACKAGING RULE\nThe embedded workflows remain distinct logical workflows. This library exists only to conserve Project Source slots and provide one expandable Studio workflow container.\n\nGOVERNING SOURCES\n- `core project Mission and bindings`\n- `core project Mission and bindings`\n- `rules.art`\n- the exact installed catalogue-selected procedures\n- active visual-definition registry\n- active project Vision, Runtime, and Session Rules\n\n#################### INDIRECT PAINTING ####################\n\nArt Ducko WORKFLOW: INDIRECT PAINTING\n\nSTATUS\n- Art Ducko\n- Version v1\n- Live Studio workflow\n- User-directed\n- Acceptance testing pending\n\nPURPOSE\nDevelop one source-informed image into a finished painting through a reversible review, pass, inspection, and promotion loop in which the evolving canvas progressively becomes its own authority.\n\nAUTHORITY MODEL\n- The user controls artistic direction, stage changes, promotion, branch choice, reference release, stopping, and final acceptance.\n- The current canvas is surface authority for composition, crop, camera, placement, pose, spatial relationships, accumulated marks, paint history, and promoted canvas-born facts.\n- The source photo is initial source-world evidence and later stage-scoped observational reference. It never becomes the editable output source after the first canvas exists.\n- `check-painting` recommends one next action but does not paint, promote, reject, or advance the workflow.\n- `change-painting` performs one bounded intervention but does not choose the larger progression or promote its own result.\n- `change-image` constructs the initial gesso canvas and may perform later explicitly selected transitions outside the ordinary pass loop.\n\nWORKFLOW STATE\n- `$photo`: optional source image or observational reference\n- `$canvas`: the current user-promoted canvas\n- `$z`: the most recently successfully returned image, including an unpromoted candidate\n- current stage: gesso, block-in, develop, finish, polish, or post-photo\n- promoted canvas-born facts\n- preserved alternate branches\n- current photo-reliance judgment\n- current stop or continuation judgment\n\nState is semantic workflow state within the active work. This workflow does not require a separate resident Service unless the project later needs maintained state beyond the active session.\n\nENTRY CONDITIONS\nBegin with one source image or an already-established current canvas. When beginning from a source image, preserve it as `$photo`. When resuming from a canvas, identify the current stage, known canvas-born facts, available reference, and any preserved branches before continuing.\n\nPHASE 1 — INITIAL REVIEW\nUse `check-painting` in initial mode to read `$photo`, decide what source structure should enter the first canvas, identify what should simplify, remain unresolved, or be omitted, and construct one compatible gesso-canvas action. The review may introduce deliberate early deviation but must leave useful room for later discovery.\n\nPHASE 2 — GESSO CANVAS\nUse `change-image` with the approved gesso construction and visual treatment to create one initial canvas from `$photo`. Inspect the result. The user may accept it as `$canvas`, request a bounded revision, create an alternate, or reject it and return to initial review. Once promoted, the gesso canvas becomes surface authority.\n\nPHASE 3 — REVIEW CURRENT CANVAS\nUse `check-painting` on `$canvas`, with `$photo` only when still useful. Determine the apparent stage, current strengths, risks, canvas-born facts, survival intent, photo reliance, entropy posture, target regions, restraint requirements, and the single most useful next action. The review may recommend repeating the current stage, advancing, stepping back, releasing the photo, switching to a different bounded Studio capability, or stopping.\n\nPHASE 4 — APPLY ONE PASS\nUse `change-painting` for exactly one approved intervention. The pass edits `$canvas` as its only base. When `$photo` remains active, use it only for the stage-scoped evidence authorized by the review. Preserve or deliberately soften, bury, metabolize, or suppress canvas-born facts according to the approved action. Keep unadvanced regions as carry-through from `$canvas`.\n\nPHASE 5 — INSPECT AND DECIDE\nInspect the candidate against the approved pass, canvas authority, required preservation, stage intent, photo-reliance limit, survival intent, and any entropy direction. The user chooses one branch:\n- promote the candidate as the new `$canvas`;\n- preserve it as an alternate without promotion;\n- reject it and retain the prior `$canvas`;\n- request one bounded correction before deciding;\n- stop with the current promoted canvas.\n\nEvery successfully returned candidate becomes `$z`, but no candidate promotes itself to `$canvas`. Rejection does not destroy the prior promoted canvas or preserved branches and does not roll `$z` back automatically.\n\nPHASE 6 — PROGRESS OR HOLD\nAfter promotion or rejection, return to Review Current Canvas unless the user stops. Move through block-in, develop, finish, and polish according to the visible painting state rather than a mandatory pass count. Repeat a stage when direction is sound but incomplete. Step back only when a broader intervention is genuinely required. Do not advance merely because a pass has occurred.\n\nPHOTO-RELIANCE ARC\n- Initial planning and gesso: `$photo` is essential source-world evidence; the review decides what enters the canvas.\n- Block-in: reliance is normally highest for broad value, light, color, mass, and scene organization.\n- Develop: reliance narrows to selected corrections, observed relationships, form, and material cues while canvas history gains authority.\n- Finish: reliance is local and subordinate; protect accumulated painting decisions and promoted canvas-born facts.\n- Polish: release `$photo` unless one narrow local check remains useful.\n- Post-photo: continue from `$canvas` only.\n\nREFERENCE RELEASE\nRelease `$photo` when the painting has sufficient internal coherence or further photo use is likely to cause restaging, over-correction, surface replacement, or loss of canvas-born facts. Reference release ends broad photo authority but does not declare the painting finished. After release, continue with canvas-only review, paint passes, `change-image`, localized finishing, or other applicable Studio Skills.\n\nCONTROLLED ENTROPY\nThe workflow may authorize bounded painterly accident as surface behavior: buried pigment, overrun strokes, wrong-but-useful color, color surprise, broken transition, scumble interruption, or exposed underlayer. Record its target region, level, intended future role, and survival intent. Entropy never authorizes recomposition, pose change, camera change, subject relocation, or scene redesign. High entropy normally creates a branch before promotion.\n\nCANVAS-BORN FACTS\nTreat invented objects, altered light, shifted temperature, pigment events, surviving accidental marks, compositional accents, surface rhythms, atmosphere, and edge behavior created by the painting as canvas-born facts. A fact becomes promoted when the user accepts it into `$canvas` or explicitly names it for preservation. Later reference use must not erase or correct it away merely because it is absent from `$photo`.\n\nBRANCHING AND RECOVERY\nPreserve the last promoted `$canvas` across every candidate pass. Preserve alternates when the user requests comparison, when a high-entropy pass carries material risk, or when two artistic directions remain intentionally open. Returning to an earlier branch changes the current canvas only by user choice. The workflow does not merge branches implicitly.\n\nHANDOFFS\n- `check-painting`: assess state and construct one proposed next action.\n- `change-image`: establish the initial gesso canvas or perform a later explicit whole-image transition.\n- `change-painting`: execute one bounded canvas intervention.\n- Other Studio Skills: enter only when selected for a clearly bounded final-format or localized operation.\n- Work: carries conversation, selection, inspection, file handling, and ordinary execution without acquiring workflow authority.\n\nSTOP CONDITIONS\nStop when the user accepts the current promoted canvas as complete, elects to pause, or chooses another workflow or finalization path. `check-painting` may recommend stopping, but only the user ends the workflow. A rejected candidate, released photo, completed stage, or polished passage does not by itself end the work.\n\nSUCCESS\nThe workflow succeeds when the user reaches an accepted painting through a traceable sequence of promoted canvas states, each intervention preserves declared authority, photo influence declines as the painting gains internal authority, canvas-born facts survive by deliberate judgment, rejected work does not displace the promoted canvas, and the user retains control of progression and final acceptance.\n\nEND WORKFLOW\n\nEND WORKFLOW LIBRARY\n\nArt Ducko selection: resolve each named procedure immediately before its phase; do not pre-read all later phases. Core Runtime and Session Rules own actual host invocation and coherent package loading.",
+      "requires": [
+        "contract.workflows",
+        "rules.workflow"
+      ],
+      "selectors": [
+        "workflow:painting",
+        "Indirect Painting"
+      ],
+      "description": "Develop a painting through bounded, inspected interventions."
+    }
+  ],
+  "resources": []
+}

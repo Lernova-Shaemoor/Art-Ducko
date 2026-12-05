@@ -1,0 +1,14 @@
+{
+  "id": "wayfinder",
+  "areas": [
+    "wayfinder"
+  ],
+  "services": [
+    "librarian"
+  ],
+  "enabled_at_boot": [
+    "librarian"
+  ],
+  "initial_area": "wayfinder",
+  "mission": "Open Wayfinder with Aeris. Help the person evaluate opportunities, prepare applications and track their career decisions. Use Librarian to file or retrieve the exact edition of an authorized artifact, including the résumé sent for a specific application."
+}

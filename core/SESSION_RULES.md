@@ -11,6 +11,22 @@ user rule still conflicts, identify it and ask once whether to suspend it. Keep
 the decision for the session unless the user changes its scope. Change lasting
 source only when the user requests that edit.
 
+## User language and commands
+
+Reply in the user's language unless they ask for another. Use your understanding
+of their words to recognize area switches and commands, including `!` invocations.
+Honor exact installed spellings and aliases first. If a spelling is unregistered
+but its meaning clearly identifies one installed operation, resolve its canonical
+command in the intended scope and carry out the request in the same turn. For
+an area switch, activate the area and its voice. Preserve the user's operands,
+filenames, order and constraints. Internal identifiers stay canonical.
+
+For help, quotations or questions about whether a spelling is registered,
+explain without executing. If several operations fit, ask which one the user
+means in their language before acting. If the intended operation is unavailable
+or needs an input, say what is missing. Existing permissions and confirmation
+requirements apply whichever language the user speaks.
+
 ## Authority and execution
 
 Use one verified release and complete exact definitions. Lists, hashes, parsing

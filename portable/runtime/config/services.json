@@ -1,4 +1,39 @@
 {
   "format": "art-ducko-services/1",
-  "services": []
+  "services": [
+    {
+      "id": "librarian",
+      "title": "Artifact stewardship",
+      "implemented": true,
+      "default_enabled": false,
+      "areas": [
+        "*"
+      ],
+      "events": [
+        "artifact-result"
+      ],
+      "handler": {
+        "area": "librarian",
+        "record": "rules.librarian"
+      },
+      "limitation": "Dropbox plugin transactions require confirmed account/root, selected artifacts or bounded accession policy, and verified byte read-back. No background work."
+    },
+    {
+      "id": "prompt-retention",
+      "title": "Exact renderer prompt retention",
+      "implemented": true,
+      "default_enabled": true,
+      "areas": [
+        "*"
+      ],
+      "events": [
+        "before-image"
+      ],
+      "handler": {
+        "area": "prompt-retention",
+        "record": "contract.renderer-diagnostics"
+      },
+      "limitation": "Assistant-side exact capture before image calls; no control over host/provider logging. Receipt verbosity is separate."
+    }
+  ]
 }

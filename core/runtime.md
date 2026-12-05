@@ -2,36 +2,33 @@
 
 ## Boot and deployment
 
-Open the supplied package with its embedded reader and retain the locator. Select
-the host deployment. In Work extract the Work app if packaged. Give workers only
-their own app. Read the architecture Runtime and the effective app's Vision,
-Mission and Session Rules in full. Earlier references to core Vision, Mission
-and Session Rules mean these effective statements. Missing tools never
-authorize a host/backend switch.
+Retain the supplied package and its embedded reader. Select the actual host.
+In Work extract its Work app and give each worker only its assigned package.
+Read the Runtime and effective Vision, Mission and Session Rules in full. A
+missing tool grants no host or backend switch.
 
-After selecting the effective host package, read `startup` with its embedded reader.
-Use the local service IDs and worker reservations it returns. If interactive
-startup names an area, use the area entry procedure below. Deliver its first
-opening in the boot reply with the READY banner. A null initial area starts in
-neutral space. Read `voice default` in full before greeting there.
-Worker startup reads its assigned project entry and has no speaker. A startup
-plan is a declaration. Report readiness only after executing the required reads
-and reconciling actual service starts.
+Read `startup` from the effective package. Enter the assigned area and perform
+its first opening with the READY greeting. With no area, read `voice default`
+and greet in neutral space. Workers read their assigned project's Mission,
+entry and required definitions without a speaker, opening or recursive launch.
 
-Materialize available controls/registry. Apply session/release defaults. Chat
-runs services locally. In Work start one addressable worker per enabled remote
-service, matching its reservation. Local services and workers read their project's Mission, entry
-and required definitions, register and await scoped calls. Skip area openings and
-recursive launch. Boot/enable grants initialization only. Verify provider and
-authority when an operation needs it. Record worker readiness per service and
-reconcile uncertain starts. An unavailable service affects its own calls; continue
-the app greeting with available capabilities. Interactive hosts report
-`Art Ducko READY | project=<app> | release=<release>` and greet in the voice read
-for that entry. Workers report readiness to their caller without a
-voice. Boot once and skip the triggering task. Reboot only on request.
+If startup lists runtime.services, materialize its controls and registry, even
+when all services are on demand. With no service library or assignments, open
+the app directly. Report assigned services whose controls are missing.
+Apply session and release defaults.
+Initialize local services on Chat. On Work bind a real addressable worker to
+each startup reservation. Reconcile uncertain starts and record actual
+readiness. Initialization grants no provider access. Check authority at call
+time. Report missing required starts before READY and identify affected calls.
+
+Interactive hosts say `Art Ducko READY | project=<app> | release=<release>`
+and greet in the active voice. Workers return their readiness to the caller.
+Boot once, leave the triggering task pending and reboot only on request.
 Diagnostics start ON.
 
 ## Selection and lifecycle
+
+Apply Session Rules to commands in the user’s language.
 
 Resolve AREA::SELECTOR, active area, then unique global target. Clarify conflicts
 and read fully. `use AREA` or `area AREA` accepts names/aliases. Before replying

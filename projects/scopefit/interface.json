@@ -1,0 +1,42 @@
+{
+  "commands": {
+    "skill.make-scopefit-spec": [
+      "!make-scopefit-spec",
+      "!scopefit-from-image",
+      "!scopefit-image",
+      "!sf-image",
+      "!sfi"
+    ],
+    "skill.make-field": [
+      "!make-field",
+      "SCOPEFIT scope lock"
+    ],
+    "skill.make-outfit": [
+      "!fit-single",
+      "!fs",
+      "!make-outfit",
+      "!single-fit"
+    ],
+    "skill.make-outfit-grid": [
+      "!fg",
+      "!fit-grid",
+      "!grid-fit",
+      "!make-outfit-grid"
+    ],
+    "skill.make-fitting": [
+      "!ff",
+      "!final-fit",
+      "!fit-final",
+      "!make-fitting"
+    ],
+    "skill.make-sample-spec": [
+      "!make-sample-spec"
+    ],
+    "skill.make-sample-grid": [
+      "!make-sample-grid"
+    ]
+  },
+  "visuals": {},
+  "workflows": [],
+  "details": {}
+}

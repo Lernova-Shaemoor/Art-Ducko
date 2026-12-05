@@ -1,0 +1,63 @@
+{
+  "id": "visual.handling",
+  "title": "Visual handling selectors",
+  "description": "Merge, replace and no-handling selectors.",
+  "related": [
+    "art.execution"
+  ],
+  "bundles": {
+    "visual.handling_merge": [
+      "visual.handling_merge"
+    ],
+    "visual.handling_replace": [
+      "visual.handling_replace"
+    ],
+    "visual.handling_none": [
+      "visual.handling_none"
+    ],
+    "all": [
+      "visual.handling_merge",
+      "visual.handling_replace",
+      "visual.handling_none"
+    ]
+  },
+  "records": [
+    {
+      "id": "visual.handling_merge",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "Combine compatible source rendering with the selected style while giving the selected style precedence. Do not mix incompatible treatments or alter content.",
+      "selectors": [
+        "@merge"
+      ],
+      "description": "style handling"
+    },
+    {
+      "id": "visual.handling_replace",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "Use the selected style instead of source rendering. This does not replace subject, pose, composition or identity.",
+      "selectors": [
+        "@replace"
+      ],
+      "description": "style handling"
+    },
+    {
+      "id": "visual.handling_none",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "Retain source rendering when no conflicting explicit style is selected. Resolve a conflicting request before treating this as a style override.",
+      "selectors": [
+        "@none"
+      ],
+      "description": "style handling"
+    }
+  ],
+  "resources": []
+}

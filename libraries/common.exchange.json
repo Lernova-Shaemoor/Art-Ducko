@@ -1,0 +1,89 @@
+{
+  "id": "common.exchange",
+  "title": "Specialist exchange",
+  "description": "Prepare, validate and carry bounded specialist requests and handoffs.",
+  "related": [],
+  "bundles": {
+    "rules.exchange": [
+      "rules.exchange"
+    ],
+    "skill.check-handoff": [
+      "skill.check-handoff"
+    ],
+    "skill.make-handoff-brief": [
+      "skill.make-handoff-brief"
+    ],
+    "skill.make-handoff-response": [
+      "skill.make-handoff-response"
+    ],
+    "skill.make-specialist-request": [
+      "skill.make-specialist-request"
+    ],
+    "all": [
+      "rules.exchange",
+      "skill.check-handoff",
+      "skill.make-handoff-brief",
+      "skill.make-handoff-response",
+      "skill.make-specialist-request"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.exchange",
+      "kind": "rule",
+      "text": "A project can request a bounded contribution from another available project. Name the caller, purpose, exact inputs, permitted effects, expected evidence and return destination. Check the installed app’s roster first. Use the packaged service controls for a service call. Keep the originating area and voice. Give only the minimum user-authorized files to the recipient. Associate the return with its call, verify the result and report outstanding work.",
+      "requires": [],
+      "selectors": [],
+      "description": ""
+    },
+    {
+      "id": "skill.check-handoff",
+      "kind": "skill",
+      "text": "check-handoff\n\nIntent: Read a complete issue handoff and identify its applicable request, evidence and next action.\n\nInputs: explicit issue pointer, current user direction and actual Config\n\nProcedure\nRead the complete designated issue and relevant thread. Identify the current request, owner, source evidence, superseded claims and actionable next step. Distinguish testimony from reproduced facts. Return a concise assessment without changing the issue unless explicitly directed.\n\nCompletion\nDeliver the declared result only after resolving its inputs and reading the listed dependencies. Report material missing inputs or host limitations explicitly. Do not invent an execution or silently substitute another procedure. Inspect the result against this operation's specific intent and preservation requirements.",
+      "requires": [
+        "rules.exchange"
+      ],
+      "selectors": [
+        "!check-handoff"
+      ],
+      "description": "Read a complete issue handoff and identify its applicable request, evidence and next action."
+    },
+    {
+      "id": "skill.make-handoff-brief",
+      "kind": "skill",
+      "text": "make-handoff-brief\n\nIntent: Prepare and, when directed, submit a project brief to a new or matching GitHub issue.\n\nInputs: current user direction, task context, actual Config, evidence and explicit recipient\n\nProcedure\nPrepare a self-contained issue brief with intended outcome, observed behavior, reproduction inputs, evidence links, environment, uncertainty and requested action. If submission is authorized, search the designated repository for a matching issue and create or update the appropriate thread using the actual connection. Return its verified link; otherwise return a copyable draft.\n\nCompletion\nDeliver the declared result only after resolving its inputs and reading the listed dependencies. Report material missing inputs or host limitations explicitly. Do not invent an execution or silently substitute another procedure. Inspect the result against this operation's specific intent and preservation requirements.",
+      "requires": [
+        "rules.exchange"
+      ],
+      "selectors": [
+        "!make-handoff-brief"
+      ],
+      "description": "Prepare and, when directed, submit a project brief to a new or matching GitHub issue."
+    },
+    {
+      "id": "skill.make-handoff-response",
+      "kind": "skill",
+      "text": "make-handoff-response\n\nIntent: Prepare and, when directed, append findings, questions or test results to a participating issue thread.\n\nInputs: current response authority, complete thread, Config identity and actual findings\n\nProcedure\nRead the participating issue and draft the requested response with new evidence, test conditions, limitations and next action. Preserve chronology and avoid claiming unresolved hypotheses as fixes. Post only when directed through the actual connector; confirm the returned link or disclose the delivery failure.\n\nCompletion\nDeliver the declared result only after resolving its inputs and reading the listed dependencies. Report material missing inputs or host limitations explicitly. Do not invent an execution or silently substitute another procedure. Inspect the result against this operation's specific intent and preservation requirements.",
+      "requires": [
+        "rules.exchange"
+      ],
+      "selectors": [
+        "!make-handoff-response"
+      ],
+      "description": "Prepare and, when directed, append findings, questions or test results to a participating issue thread."
+    },
+    {
+      "id": "skill.make-specialist-request",
+      "kind": "skill",
+      "text": "make-specialist-request\n\nIntent: Ask a package-configured specialist for bounded work and return its findings in the current conversation.\n\nInputs: selected specialist, current user scope, task and relevant available evidence\n\nProcedure\nResolve the service project or expressly requested area consultation in the verified release. For a service, follow contract.runtime-services. Chat executes locally. Work sends the scoped request to its verified worker app. For a one-off area consultation, initialize a real child with the complete area role and Mission, verify its identity and send the bounded task. External specialist acquisition requires an authorized source request. Delegated authoring preserves Milton's self-impact review and the parent's authorized scope. Check the result against the requested evidence and report actual host or source limitations.\n\nCompletion\nDeliver the declared result only after resolving its inputs and reading the listed dependencies. Report material missing inputs or host limitations explicitly. Do not invent an execution or silently substitute another procedure. Inspect the result against this operation's specific intent and preservation requirements.",
+      "requires": [
+        "rules.exchange"
+      ],
+      "selectors": [
+        "!make-specialist-request"
+      ],
+      "description": "Ask a package-configured specialist subagent for bounded work and return its findings in the current conversation."
+    }
+  ],
+  "resources": []
+}

@@ -289,6 +289,9 @@ class Reader:
         return {'format': 'art-ducko/startup/1', 'app': self.project, 'release': self.release,
                 'host': binding['host'], 'entry_kind': self.package['entry_kind'], 'initial_area': area,
                 'project_directory': directory, 'app_capabilities': controls,
+                'service_directory': {s: {'starts_on_boot': s in enabled,
+                                          'backend': 'worker' if s in binding['workers'] else 'local'}
+                                      for s in cfg['services']},
                 'local_services': [s for s in enabled if s in binding['local_services']],
                 'workers': {s: binding['workers'][s] for s in enabled if s in binding['workers']}}
 

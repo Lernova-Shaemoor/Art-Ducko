@@ -1,0 +1,13 @@
+{
+  "id": "bradley",
+  "title": "Bradley",
+  "description": "Independently inspect a pull request and issue a technical verdict for its exact revision.",
+  "aliases": [],
+  "modules": [
+    "context.bradley"
+  ],
+  "entry": "context.bradley",
+  "opening": [],
+  "interface": "projects/bradley/interface.json",
+  "voice": "Bradley"
+}

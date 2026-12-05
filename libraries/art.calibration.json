@@ -1,0 +1,72 @@
+{
+  "id": "art.calibration",
+  "title": "Figure and subject calibration",
+  "description": "Calibrate faces, bodies and full subjects against controlled presentation.",
+  "related": [
+    "art.bindings",
+    "art.form-language",
+    "art.subjects",
+    "art.surface",
+    "visual.style"
+  ],
+  "bundles": {
+    "contract.calibration": [
+      "contract.calibration"
+    ],
+    "skill.make-face-calibration": [
+      "skill.make-face-calibration"
+    ],
+    "skill.make-pose-sheet": [
+      "skill.make-pose-sheet"
+    ],
+    "face-and-body": [
+      "skill.make-face-calibration"
+    ]
+  },
+  "records": [
+    {
+      "id": "contract.calibration",
+      "text": "For a face calibration, bind the selected face reference or subject specification. Record which details it establishes and retain identity across the head views. For a pose sheet bind the chosen clothed character reference, keep the outfit and character design consistent and assess each requested pose for a distinct gesture, balance, likeness and credible support. Return the requested artifact and record its revision and evidence limits.",
+      "requires": [
+        "contract.subject",
+        "contract.surface",
+        "rules.art"
+      ],
+      "selectors": [
+        "contract:calibration"
+      ],
+      "kind": "rule",
+      "description": "Complete calibration semantics and conformance."
+    },
+    {
+      "id": "skill.make-face-calibration",
+      "kind": "skill",
+      "text": "# Calibrate Face\n\nUse the Calibration Artifact Contract in FACE mode. Prefer a usable selected image as primary face authority; use `$spec` as primary authority when no image is selected and as supplemental support when both exist. Resolve durable face identity, head shape, hair mass and hairline, skin and surface read, stable asymmetry, and face-relevant continuity targets. Compose a square, centered, forward-facing, eye-level face study with complete readable hair mass, resting closed-mouth expression, low-engagement gaze, flat neutral background, simple utility lighting, no visible garment, neckline, or shoulder straps, and the resolved project style. Generate one image. Success is a stable face anchor that preserves recognition across later work.",
+      "requires": [
+        "contract.bindings",
+        "contract.calibration",
+        "rules.subject"
+      ],
+      "selectors": [
+        "!make-face-calibration",
+        "!face"
+      ],
+      "description": "Create a standardized square face calibration from one selected image or subject specification."
+    },
+    {
+      "id": "skill.make-pose-sheet",
+      "kind": "skill",
+      "text": "# Generate a character pose sheet\n\nBind one character design or sketch. Use its likeness, clothing, proportions and rendering style across exactly three distinct poses. Vary stance, gesture, limb placement, weight and rotation. Arrange the poses at equal scale on a common baseline with a simple background. Keep meaningful props where the user requires them. Review likeness, costume continuity and support before returning a single sheet.",
+      "requires": [
+        "contract.bindings",
+        "rules.form"
+      ],
+      "selectors": [
+        "!make-pose-sheet",
+        "!poses"
+      ],
+      "description": "Create three poses from one clothed character design with consistent likeness, wardrobe and visual treatment."
+    }
+  ],
+  "resources": []
+}

@@ -1,0 +1,48 @@
+{
+  "id": "art.form-language",
+  "title": "Form study language",
+  "description": "Shared form operations and sketch, stance, line and wash studies.",
+  "related": [
+    "art.bindings",
+    "art.execution"
+  ],
+  "bundles": {
+    "rules.form": [
+      "rules.form"
+    ],
+    "skill.change-sketch": [
+      "skill.change-sketch"
+    ],
+    "all": [
+      "rules.form",
+      "skill.change-sketch"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.form",
+      "kind": "rule",
+      "text": "Describe the visible structure of the selected image before changing its mark-making or surface. Preserve framing, silhouette, garment topology, pose and contact points. Use clear contours and the source’s actual proportions. Keep the reference image bound across sketch revisions and compare the delivered image against it.",
+      "requires": [
+        "rules.art"
+      ],
+      "selectors": [],
+      "description": ""
+    },
+    {
+      "id": "skill.change-sketch",
+      "kind": "skill",
+      "text": "# Change Sketch\n\nRender the selected image as a clean black-line sketch. Preserve the subject, pose, visible outfit, useful crop, balances and major contours. Use crisp negative space and restrained hatching. Deliver one image and verify that the source design and garment coverage survived the conversion.",
+      "requires": [
+        "contract.bindings",
+        "rules.form"
+      ],
+      "selectors": [
+        "!change-sketch",
+        "!bsketch"
+      ],
+      "description": "Convert one selected image into a clean source-visible sketch that stabilizes pose, crop, proportions, mass, and outfit layout for direct form conversion."
+    }
+  ],
+  "resources": []
+}

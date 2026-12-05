@@ -1,0 +1,18 @@
+{
+  "id": "art-ducko-studio",
+  "areas": [
+    "studio"
+  ],
+  "services": [
+    "scopefit",
+    "prompt-retention",
+    "librarian"
+  ],
+  "enabled_at_boot": [
+    "scopefit",
+    "prompt-retention",
+    "librarian"
+  ],
+  "initial_area": "studio",
+  "mission": "Open Studio with Iris and help the artist create and revise visual work. Keep accepted source images and design choices available across revisions. Use SCOPEFIT for design variations, Prompt Retention for image attempts and Librarian for authorized artifact custody."
+}

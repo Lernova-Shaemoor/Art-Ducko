@@ -1,0 +1,150 @@
+{
+  "id": "art.subjects",
+  "title": "Subjects and casting",
+  "description": "Create subject identities, subject specifications and candidate/casting comparisons.",
+  "related": [
+    "art.bindings",
+    "art.execution",
+    "art.surface",
+    "visual.style"
+  ],
+  "bundles": {
+    "rules.subject": [
+      "rules.subject"
+    ],
+    "contract.subject": [
+      "contract.subject"
+    ],
+    "skill.make-subject-spec": [
+      "skill.make-subject-spec"
+    ],
+    "skill.make-subject-spec-from-image": [
+      "skill.make-subject-spec-from-image"
+    ],
+    "skill.make-identity-study": [
+      "skill.make-identity-study"
+    ],
+    "skill.make-candidates": [
+      "skill.make-candidates"
+    ],
+    "skill.make-casting-grid": [
+      "skill.make-casting-grid"
+    ],
+    "all": [
+      "rules.subject",
+      "contract.subject",
+      "skill.make-subject-spec",
+      "skill.make-subject-spec-from-image",
+      "skill.make-identity-study",
+      "skill.make-candidates",
+      "skill.make-casting-grid"
+    ],
+    "subject-specifications": [
+      "skill.make-subject-spec",
+      "skill.make-subject-spec-from-image"
+    ],
+    "casting-comparison": [
+      "skill.make-candidates",
+      "skill.make-casting-grid",
+      "skill.make-identity-study"
+    ]
+  },
+  "records": [
+    {
+      "id": "rules.subject",
+      "kind": "rule",
+      "text": "Record format: art-ducko/subject/1.\n\nSubject records and calibration\n\nA subject record has an id, revision, source references and evidence limits.\nInclude SUBJECT BASE, VISUAL ENVELOPE, SIGNATURE PATTERN and SIGNATURE TRAITS.\nUse optional supporting context and resolution notes only when useful. Base\nidentifies one adult subject, practical name, age/read, face, hair, build and\nsurface. An envelope supplies broad proportion relationships, not stereotypes.\nDo not infer sensitive attributes from an image. Each trait identifies category,\nvisible construction, signal strength 1-5, preservation importance and a concrete\npreservation target. Prioritize traits, then pattern, base and envelope. Describe\nindividual asymmetry and body-signature relationships, not an idealized average.\nUse sourced facts for extraction and label invented completion in authored specs.\nMaterial surface features retain registration and visibility limits.\n\nCalibration operations must apply the complete contract.calibration. It owns exact presentation, source/wardrobe authority and each interface's style, including SUBJECT's fixed preparatory-color-sketch treatment.",
+      "requires": [
+        "rules.art"
+      ],
+      "selectors": [],
+      "description": ""
+    },
+    {
+      "id": "contract.subject",
+      "text": "Art Ducko subject requirements. Core Runtime and Session Rules own host invocation and package loading; references below select installed records, from this release.\n\nArt Ducko CONTRACT: SUBJECT SPECIFICATION\n\nSTATUS\n- Art Ducko\n- Version v1\n- Revision 2: surface registration integration\n- Shared static contract\n- Studio-family applicability\n- Refit from auto-s5_contract-spec_v3\n\nPURPOSE\nDefine `$spec`, the portable subject-authority artifact used by producing and consuming capabilities.\n\nARTIFACT ROLE\n`$spec` is a baseline-relative, salience-ranked record of one coherent adult human subject. It carries durable identity, morphology, proportion, surface, posture, and continuity evidence. This contract owns its structure, scoring, authority order, validation, and compatibility interface.\n\nREQUIRED STRUCTURE\n1. SUBJECT BASE\n2. VISUAL ENVELOPE\n3. SIGNATURE PATTERN\n4. SIGNATURE TRAITS\n5. SUPPORTING CONTEXT when useful\n6. RESOLUTION NOTES when useful\n\nSUBJECT BASE\nRecord compact construction anchors: practical name or handle, specific adult age read, sex or gender presentation when construction-relevant, visual-envelope summary, skin or surface envelope, eye color, hair color or value family, broad build, and overall physical read.\n\nVISUAL ENVELOPE\nRecord broad inherited, cultural, regional, ancestry, mixed-heritage, or population-read construction context when explicitly user-provided or invented for a fictional subject. Image evidence alone does not establish ancestry, ethnicity, or other sensitive personal attributes. Use it as baseline construction context, not as a substitute for individual evidence.\n\nSIGNATURE PATTERN\nSummarize primary, secondary, and supporting visual reads plus the subject's variance pattern. Identify where the subject's individual visual force is concentrated.\n\nSIGNATURE TRAITS\nEach useful trait uses:\n\n- `[CATEGORY] — [trait name]`\n  - Signal strength: 1–5\n  - Visual signal:\n  - Preservation value:\n  - Preservation target:\n\nValid categories include face; eyes and brows; nose; mouth; jaw and chin; hair; head and neck; shoulders and upper torso; chest and upper torso; belly and middle; waist and hips; arms and hands; legs and lower body; posture and carriage; skin and surface; proportion relationship; and continuity lock.\n\nREGISTERED SURFACE TRAITS\nApply `contract.surface`. For a material registered\nfeature, place its compact feature record within the existing trait's\nPreservation target. Include its owner, design and registration authorities,\nattachment behavior, layer relation, and evidence limits. Resolution notes may\nexpand uncertainty but cannot override an established registration target.\nThe existing required sections, trait fields, scoring scale, and authority\norder remain the stable interface; no second subject schema is introduced.\n\nSignal strength and Preservation value rank fidelity, not required visibility.\nA dominant surface trait can correctly be invisible. Consumers evaluate design\nand registration separately and retain known records through concealed views.\nA source-extraction producer records only supported relationships; a generative\nproducer may author new relationships within its brief but identifies them as\nauthored rather than observed. Older specs without explicit records supply only\nthe registration evidence they actually contain; material gaps remain unresolved.\n\nSIGNAL STRENGTH\n- 1: baseline construction anchor\n- 2: supporting individual signal\n- 3: clear individual signal\n- 4: major recognition or structural signal\n- 5: dominant identity signal\n\nScore each trait relative to the subject's visual envelope. Score the specific trait, not its category.\n\nTRAIT SELECTION\nRecord a trait when it materially affects recognition, face or hair read, silhouette, body signature, proportion, mass distribution, garment-visible contour, posture, surface, or downstream continuity. Use visually drawable mechanics such as contour, width, taper, fullness, tension, spacing, overlap, compression, gravity response, edge quality, local volume, mass distribution, surface variation, posture, and silhouette.\n\nBODY-SIGNATURE AUTHORITY\nBody signature is the durable set of visible relationships through which the subject's body reads as that subject. It may include neck and shoulder relationships, torso structure, chest and middle contours, waist and hip relationship, limb and hand scale, lower-body mass direction, posture, stance tendency, soft-tissue distribution, asymmetry, surface envelope, and garment-visible contour behavior.\n\nCONTINUITY LOCKS\nA continuity lock groups multiple traits whose combined relationship carries recognition, structure, surface, posture, proportion, or body-signature authority. State one resolved preservation target for the cluster.\n\nSUPPORTING CONTEXT\nUse subordinate coherence information such as broad proportional relationships, calibration compatibility, garment-fit implications, user-provided measurements, and relationships among signature traits. Visual trait targets outrank measurements.\n\nRESOLUTION NOTES\nRecord affirmative conservative guidance for source-limited, pose-affected, perspective-affected, softly authorized, or generated areas. Resolution notes remain subordinate to signature traits.\n\nAUTHORITY ORDER\nConsumers resolve authority in this order:\n1. SIGNATURE TRAITS, with higher signal first\n2. SIGNATURE PATTERN\n3. SUBJECT BASE\n4. VISUAL ENVELOPE\n5. SUPPORTING CONTEXT\n6. RESOLUTION NOTES\n\nPRODUCER CONFORMANCE\nA producer creates one coherent `$spec`, supplies the required sections, scores every signature trait, uses affirmative visually actionable language, distinguishes observed evidence from generated completion, and records detailed authority only where useful signal exists.\n\nCONSUMER CONFORMANCE\nA consumer preserves the authority order, carries signal strength into preservation priority, uses the relevant evidence for its artifact, and converts resolved targets into clean task-facing or renderer-facing visual language. The consumer declares whether `$spec` is primary, supplemental, or optional authority.\n\nCOMPATIBILITY\nThe stable interface is the required section set, trait unit structure, 1–5 signal scale, and authority order. A future version identifies any breaking change explicitly. Artifact operands and task-local names follow the Artifact Bindings and Operands Contract; this specification does not own their lifecycle.\n\nVALIDATION\nA valid `$spec` represents one coherent adult subject, contains the required construction anchors and hierarchy, scores every signature trait, uses visually actionable targets, and distinguishes authoritative evidence from conservative resolution.\n\nSUCCESS\nProducing and consuming capabilities exchange subject authority without duplicating schema semantics or silently changing the subject's defining structure.\n\nEND CONTRACT",
+      "requires": [
+        "contract.surface"
+      ],
+      "selectors": [
+        "contract:subject"
+      ],
+      "kind": "rule",
+      "description": "Complete subject semantics and conformance."
+    },
+    {
+      "id": "skill.make-subject-spec",
+      "kind": "skill",
+      "text": "# Generate Spec\n\nUse the Subject Specification Contract. Accept a sparse, detailed, semantic, arbitrary, or empty brief. Preserve explicit user constraints as primary authority and coherently complete omitted fields. Treat arbitrary seed text as selection influence rather than literal subject content. Choose a specific adult age when a range is supplied. Create a practical name or handle, required construction anchors, a coherent visual envelope, signature pattern, eight to sixteen useful scored signature traits when evidence supports that density, supporting context when useful, and resolution notes when useful. Return one complete `$spec`. Success is a specific, coherent subject-authority record ready for downstream preservation.",
+      "requires": [
+        "contract.bindings",
+        "contract.subject",
+        "rules.subject"
+      ],
+      "selectors": [
+        "!make-subject-spec",
+        "!gen"
+      ],
+      "description": "Generate one complete adult human subject specification from an ordinary-language brief."
+    },
+    {
+      "id": "skill.make-subject-spec-from-image",
+      "kind": "skill",
+      "text": "# Extract Spec\n\nRequire one selected image with one readable adult human subject. Use visible evidence and explicit user notes as authority. Describe observable appearance; do not infer race, ethnicity, ancestry, religion, health, or other sensitive personal attributes from an image. Such context may be included only when explicitly supplied and relevant. Separate stable subject traits from pose, perspective, wardrobe mediation, lighting, and image style. Record direct, mediated, and limited evidence at appropriate specificity. Score signal strength from visibility, distinctiveness, evidence directness, scale, and reconstruction value. Use affirmative preservation targets and conservative resolution notes. Return one complete `$spec` conforming to the Subject Specification Contract. Success is an evidence-faithful authority record that clearly communicates what downstream capabilities can preserve.",
+      "requires": [
+        "contract.bindings",
+        "contract.subject",
+        "rules.subject"
+      ],
+      "selectors": [
+        "!make-subject-spec-from-image",
+        "!img2spec"
+      ],
+      "description": "Extract one evidence-bounded adult subject specification from a selected image and optional user notes."
+    },
+    {
+      "id": "skill.make-identity-study",
+      "kind": "skill",
+      "text": "# Render Identity\n\nRequire one selected `$spec` as complete subject authority. Resolve a plausible low-key real-world situation, simple coherent clothing where the spec leaves presentation open, natural pose, quiet expression and gaze, hair behavior, lighting, framing, and background support. Preserve the spec's authority order and high-signal face, hair, body-signature, posture, proportion, and surface relationships. Resolve logic and style through the Visual Authority Contract and Config. Compose a concise affirmative renderer instruction containing only the intended visible image. Generate one identity-coherent subject-foundation illustration. Success is a recognizable full-subject study suitable for confirming identity outside the fixed calibration template.",
+      "requires": [
+        "contract.bindings",
+        "rules.subject"
+      ],
+      "selectors": [
+        "!make-identity-study",
+        "!identity"
+      ],
+      "description": "Render a full-subject identity study from one subject specification in a plausible low-key real-world presentation."
+    },
+    {
+      "id": "skill.make-candidates",
+      "kind": "skill",
+      "text": "# Cast Subjects\n\nRead the brief as implicit baseline authority. Produce four or five distinct candidates, each in two or three short lines. Lead with the strongest visible fixation, then secondary and supporting visual beats. Make each candidate immediately imaginable and clearly differentiated across face, hair, posture, silhouette, surface, and proportion where relevant. Use concrete perceptual language. Return the candidates without process commentary. Success is a memorable set whose differences are legible in the opening words.",
+      "requires": [
+        "contract.bindings",
+        "rules.subject"
+      ],
+      "selectors": [
+        "!make-candidates",
+        "!cc"
+      ],
+      "description": "Create a compact set of visually distinct adult subject candidates from a brief for rapid casting selection."
+    },
+    {
+      "id": "skill.make-casting-grid",
+      "kind": "skill",
+      "text": "# Review Casting Grid\n\nRequire exactly three already-written candidate descriptions with stable labels. Create one horizontal 1536×1024 image with three equal cells and one candidate per cell. Use head-to-waist framing, consistent scale and presentation, clear differentiation of face, hair, posture, and broad silhouette, `%style_photo_real` style, and the original option labels as the only text. Preserve the candidates rather than redesigning them. Success is a clean triage artifact that supports an immediate reject-or-advance choice.",
+      "requires": [
+        "contract.bindings",
+        "rules.subject",
+        "visual.style_photo_real"
+      ],
+      "selectors": [
+        "!make-casting-grid",
+        "!cc_grid"
+      ],
+      "description": "Turn three existing casting candidates into a rapid visual selection strip for reject-or-advance decisions."
+    }
+  ],
+  "resources": []
+}

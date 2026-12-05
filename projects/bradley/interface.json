@@ -1,0 +1,15 @@
+{
+  "commands": {
+    "skill.check-pr": [
+      "!check-pr"
+    ]
+  },
+  "visuals": {},
+  "workflows": [],
+  "details": {
+    "!check-pr": {
+      "inputs": "A PR URL or an unambiguous repository and pull request number. A previous review receipt identifies findings to revisit.",
+      "outputs": "A verdict bound to the target repository, PR, destination branch and reviewed commits, with grounds, evidence, limitations and next owner."
+    }
+  }
+}

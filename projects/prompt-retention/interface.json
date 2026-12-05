@@ -1,0 +1,53 @@
+{
+  "commands": {
+    "skill.check-image-call": [
+      "!check-image-call"
+    ],
+    "skill.check-handoff": [
+      "!check-handoff"
+    ],
+    "skill.make-handoff-brief": [
+      "!make-handoff-brief"
+    ],
+    "skill.make-handoff-response": [
+      "!make-handoff-response"
+    ],
+    "skill.make-specialist-request": [
+      "!make-specialist-request"
+    ]
+  },
+  "visuals": {},
+  "workflows": [],
+  "details": {
+    "!check-image-call": {
+      "inputs": "most recent image attempt in this conversation, or an explicitly selected existing attempt; available call/result evidence and verified session identity",
+      "outputs": "one ASCII diagnostic report in a plain fenced code block",
+      "operands": "none; no implicit image binding",
+      "aliases": ""
+    },
+    "!check-handoff": {
+      "inputs": "explicit issue pointer, current user direction and actual Config",
+      "outputs": "source-linked handoff assessment with applicability, evidence gaps and proposed next action",
+      "operands": "exact issue URL or number and task-authorized evidence links",
+      "aliases": ""
+    },
+    "!make-handoff-brief": {
+      "inputs": "current user direction, task context, actual Config, evidence and explicit recipient",
+      "outputs": "verified issue link or complete manual-transfer brief with publication status",
+      "operands": "supplied evidence and authorized exact issue/artifact links",
+      "aliases": ""
+    },
+    "!make-handoff-response": {
+      "inputs": "current response authority, complete thread, Config identity and actual findings",
+      "outputs": "verified comment link or complete manual-transfer response with publication status",
+      "operands": "exact issue/comment pointer and accessible supporting evidence",
+      "aliases": ""
+    },
+    "!make-specialist-request": {
+      "inputs": "selected specialist, current user scope, task and relevant available evidence",
+      "outputs": "inspected specialist result and exact deliverables, or a concrete delegation blocker",
+      "operands": "explicitly role-labelled task evidence; optional exact specialist package/release",
+      "aliases": ""
+    }
+  }
+}

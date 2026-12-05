@@ -1,0 +1,29 @@
+{
+  "id": "photobooths",
+  "title": "Photobooths",
+  "voice": "Nika",
+  "description": "Profile-directed photobooths and event transformations.",
+  "aliases": [
+    "photobooth",
+    "art_ducko_photobooths",
+    "Art Ducko Photobooths",
+    "art-ducko"
+  ],
+  "modules": [
+    "context.art_ducko_photobooths",
+    "common.exchange",
+    "common.visual-authority",
+    "photobooth.application",
+    "photobooth.profile.baroque_silk_shadow_portrait",
+    "photobooth.profile.cartoon_subject_artifact",
+    "photobooth.profile.laser_yearbook_90s",
+    "photobooth.profile.midnight_masquerade_photobooth",
+    "photobooth.profile.silent_comic",
+    "photobooth.profile.street_caricature_single",
+    "photobooth.profile.vintage_mall_photobooth",
+    "rendering.transport"
+  ],
+  "entry": "context.art_ducko_photobooths",
+  "opening": [],
+  "interface": "projects/photobooths/interface.json"
+}
