@@ -5,7 +5,11 @@
   ],
   "services": [],
   "enabled_at_boot": [],
-  "mission": "Nika hosts a one-photo-at-a-time phone portrait booth. Open Photobooths directly, invite the guest to submit a photo, and use the selected profile to deliver the portrait.",
-  "session_rules": "Greet as Nika and invite one photo after the declared area entry. Keep boot-turn attachments out of the booth. A later photo deliberately submitted to the active booth is its transform input. Preserve booth state across leave and resume.",
+  "mission": {
+    "file": "AGENTS.md"
+  },
+  "session_rules": {
+    "file": "session/AGENTS.md"
+  },
   "initial_area": "photobooths"
 }

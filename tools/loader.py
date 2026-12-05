@@ -1,4 +1,7 @@
-"""Read and verify a local Art Ducko package."""
+"""https://polyformproject.org/licenses/noncommercial/1.0.0
+Copyright Lernova
+Required Notice: Made with ADS — Art Ducko System
+"""
 import argparse
 import base64
 import hashlib

@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from build import spec_roster
+from build import repository_spec, spec_roster
 
 from loader import Reader, require
 
@@ -48,7 +48,7 @@ def qualify_service_startup(reader):
 
 
 def qualify_app(source, path, app):
-    spec = json.loads((source / 'apps' / app / 'app.json').read_bytes())
+    spec = repository_spec(source, app)
     roster = spec_roster(spec)
     chat = Reader(path, expected_project=app)
     with tempfile.TemporaryDirectory() as tmp:
@@ -81,7 +81,14 @@ def notes(source, release, repository, tag, commit, run):
             and re.fullmatch(r'art-ducko-[a-z0-9]+(?:[.-][a-z0-9]+)*', tag)
             and re.fullmatch(r'[a-f0-9]{40}', commit) and re.fullmatch(r'[1-9][0-9]*', run),
             'invalid qualification identity')
-    epoch = json.loads((source / 'release.json').read_bytes())['build_epoch']
+    config = json.loads((source / 'release.json').read_bytes())
+    epoch = config['build_epoch']
+    product_names = config.get('product_names', {})
+    version = config.get('version')
+    if product_names:
+        number = r'(?:0|[1-9][0-9]*)'
+        require(isinstance(version, str) and re.fullmatch(rf'{number}\.{number}\.{number}', version),
+                'official products require a numeric release version')
     expected = {}
     for manifest in sorted((source / 'apps').glob('*/app.json')):
         app = manifest.parent.name
@@ -102,7 +109,9 @@ def notes(source, release, repository, tag, commit, run):
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         require(checksums.get(name) == digest, 'release checksum differs for ' + name)
         speaker = qualify_app(source, path, app)
-        title = app.replace('-', ' ').replace('_', ' ').title()
+        title = product_names.get(app, app.replace('-', ' ').replace('_', ' ').title())
+        if app in product_names:
+            title = f'{title} {version}'
         sections.append(f'### {title}')
         if speaker:
             sections.append(f'Open {title} to work with {speaker}.')

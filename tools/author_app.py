@@ -55,8 +55,23 @@ def create_app(root, spec, output, epoch=None, *, core=None):
         (candidate / 'config').mkdir()
         shutil.copyfile(source / 'config/app.json', candidate / 'config/app.json')
         shutil.copyfile(source / 'config/initial_area.json', candidate / 'config/initial_area.json')
-        for name in ('MISSION.md', 'VISION.md', 'SESSION_RULES.md'):
+        for name in ('MISSION.md', 'VISION.md'):
             shutil.copyfile(source / 'core' / name, candidate / 'config' / name)
+        rules = build.instructions(source, build.instruction_path(source, 'core', 'SESSION_RULES.md'))
+        (candidate / 'config/SESSION_RULES.md').write_text(rules, encoding='utf-8')
+
+        # The editable source retains app-local statements and resolves shared doctrine upon rebuild.
+        authored = candidate / 'apps' / spec['id']
+        authored.mkdir(parents=True)
+        binding = dict(spec)
+        effective = build.spec_statements(spec, '', build.shared_vision(root))
+        for key, filename in build.APP_INSTRUCTIONS.items():
+            if key == 'mission' or key in spec:
+                path = authored / filename
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(build.RUNTIME_SCOPE + spec.get(key, effective[key]), encoding='utf-8')
+                binding[key] = {'file': filename}
+        (authored / 'app.json').write_bytes(build.encoded(binding))
 
         dist = candidate / 'dist'
         build_epoch = existing_epoch(output) if epoch is None else epoch

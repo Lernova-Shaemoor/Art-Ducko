@@ -1,5 +1,11 @@
 {
-  "build_epoch": "1796476372326444731",
+  "version": "1.0.0",
+  "product_names": {
+    "art-ducko-studio": "Art Ducko Studio",
+    "art-ducko-photobooths": "Art Ducko Photobooths",
+    "system-builder": "Art Ducko System Builder"
+  },
+  "build_epoch": "1796492106000000000",
   "app_only_projects": [
     "bradley",
     "librarian",

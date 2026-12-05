@@ -26,7 +26,7 @@ def build_release(root, output):
         release.mkdir()
         core = build_core(root)
         (release / CORE).write_bytes(core)
-        for name in ('BOOT.txt', 'LICENSE.txt'):
+        for name in ('BOOT.txt', 'LICENSE.txt', 'NOTICE.txt'):
             shutil.copyfile(root / name, release / name)
         packages = 0
         for kind, pattern in [('project', 'projects/*/manifest.json'), ('app', 'apps/*/app.json')]:

@@ -14,7 +14,7 @@ Chat and Work read the same released application. Work uses the deployment carri
 
 ## First time with Milton
 
-Choose **System Builder** from the release to work with Milton. The other available apps are **Art Ducko Studio** and **Art Ducko Photobooths**.
+Choose **Art Ducko System Builder** from the release to work with Milton. The other available apps are **Art Ducko Studio** and **Art Ducko Photobooths**.
 
 Reply to Milton’s setup question with the link to the GitHub repository you want to build in. An empty repository works. If you need one, tell him.
 
@@ -30,6 +30,12 @@ https://github.com/Lernova-Shaemoor/Art-Ducko.git
 Choose your account, repository name and visibility, then select **Begin import**. When GitHub finishes, give Milton access and send him the new repository link. He checks which revision matches your installed app. If the destination already exists, send Milton its link and he will use it directly.
 
 If GitHub denies a required write, Milton identifies the permission or step that needs your help. [GitHub connection help](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)
+
+## Recover a working installation
+
+Keep the verified Instructions block for the release you use. Before trying another release, save your project changes in your own repository and download any artwork you want to keep. Use a fresh Work project for the trial, or save the prior block before changing the existing project.
+
+If a new install fails its identity check, restore the prior block and send `start` in a fresh conversation. Check the release shown in READY and open `services status` to inspect the reviewer. If a build of your own app fails, keep using the installed System Builder to fix your source on a branch. Build into a fresh output directory and verify the new ZIP before selecting it. Leave the previous ZIP, your project files, saved settings, and artwork in place.
 
 ## Other capabilities
 

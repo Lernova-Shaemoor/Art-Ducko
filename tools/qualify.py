@@ -89,7 +89,7 @@ def check_example(folder, official_core):
     stage_projects(ROOT, checkout, app_spec['areas'] + app_spec['services'])
     app_spec['areas'].append('line-counter')
     spec_path = checkout / 'apps/system-builder/app.json'
-    spec_path.parent.mkdir(parents=True)
+    shutil.copytree(ROOT / 'apps/system-builder', spec_path.parent)
     spec_path.write_text(json.dumps(app_spec), encoding='utf-8')
     result = json.loads(invoke(checkout / 'tools/author.py', 'app', '--root', checkout,
                                '--spec', spec_path, '--output', folder / 'extended-builder'))
@@ -151,8 +151,10 @@ def check_release(release):
         qualify_app(ROOT, release / f'art_ducko_app_{identity}_{epoch}.zip', identity)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        notice = (release / 'LICENSE.txt').read_text(encoding='utf-8')
-        require(json.loads(core)['runtime'].endswith('\n\n' + notice), 'embedded notice differs from download')
+        notices = {name: (ROOT / name).read_text(encoding='utf-8') for name in ('LICENSE.txt', 'NOTICE.txt')}
+        for name, contents in notices.items():
+            require((release / name).read_bytes() == contents.encode('utf-8'), 'release notice differs from source')
+        require(Reader(app).index()['notices'] == notices, 'package notices differ from source')
         reader_script = folder / 'embedded_reader.py'
         reader_script.write_text(json.loads(core)['loader_source'], encoding='utf-8')
         require(json.loads(invoke(reader_script, release / CORE, 'core'))['core_verified'], 'standalone Core')

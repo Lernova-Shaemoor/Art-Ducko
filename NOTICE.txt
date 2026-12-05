@@ -1,0 +1,12 @@
+Copyright Lernova
+Required Notice: Made with ADS — Art Ducko System
+
+Art Ducko System (ADS) technology and the official Art Ducko applications are offered under the PolyForm Noncommercial License 1.0.0 in LICENSE.txt. This separate notice also grants the following additional permission from the rights holder for the ADS material the rights holder can license.
+
+Independent artifacts
+You may use ADS and the official apps professionally to create independent artifacts, including artwork, music and documents. You may use, sell, license and otherwise commercially exploit those artifacts. The ADS rights holder claims no ownership, royalty or additional restriction on independent artifacts. Third-party rights in any inputs, outputs, fonts or other material still apply. This permission covers the use of the tools to create artifacts. An application, library, reusable template or other product incorporating ADS software, its Core or an official app includes ADS technology.
+
+Distributing ADS technology
+Pass on the license text or its official URL and the Required Notice line above with copies of ADS technology, including independent apps that contain it. Retain applicable copyright and third-party license notices. The attribution may appear with the app's distributed notices. Use your own branding for independent apps. Truthful technology attribution is welcome. The Art Ducko name and logo are reserved. You may reproduce the supplied logo with the official distribution and its documentation. Separate authorization is required to present an independent app as an official or endorsed Art Ducko product.
+
+For commercial use or distribution of ADS technology outside permissions granted by PolyForm or the permission above, request separate written authorization from the rights holder through the contact accompanying your distribution or privately through the official project's maintainer. Identify the material and the intended use. These terms concern this distribution. The rights holder may offer other terms and license later releases separately. Third-party components retain their own terms.

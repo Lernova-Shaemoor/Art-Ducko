@@ -123,6 +123,43 @@ def validated_roster(app):
     return app
 
 
+# Scope note for native instruction discovery. The runtime fields retain their original text.
+RUNTIME_SCOPE = '<!-- Runtime instructions for the selected application role. Repository work follows its engineering instructions. -->\n\n'
+APP_INSTRUCTIONS = {'mission': 'AGENTS.md', 'session_rules': 'session/AGENTS.md', 'vision': 'vision/AGENTS.md'}
+
+
+def instructions(root, name):
+    text = source(root, name).read_text(encoding='utf-8').removeprefix(RUNTIME_SCOPE)
+    require(text.strip(), 'empty runtime instructions: ' + name)
+    return text
+
+
+def instruction_path(root, folder, previous):
+    """Existing author checkouts can still supply a single older source."""
+    current = folder + '/AGENTS.md'
+    old = folder + '/' + previous
+    if (root / old).exists() or (root / old).is_symlink():
+        require(not (root / current).exists() and not (root / current).is_symlink(),
+                'ambiguous runtime instructions: ' + folder)
+        return old
+    return current
+
+
+def resolve_entry_instructions(root, record):
+    """Expand only the declared project entry or service instructions before role specialization."""
+    resolved = dict(record)
+    for key, role in (('text', 'entry'), ('service_text', 'service')):
+        binding = record.get(key)
+        if not isinstance(binding, dict):
+            continue
+        path = binding.get('file')
+        require(record.get('kind') == 'rule' and set(binding) == {'file'} and isinstance(path, str)
+                and re.fullmatch(r'projects/' + APP_ID + '/' + role + r'/AGENTS[.]md', path),
+                'invalid role instruction binding')
+        resolved[key] = instructions(root, path)
+    return resolved
+
+
 def repository_spec(root, app_id=None):
     """A staged compiler source can supply its already materialized composition."""
     if app_id is None and not (root / 'apps').is_dir():
@@ -132,6 +169,13 @@ def repository_spec(root, app_id=None):
     path = f'apps/{app_id}/app.json'
     spec = parse(source(root, path).read_bytes())
     require(isinstance(spec, dict) and spec.get('id') == app_id, 'app folder and id differ: ' + path)
+    for key, filename in APP_INSTRUCTIONS.items():
+        bound = spec.get(key)
+        if isinstance(bound, dict):
+            require(bound == {'file': filename}, 'invalid instruction binding: ' + key)
+            spec[key] = instructions(root, f'apps/{app_id}/{filename}')
+        elif (root / 'apps' / app_id / filename).exists() or (root / 'apps' / app_id / filename).is_symlink():
+            raise ValueError('unbound or duplicate app instructions: ' + filename)
     return spec
 
 
@@ -161,7 +205,7 @@ def shared_vision(root):
 
 
 def project_mission(root, identity):
-    mission = source(root, f'projects/{identity}/MISSION.md').read_text(encoding='utf-8')
+    mission = instructions(root, instruction_path(root, f'projects/{identity}', 'MISSION.md'))
     require(mission.strip(), 'empty project Mission: ' + identity)
     return mission
 
@@ -407,6 +451,7 @@ def read_sources(root=ROOT, *, all_projects=False, app=None, binding=None, entry
                     for item in value['resources']), 'invalid resource path: ' + name)
         resource_bodies = {item['path']: source(root, item['path']).read_bytes().decode('utf-8')
                            for item in value['resources']}
+        value = {**value, 'records': [resolve_entry_instructions(root, record) for record in value['records']]}
         key = component_key('library', [value, resource_bodies])
         compiled = cached(key)
         if compiled is None:
@@ -456,12 +501,17 @@ def compose_service_registry(app, projects, modules, binding):
                               'deployment': binding}).decode()
 
 
+def distribution_notices(root):
+    """Load the exact texts included in the sealed package index for offline reading."""
+    folder = root
+    return {name: source(folder, name).read_text(encoding='utf-8') for name in ('LICENSE.txt', 'NOTICE.txt')}
+
+
 def architecture_source(root):
     runtime = source(root, 'core/runtime.md').read_text(encoding='utf-8')
     loader = source(root, 'tools/loader.py').read_text(encoding='utf-8')
-    notice = source(root, 'LICENSE.txt').read_text(encoding='utf-8')
-    require(runtime.strip() and loader.strip() and notice.strip(), 'empty runtime, reader or release notice')
-    return {'format': CORE_FORMAT, 'runtime': runtime.rstrip() + '\n\n' + notice, 'loader_source': loader}
+    require(runtime.strip() and loader.strip(), 'empty runtime or reader')
+    return {'format': CORE_FORMAT, 'runtime': runtime, 'loader_source': loader}
 
 
 def build_core(root=ROOT):
@@ -601,7 +651,7 @@ def prepare_app(root, app_id, core, *, project_id=None):
         require(separator and selector in interfaces[area].get('details', {}) and
                 type(fields) is dict and set(fields) <= {'inputs', 'outputs', 'operands', 'aliases'} and
                 all(type(v) is str for v in fields.values()), 'invalid scoped help revision: ' + qualified)
-    rules = source(root, 'core/SESSION_RULES.md').read_text()
+    rules = instructions(root, instruction_path(root, 'core', 'SESSION_RULES.md'))
     vision = shared_vision(root)
     if spec is None:
         statements = {'vision': vision if vision is not None else source(root, 'core/VISION.md').read_text(),
@@ -610,13 +660,14 @@ def prepare_app(root, app_id, core, *, project_id=None):
         statements = spec_statements(spec, rules, vision)
     require(all(s.strip() for s in statements.values()), 'empty foundational text')
     # Library record order affects serialized bytes and the installed command list.
-    inputs = {'initial_area': initial_area, 'core_sha256': hashlib.sha256(core).hexdigest(), 'statements': statements,
+    notices = distribution_notices(root)
+    inputs = {'notices': notices, 'initial_area': initial_area, 'core_sha256': hashlib.sha256(core).hexdigest(), 'statements': statements,
               'builder': source(root, 'tools/build.py').read_text(),
               'character_compiler': source(root, 'tools/characters.py').read_text(),
               'modules': modules, 'projects': projects, 'app': app, 'interfaces': interfaces,
               'additions': additions}
     release = hashlib.sha256(encoded(inputs)).hexdigest()
-    return release, app, binding, chat, additions, statements, initial_area
+    return release, app, binding, chat, additions, statements, initial_area, notices
 
 
 def app_release(root, app_id, core):
@@ -635,7 +686,7 @@ def construct(root=ROOT, validate=None, *, app_id=None, core=None, project_id=No
         core = current if current is not None else build_core(root)
     else:
         core = verify_core(root, core)
-    release, app, binding, chat, additions, statements, initial_area = prepare_app(root, app_id, core, project_id=project_id)
+    release, app, binding, chat, additions, statements, initial_area, notices = prepare_app(root, app_id, core, project_id=project_id)
     work = topology(app['id'], app['areas'], app['services'], 'work')
     archives = {}
     for project, worker_id in work['workers'].items():
@@ -650,7 +701,7 @@ def construct(root=ROOT, validate=None, *, app_id=None, core=None, project_id=No
         if 'mission' in profile:
             worker_statements.update(vision=statements['vision'], mission=profile['mission'])
         assets = compile_app(worker, sources, additions, core, worker_statements,
-                             release, isolated, {}, entry='worker')
+                             release, isolated, {}, notices=notices, entry='worker')
         archives[project] = archive(assets)
 
     work_sources = read_sources(root, all_projects=True, app=app, binding=work)
@@ -669,8 +720,8 @@ def construct(root=ROOT, validate=None, *, app_id=None, core=None, project_id=No
     work_sources = (work_modules, {p: work_projects[p] for p in mounted},
                     {p: work_interfaces[p] for p in mounted})
     work_files = compile_app(app, work_sources, additions, core, statements,
-                             release, work, archives, initial_area=initial_area)
-    return compile_app(app, chat, additions, core, statements, release, binding, {'work': archive(work_files)}, initial_area=initial_area)
+                             release, work, archives, notices=notices, initial_area=initial_area)
+    return compile_app(app, chat, additions, core, statements, release, binding, {'work': archive(work_files)}, notices=notices, initial_area=initial_area)
 
 
 def system_voice_modules(modules):
@@ -799,7 +850,7 @@ def compile_catalogue(area, manifest, interface, modules, additions, voice_route
                 commands=commands, definitions=definitions, help=help_details, libraries=library_metadata)
 
 
-def compile_app(config, sources, additions, core, statements, release, binding, archives, entry='main', initial_area=None):
+def compile_app(config, sources, additions, core, statements, release, binding, archives, *, notices, entry='main', initial_area=None):
     app = {**config, 'services': binding['local_services']}
     modules, projects, interfaces = sources
     def envelope(role, **fields):
@@ -884,7 +935,7 @@ def compile_app(config, sources, additions, core, statements, release, binding, 
             parts.append({'file': name, 'sha256': hashlib.sha256(files[name]).hexdigest()})
         targets[target] = parts
     index = 'art_ducko_index.json'
-    files[index] = canonical(envelope('index', initial_area=initial_area, app_config=config, entry_kind=entry, deployment=binding, deliveries=targets, areas=area_index, projects=support, services=app['services'],
+    files[index] = canonical(envelope('index', notices=notices, initial_area=initial_area, app_config=config, entry_kind=entry, deployment=binding, deliveries=targets, areas=area_index, projects=support, services=app['services'],
                                     aliases=aliases, modules=module_index,
                                     routes={s: list(groups.values()) for s, groups in sorted(routes.items())},
                                     tokens={s: list(groups.values()) for s, groups in sorted(token_routes.items())})) + b'\n'

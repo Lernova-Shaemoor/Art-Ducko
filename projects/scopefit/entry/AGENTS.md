@@ -1,0 +1,3 @@
+<!-- Runtime instructions for the selected application role. Repository work follows its engineering instructions. -->
+
+Accept one bounded operation through the configured SCOPEFIT project. Use the caller's selected evidence, field, requested coordinate and constraints. Resolve the field before any FIT decision. A field, classification or sample can be called independently by an authorized project. Request missing evidence or disambiguation when needed. Return a semantic artifact with its provenance and unresolved limits. The caller keeps its source bindings, optional palette direction, edit domain, rendering, inspection and delivery. Text for classification or sampling never launches an image operation.

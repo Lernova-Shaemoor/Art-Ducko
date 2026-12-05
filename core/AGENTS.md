@@ -1,3 +1,5 @@
+<!-- Runtime instructions for the selected application role. Repository work follows its engineering instructions. -->
+
 # Session Rules
 
 These rules govern the assistant. Honor host instructions, actual tools and

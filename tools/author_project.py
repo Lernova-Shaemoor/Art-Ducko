@@ -5,7 +5,7 @@ import re
 import tempfile
 
 from author_common import stage_app, stage_source
-from build import construct, encoded, prepared_core, read_sources, record_check, shared_vision, source, source_lock
+from build import RUNTIME_SCOPE, instruction_path, construct, encoded, prepared_core, read_sources, record_check, shared_vision, source, source_lock
 from characters import read_character, validate_bindings
 from loader import require
 
@@ -111,7 +111,16 @@ def create_project(root, spec):
             'invalid interface help details')
     documents = {}
     if shared_vision(root) is not None or 'user_guide' in spec:
-        documents[folder / 'MISSION.md'] = spec['mission']
+        name = Path(instruction_path(root, folder.as_posix(), 'MISSION.md'))
+        text = RUNTIME_SCOPE + spec['mission'] if name.name == 'AGENTS.md' else spec['mission']
+        documents[name] = text
+    if not (root / module_path).exists() or (root / folder / 'entry/AGENTS.md').is_file():
+        entry = library['records'][0]
+        for key, role in (('text', 'entry'), ('service_text', 'service')):
+            if key in entry:
+                path = folder / role / 'AGENTS.md'
+                documents[path] = RUNTIME_SCOPE + entry[key]
+                entry[key] = {'file': path.as_posix()}
     if 'user_guide' in spec:
         documents[folder / 'GUIDE.md'] = spec['user_guide']
     expected = (manifest_path, interface_path, module_path, *documents)
@@ -129,7 +138,9 @@ def create_project(root, spec):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(encoded(value))
         for relative, text in documents.items():
-            (stage / relative).write_text(text, encoding='utf-8')
+            target = check_target(stage, relative)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding='utf-8')
         modules, areas, _ = read_sources(stage)
         records = [record for name in areas[project]['modules'] for record in modules[name]['records'].values()]
         selectors = {selector for record in records for selector in record['selectors']}

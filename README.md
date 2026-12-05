@@ -6,7 +6,15 @@ Hand your AI this request:
 
 > Open https://github.com/Lernova-Shaemoor/Art-Ducko and help me start Art Ducko.
 
-“Start Art Ducko” means **Art Ducko Studio**, the visual workspace with Iris. Say `area lounge` to join ICARUS and the six discussion members. Say `area studio` to return to Iris. For a different app, name it or describe what you want to do. **Art Ducko Photobooths** returns your portrait in the conversation. **System Builder** is the download for Milton for building projects or requesting an independent PR review. Each release lists the apps it actually ships.
+“Start Art Ducko” means **Art Ducko Studio**, the visual workspace with Iris. Say `area lounge` to join ICARUS and the six discussion members. Say `area studio` to return to Iris. For a different app, name it or describe what you want to do. **Art Ducko Photobooths** returns your portrait in the conversation. **Art Ducko System Builder** is the download for Milton for building projects or requesting an independent PR review. Each release lists the apps it actually ships.
+
+## Try the three apps
+
+| Product | First session |
+| --- | --- |
+| Art Ducko Studio 1.0.0 | Tell Iris you want feedback on a drawing. Attach a drawing you own and ask where the viewer’s eye lands first. To discuss it with the panel, say `area lounge`. Return with `area studio`. |
+| Art Ducko Photobooths 1.0.0 | Ask Nika which booth profiles are available. Choose one, then send a photo you want transformed. Each new photo starts its own portrait. Download a result you want to keep. |
+| Art Ducko System Builder 1.0.0 | Ask Milton for `menu`. To build your first project, give him the link to your own development repository and ask for a tool that counts nonblank lines. |
 
 ## Start an app in Work
 
@@ -33,9 +41,9 @@ To build your own project with Milton, start System Builder and give him your re
 
 ## Sharing a project
 
-You can give someone your own project ZIP for free with its unchanged Art Ducko Core inside. Keep the original credits and notice, and identify your own contributions. Contact the Art Ducko repository owner for permission before selling Art Ducko, its included apps, projects or services, or a project that includes Core.
+You may use the official apps professionally and sell independent artwork, music and documents you create with them. If you distribute an application containing ADS technology, retain its license and attribution and use your own brand. For the terms that apply to commercial distribution of the software, see the accompanying notice.
 
-[Read the preview terms](LICENSE.txt)
+[PolyForm Noncommercial 1.0.0](LICENSE.txt) · [Additional permissions and attribution](NOTICE.txt)
 
 ## Reuse the logo
 

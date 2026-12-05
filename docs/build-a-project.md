@@ -19,11 +19,15 @@ python3 extracted/example/count_lines.py poem.txt
 
 The result is `2`. An empty file returns `0`. Omitting the input produces a missing-argument error. Open the ZIP in a fresh assistant session using the same boot text and ask it to count the lines in a different text file. The skill reads the supplied file each time. Its contract defines how to count blank lines.
 
-To share your project for free, give the recipient your project ZIP and the matching `BOOT.txt`. The builder includes the original credits and preview terms in the Core inside the ZIP. Identify your own contributions in your project’s Mission or accompanying documentation.
+To share a project containing ADS technology, give the recipient the verified project ZIP and matching boot instructions. The sealed package index includes the license and notice. If you distribute a project separately, include these texts with it and identify it under your own brand. Independent artifacts you create with the tools can be sold under the additional permission.
 
-[Read the preview terms](../LICENSE.txt)
+[PolyForm Noncommercial 1.0.0](../LICENSE.txt) · [Additional permissions and attribution](../NOTICE.txt)
 
 To run the release checks and prepare the downloadable files, use `python3 tools/qualify.py --output /path/to/new-directory`. It opens the released apps on Chat and Work, exercises the example in an isolated copy, and checks that an extended System Builder can open the example alongside Milton.
+
+## Give your project a voice
+
+In your repository, set `voice` in your project specification to the speaker’s name. Use `voice_definition` for their manner of speaking and `voice_examples` for at least three examples. The authoring command places them in your project’s context. If you bind the project as a service, its operation runs with a neutral voice.
 
 ## Add GitHub issue handoffs to your own project
 
