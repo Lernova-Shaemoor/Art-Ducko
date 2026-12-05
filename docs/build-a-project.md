@@ -27,6 +27,6 @@ To run the release checks and prepare the downloadable files, use `python3 tools
 
 ## Add GitHub issue handoffs to your own project
 
-System Builder can already file and discuss issues in the repository you selected during setup. Say “File an issue for this change” and Milton will return the issue link. Studio, Photobooths and Wayfinder keep their collaboration in the app.
+System Builder can already file and discuss issues in the repository you selected during setup. Say “File an issue for this change” and Milton will return the issue link. Studio and Photobooths keep their collaboration in the app.
 
 If you want a project of your own to pass work through GitHub issues, ask Milton to enable issue handoffs for that project. For a new project, include `"modules": ["github.issue-handoffs"]` in its authoring specification. The builder generates the menu from the chosen modules. The project gains `!check-handoff`, `!make-handoff-brief` and `!make-handoff-response`. Choose the repository where your team works. Publishing a draft requires your direction and a connection with write access.

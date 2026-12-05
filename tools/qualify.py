@@ -145,7 +145,7 @@ def check_release(release):
     core = (release / CORE).read_bytes()
     epoch = json.loads((ROOT / 'release.json').read_bytes())['build_epoch']
     app = release / f'art_ducko_app_system-builder_{epoch}.zip'
-    project = release / f'art_ducko_project_milton_{epoch}.zip'
+    require(not list(release.glob('art_ducko_project_milton_*.zip')), 'unexpected separate Milton download')
     for manifest in sorted((ROOT / 'apps').glob('*/app.json')):
         identity = manifest.parent.name
         qualify_app(ROOT, release / f'art_ducko_app_{identity}_{epoch}.zip', identity)
@@ -156,16 +156,19 @@ def check_release(release):
         reader_script = folder / 'embedded_reader.py'
         reader_script.write_text(json.loads(core)['loader_source'], encoding='utf-8')
         require(json.loads(invoke(reader_script, release / CORE, 'core'))['core_verified'], 'standalone Core')
-        for package, identity in [(app, 'system-builder'), (project, 'milton')]:
-            work = Reader(package, expected_project=identity).deploy('work', folder / f'{identity}-work.zip')
-            for host, path in [('chat', package), ('work', work)]:
-                with ZipFile(path) as opened:
-                    require(opened.read(CORE) == core, f'{identity} on {host} differs from the distributed Core')
-                receipt = json.loads(invoke(reader_script, path, 'boot'))
-                require(receipt['package_verified'] and receipt['project'] == identity, 'wrong package opened')
-                check_entry(Reader(path), host, identity)
-                if identity == 'milton':
-                    qualify_service_startup(Reader(path))
+        identity = 'system-builder'
+        work = Reader(app, expected_project=identity).deploy('work', folder / 'system-builder-work.zip')
+        for host, path in [('chat', app), ('work', work)]:
+            with ZipFile(path) as opened:
+                require(opened.read(CORE) == core, f'{identity} on {host} differs from the distributed Core')
+            receipt = json.loads(invoke(reader_script, path, 'boot'))
+            require(receipt['package_verified'] and receipt['project'] == identity, 'wrong package opened')
+            reader = Reader(path)
+            check_entry(reader, host, identity)
+            require(set(reader.startup()['service_directory']) == {'bradley'}, 'missing on-demand reviewer')
+        worker = Reader(Reader(work).deploy('bradley', folder / 'bradley.zip'))
+        review = worker.service_project('bradley', '!check-pr')
+        require('skill.check-pr' in {r['id'] for r in review['records']}, 'review procedure unavailable')
         check_example(folder, core)
 
 

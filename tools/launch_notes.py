@@ -72,6 +72,8 @@ def qualify_app(source, path, app):
             child = Reader(work.deploy(service, folder / (identity + '.zip')), expected_project=identity)
             require(child.release == work.release and child.startup()['entry_kind'] == 'worker'
                     and child.service_project(service)['profile']['id'] == service, 'invalid service package')
+    first = spec.get('initial_area')
+    return chat.voice('default', first)['voice'] if first else None
 
 
 def notes(source, release, repository, tag, commit, run):
@@ -99,9 +101,12 @@ def notes(source, release, repository, tag, commit, run):
         path = release / name
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         require(checksums.get(name) == digest, 'release checksum differs for ' + name)
-        qualify_app(source, path, app)
+        speaker = qualify_app(source, path, app)
         title = app.replace('-', ' ').replace('_', ' ').title()
-        sections.extend([f'### {title}', '```text\n' + instructions(repository, tag, commit, app) + '\n```'])
+        sections.append(f'### {title}')
+        if speaker:
+            sections.append(f'Open {title} to work with {speaker}.')
+        sections.append('```text\n' + instructions(repository, tag, commit, app) + '\n```')
         rows.append(f'| `app/{app}` | `{name}` | {path.stat().st_size} | `{digest}` |')
     sections.extend(['### Package qualification',
                      f'All listed apps were built and qualified at `{commit}` by workflow run `{run}` '

@@ -2,6 +2,8 @@
 
 Open the stable release you want to use. Under **Start an app**, copy your app’s whole Instructions block into **••• → Project settings → Instructions**. Save it, open a new conversation in that project and send `.` or `start`. Use a Work project with a GitHub connection that can read this repository and a host that can run Python. [Start here](README.md)
 
+Install **System Builder** to work with Milton. If the requested app is absent from the selected release catalog, report it as unavailable in that release.
+
 ## On the first message
 
 1. Read the saved repository, app, tag and full commit. Through the authenticated GitHub connection, fetch `GET /repos/{owner}/{repo}/releases/tags/{pinned_tag}`. Require the exact tag, a populated `published_at`, `draft: false` and `prerelease: false`. Fetch `GET /repos/{owner}/{repo}/git/ref/tags/{pinned_tag}` through the same connection. Check the full ref name. Resolve annotated tag objects by SHA until a commit is reached. Require the saved commit, stopping on a cycle, missing field, access error or mismatch. Read this file at the verified commit. A signed-out page cannot verify a pin. To reproduce the check after pin verification, pass the authenticated metadata files to `python3 tools/verify_pin.py TAG COMMIT RELEASE.json REF.json [TAG_OBJECT.json ...]` from that commit.

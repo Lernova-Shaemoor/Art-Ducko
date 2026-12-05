@@ -6,7 +6,7 @@ Hand your AI this request:
 
 > Open https://github.com/Lernova-Shaemoor/Art-Ducko and help me start Art Ducko.
 
-“Start Art Ducko” means **Art Ducko Studio**, the visual workspace with Iris. Say `area lounge` to join ICARUS and the six discussion members. Say `area studio` to return to Iris. For a different app, name it or describe what you want to do. **Art Ducko Photobooths** is for a phone portrait, **Wayfinder** helps with career decisions and applications, and **System Builder** opens with Milton for building projects or requesting an independent PR review. Each release lists the apps it actually ships.
+“Start Art Ducko” means **Art Ducko Studio**, the visual workspace with Iris. Say `area lounge` to join ICARUS and the six discussion members. Say `area studio` to return to Iris. For a different app, name it or describe what you want to do. **Art Ducko Photobooths** returns your portrait in the conversation. **System Builder** is the download for Milton for building projects or requesting an independent PR review. Each release lists the apps it actually ships.
 
 ## Start an app in Work
 

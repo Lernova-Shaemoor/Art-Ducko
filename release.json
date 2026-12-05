@@ -1,13 +1,13 @@
 {
-  "build_epoch": "1796449469975891608",
+  "build_epoch": "1796476372326444731",
   "app_only_projects": [
     "bradley",
     "librarian",
     "lounge",
+    "milton",
     "photobooths",
     "prompt-retention",
     "scopefit",
-    "studio",
-    "wayfinder"
+    "studio"
   ]
 }
