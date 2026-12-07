@@ -432,7 +432,10 @@ class Reader:
             hint = 'Use menu AREA or voices.' if areas else 'No areas. Use voices or app-config for services.'
             return dict(project=self.project, areas=areas, hint=hint)
         c = self.catalogue(workspace)
-        return {'project': self.project, 'workspace': c['workspace'], 'commands': c['commands'],
+        groups = c.get('command_groups')
+        visible = {s for rows in (groups or {}).values() for s in rows}
+        commands = [r for r in c['commands'] if groups is None or r['selector'] in visible]
+        return {'project': self.project, 'workspace': c['workspace'], 'commands': commands, 'command_groups': groups,
                 'definitions': c['definitions'], 'help': c['help']}
 
     def _select(self, selector, workspace=None, token=False):

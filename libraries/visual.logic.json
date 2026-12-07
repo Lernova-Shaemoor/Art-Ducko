@@ -15,6 +15,9 @@
     "visual.logic_structural_sketch": [
       "visual.logic_structural_sketch"
     ],
+    "visual.logic_external_form": [
+      "visual.logic_external_form"
+    ],
     "visual.logic_clean_toon": [
       "visual.logic_clean_toon"
     ],
@@ -30,15 +33,63 @@
     "visual.logic_fruit_body": [
       "visual.logic_fruit_body"
     ],
+    "visual.logic_natural_human_form": [
+      "visual.logic_natural_human_form"
+    ],
+    "visual.logic_idealized_figure": [
+      "visual.logic_idealized_figure"
+    ],
     "all": [
       "visual.logic_toon",
       "visual.logic_doll",
       "visual.logic_structural_sketch",
+      "visual.logic_external_form",
       "visual.logic_clean_toon",
       "visual.logic_selective_detail",
       "visual.logic_elegant_illustrative",
       "visual.logic_calcitic_marble",
-      "visual.logic_fruit_body"
+      "visual.logic_fruit_body",
+      "visual.logic_natural_human_form",
+      "visual.logic_idealized_figure",
+      "visual.logic_hardware_body",
+      "visual.logic_identity_faithful_organic",
+      "visual.logic_physical_realization",
+      "visual.logic_continuous_peach_skin"
+    ],
+    "visual.logic_hardware_body": [
+      "visual.logic_hardware_body"
+    ],
+    "visual.logic_identity_faithful_organic": [
+      "visual.logic_identity_faithful_organic"
+    ],
+    "visual.logic_physical_realization": [
+      "visual.logic_physical_realization"
+    ],
+    "visual.logic_continuous_peach_skin": [
+      "visual.logic_continuous_peach_skin"
+    ],
+    "illustration": [
+      "visual.logic_toon",
+      "visual.logic_clean_toon",
+      "visual.logic_elegant_illustrative"
+    ],
+    "structural": [
+      "visual.logic_structural_sketch",
+      "visual.logic_external_form",
+      "visual.logic_selective_detail",
+      "visual.logic_identity_faithful_organic",
+      "visual.logic_physical_realization"
+    ],
+    "material": [
+      "visual.logic_doll",
+      "visual.logic_calcitic_marble",
+      "visual.logic_fruit_body",
+      "visual.logic_hardware_body",
+      "visual.logic_continuous_peach_skin"
+    ],
+    "figure": [
+      "visual.logic_natural_human_form",
+      "visual.logic_idealized_figure"
     ]
   },
   "records": [
@@ -48,13 +99,14 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_toon\nclass: logic\nshort_alias: #toon\nlegacy_aliases: #toon_logic\nrules:\n- construction: Rebuild applicable content through simplified cartoon construction while preserving recognition-bearing relationships.\n- proportion: Preserve characteristic proportions unless modest selective compression is required; do not impose one global cartoon ratio.\n- major-masses: Organize subjects into simple major masses before selective articulation.\n- shape-language: Use rounded readable forms, clean attachments, controlled overlap, and silhouette-first organization.\n- abstraction: Reduce anatomy, joints, extremities, facial geometry, fibrous forms, and incidental structure selectively rather than uniformly.\n- human-face: Simplify faces into compact graphic relationships that preserve the source read without defaulting to anime, chibi, glamour, or doll construction.\n- hair-fibrous: Group hair and other fibrous structure into large readable masses before a few identifying subdivisions.\n- non-human: Apply the same major-mass and selective-detail hierarchy without importing human rules.\n- recognition: Preserve identity-bearing silhouette, body-type signal, face-shape read, expression intent, characteristic form relationships, and major distinctive features.\n- avoid: Generic cartoon templates, global compression, realism-first microstructure, medium or finish instructions, and simplification that changes identity.",
+      "text": "token: #ill_toon\nclass: logic\ndisplay_name: Illustration — Toon\nshort_alias: #toon\nlegacy_aliases: #logic_toon, #toon_logic\nrules:\n- construction: Rebuild applicable content through simplified cartoon construction while preserving recognition-bearing relationships.\n- proportion: Preserve characteristic proportions unless modest selective compression is required; do not impose one global cartoon ratio.\n- major-masses: Organize subjects into simple major masses before selective articulation.\n- shape-language: Use rounded readable forms, clean attachments, controlled overlap, and silhouette-first organization.\n- abstraction: Reduce anatomy, joints, extremities, facial geometry, fibrous forms, and incidental structure selectively rather than uniformly.\n- human-face: Simplify faces into compact graphic relationships that preserve the source read without defaulting to anime, chibi, glamour, or doll construction.\n- hair-fibrous: Group hair and other fibrous structure into large readable masses before a few identifying subdivisions.\n- non-human: Apply the same major-mass and selective-detail hierarchy without importing human rules.\n- recognition: Preserve identity-bearing silhouette, body-type signal, face-shape read, expression intent, characteristic form relationships, and major distinctive features.\n- avoid: Generic cartoon templates, global compression, realism-first microstructure, medium or finish instructions, and simplification that changes identity.",
       "selectors": [
-        "#logic_toon",
+        "#ill_toon",
         "#toon",
+        "#logic_toon",
         "#toon_logic"
       ],
-      "description": "logic definition"
+      "description": "Illustration — Toon. Rebuild applicable content through simplified cartoon construction while preserving recognition-bearing relationships."
     },
     {
       "id": "visual.logic_doll",
@@ -62,13 +114,14 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_doll\nclass: logic\nshort_alias: #doll\nlegacy_aliases: #doll_logic\nrules:\n- construction: Rebuild applicable figures, characters, or objects through polished collectible-doll construction.\n- ontology: Resolve applicable subjects as intentionally manufactured doll or collectible forms rather than ordinary living anatomy.\n- proportion: Use controlled toy-like shifts while preserving the recognition envelope and dominant silhouette.\n- major-masses: Resolve smooth head, torso, limb, joint, hair, garment, and accessory masses before small features.\n- shape-language: Favor refined symmetry, smooth planes, clean joints, controlled enlargement, and manufactured transitions.\n- abstraction: Replace tissue irregularity, incidental asymmetry, micro-anatomy, fabric microfolds, and photographic imperfections with designed doll-form relationships.\n- human-face: Use idealized synthetic facial planes with enlarged but controlled eyes and compact nose and mouth construction.\n- hair-fibrous: Treat hair as polished designed masses with deliberate subdivisions rather than exhaustive strands.\n- recognition: Preserve broad identity cues, age range, face and hair read, expression intent, outfit category, major color blocks, and distinctive marks.\n- avoid: Normal human anatomy presented unchanged, generic cartoon construction, chibi extremes, style-side gloss instructions, and changed identity.",
+      "text": "token: #mat_doll\nclass: logic\ndisplay_name: Material — Doll\nshort_alias: #doll\nlegacy_aliases: #logic_doll, #doll_logic\nrules:\n- construction: Rebuild applicable figures, characters, or objects through polished collectible-doll construction.\n- ontology: Resolve applicable subjects as intentionally manufactured doll or collectible forms rather than ordinary living anatomy.\n- proportion: Use controlled toy-like shifts while preserving the recognition envelope and dominant silhouette.\n- major-masses: Resolve smooth head, torso, limb, joint, hair, garment, and accessory masses before small features.\n- shape-language: Favor refined symmetry, smooth planes, clean joints, controlled enlargement, and manufactured transitions.\n- abstraction: Replace tissue irregularity, incidental asymmetry, micro-anatomy, fabric microfolds, and photographic imperfections with designed doll-form relationships.\n- human-face: Use idealized synthetic facial planes with enlarged but controlled eyes and compact nose and mouth construction.\n- hair-fibrous: Treat hair as polished designed masses with deliberate subdivisions rather than exhaustive strands.\n- recognition: Preserve broad identity cues, age range, face and hair read, expression intent, outfit category, major color blocks, and distinctive marks.\n- avoid: Normal human anatomy presented unchanged, generic cartoon construction, chibi extremes, style-side gloss instructions, and changed identity.",
       "selectors": [
-        "#logic_doll",
+        "#mat_doll",
         "#doll",
+        "#logic_doll",
         "#doll_logic"
       ],
-      "description": "logic definition"
+      "description": "Material — Doll. Rebuild applicable figures, characters, or objects through polished collectible-doll construction."
     },
     {
       "id": "visual.logic_structural_sketch",
@@ -76,13 +129,29 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_structural_sketch\nclass: logic\nshort_alias: #skch\nlegacy_aliases: #sketch_logic\nrules:\n- construction: Resolve content as a conservative structural study that exposes major construction without redesigning the depicted thing.\n- proportion: Preserve source-derived proportions, mass distribution, scale relationships, and structural asymmetry.\n- major-masses: Establish the largest connected masses and their placement before secondary construction.\n- shape-language: Use explicit but economical structural planes, axes, overlaps, and attachment relationships.\n- abstraction: Reduce incidental surface description while retaining information required to understand construction.\n- form-relationships: Resolve ambiguity conservatively from visible adjacent structure without inventing unseen anatomy or object parts.\n- non-human: Preserve defining geometry, functional relationships, and class-specific construction for non-human subjects.\n- recognition: Preserve identity, silhouette, pose-supported form relationships, topology, and characteristic visible structure.\n- avoid: Beautification, idealization, generic templates, pose or composition redesign, invented hidden structure, and medium instructions.",
+      "text": "token: #str_sketch\nclass: logic\ndisplay_name: Structural — Sketch\nshort_alias: #skch\nlegacy_aliases: #logic_structural_sketch, #sketch_logic\nrules:\n- construction: Resolve content as a conservative structural study that exposes major construction without redesigning the depicted thing.\n- proportion: Preserve source-derived proportions, mass distribution, scale relationships, and structural asymmetry.\n- major-masses: Establish the largest connected masses and their placement before secondary construction.\n- shape-language: Use explicit but economical structural planes, axes, overlaps, and attachment relationships.\n- abstraction: Reduce incidental surface description while retaining information required to understand construction.\n- form-relationships: Resolve ambiguity conservatively from visible adjacent structure without inventing unseen anatomy or object parts.\n- non-human: Preserve defining geometry, functional relationships, and class-specific construction for non-human subjects.\n- recognition: Preserve identity, silhouette, pose-supported form relationships, topology, and characteristic visible structure.\n- avoid: Beautification, idealization, generic templates, pose or composition redesign, invented hidden structure, and medium instructions.",
       "selectors": [
-        "#logic_structural_sketch",
+        "#str_sketch",
         "#skch",
+        "#logic_structural_sketch",
         "#sketch_logic"
       ],
-      "description": "logic definition"
+      "description": "Structural — Sketch. Resolve content as a conservative structural study that exposes major construction without redesigning the depicted thing."
+    },
+    {
+      "id": "visual.logic_external_form",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #str_externalform\nclass: logic\ndisplay_name: Structural — External Form\nshort_alias: #form\nlegacy_aliases: #logic_external_form, #form_logic\nrules:\n- construction: Resolve applicable figures and organic subjects as continuous external form with coherent mass transitions and restrained articulation.\n- proportion: Preserve source-derived proportions, weight distribution, compression, gravity response, and major contour relationships.\n- major-masses: Join torso, pelvis, limbs, extremities, or corresponding organic regions into one readable system.\n- shape-language: Favor broad connected volumes, clear turning forms, and legible transitions without surface ornament.\n- abstraction: Simplify surface detail while keeping mass, attachment, balance, and intrinsic asymmetry.\n- form-relationships: Preserve contact, overlap, compression, support, and continuity across interrupted regions when evidence supports them.\n- non-human: Apply continuous-mass construction only where compatible with the subject's actual ontology.\n- recognition: Preserve the distinctive envelope, body-type signal, pose-supported mass relationships, and visible irregularity.\n- avoid: Canonical anatomy templates, proportion correction, beautification, unsupported hidden-form invention, staging, and rendering rules.",
+      "selectors": [
+        "#str_externalform",
+        "#form",
+        "#logic_external_form",
+        "#form_logic"
+      ],
+      "description": "Structural — External Form. Resolve applicable figures and organic subjects as continuous external form with coherent mass transitions and restrained articulation."
     },
     {
       "id": "visual.logic_clean_toon",
@@ -90,13 +159,14 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_clean_toon\nclass: logic\nshort_alias: #cton\nlegacy_aliases: #cleantoon_logic\nrules:\n- construction: Rebuild applicable content through strict symbolic clean-cartoon construction.\n- proportion: Permit deliberate non-anatomical compression while retaining enough original relationship for recognition.\n- major-masses: Reduce heads, torsos, limbs, objects, garments, and environments to broad functional masses.\n- shape-language: Use simple rounded forms, clean joints, low-complexity silhouettes, and direct overlap.\n- abstraction: Apply strong simplification across anatomy, facial geometry, hands, feet, garment folds, and subordinate object structure.\n- human-face: Use modest eyes, simple brows, minimal nose and mouth construction, and broad readable facial shapes.\n- hair-fibrous: Reduce fibrous forms to a few large perimeter masses and major internal divisions.\n- non-human: Simplify non-human content through the same broad-mass hierarchy while retaining defining geometry and function.\n- recognition: Preserve dominant silhouette, subject class, broad age read, body-type signal, face-shape read, posture attitude, and major features.\n- avoid: Semi-real construction, anime, chibi, doll or glamour geometry, detailed anatomy, generic mascot templates, and rendering rules.",
+      "text": "token: #ill_cleantoon\nclass: logic\ndisplay_name: Illustration — Clean Toon\nshort_alias: #cton\nlegacy_aliases: #logic_clean_toon, #cleantoon_logic\nrules:\n- construction: Rebuild applicable content through strict symbolic clean-cartoon construction.\n- proportion: Permit deliberate non-anatomical compression while retaining enough original relationship for recognition.\n- major-masses: Reduce heads, torsos, limbs, objects, garments, and environments to broad functional masses.\n- shape-language: Use simple rounded forms, clean joints, low-complexity silhouettes, and direct overlap.\n- abstraction: Apply strong simplification across anatomy, facial geometry, hands, feet, garment folds, and subordinate object structure.\n- human-face: Use modest eyes, simple brows, minimal nose and mouth construction, and broad readable facial shapes.\n- hair-fibrous: Reduce fibrous forms to a few large perimeter masses and major internal divisions.\n- non-human: Simplify non-human content through the same broad-mass hierarchy while retaining defining geometry and function.\n- recognition: Preserve dominant silhouette, subject class, broad age read, body-type signal, face-shape read, posture attitude, and major features.\n- avoid: Semi-real construction, anime, chibi, doll or glamour geometry, detailed anatomy, generic mascot templates, and rendering rules.",
       "selectors": [
-        "#logic_clean_toon",
+        "#ill_cleantoon",
         "#cton",
+        "#logic_clean_toon",
         "#cleantoon_logic"
       ],
-      "description": "logic definition"
+      "description": "Illustration — Clean Toon. Rebuild applicable content through strict symbolic clean-cartoon construction."
     },
     {
       "id": "visual.logic_selective_detail",
@@ -104,13 +174,14 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_selective_detail\nclass: logic\nshort_alias: #sdet\nlegacy_aliases: #painterly\nrules:\n- construction: Distribute structural description unevenly according to recognition, narrative, and visual importance.\n- proportion: Preserve global proportions and spatial relationships while varying local descriptive completion.\n- major-masses: Fully resolve major recognition-bearing masses before spending construction detail on subordinate parts.\n- abstraction: Keep primary passages coherent, simplify supporting passages, and compress incidental peripheral construction.\n- form-relationships: Preserve attachment, continuity, perspective, and traceability where local structure is abbreviated.\n- non-human: Apply the same recognition-bearing versus incidental hierarchy to objects, architecture, landscape, and other content.\n- recognition: Give highest resolution to relationships carrying identity, action, story, or dominant object read.\n- simplification: Permit grouped indications in low-priority parts when global coherence remains.\n- avoid: Equal-detail construction, arbitrary focal incompleteness, loss of identity, and paint, brush, color, texture, lighting, or finish behavior.",
+      "text": "token: #str_selectivedetail\nclass: logic\ndisplay_name: Structural — Selective Detail\nshort_alias: #sdet\nlegacy_aliases: #logic_selective_detail, #painterly\nrules:\n- construction: Distribute structural description unevenly according to recognition, narrative, and visual importance.\n- proportion: Preserve global proportions and spatial relationships while varying local descriptive completion.\n- major-masses: Fully resolve major recognition-bearing masses before spending construction detail on subordinate parts.\n- abstraction: Keep primary passages coherent, simplify supporting passages, and compress incidental peripheral construction.\n- form-relationships: Preserve attachment, continuity, perspective, and traceability where local structure is abbreviated.\n- non-human: Apply the same recognition-bearing versus incidental hierarchy to objects, architecture, landscape, and other content.\n- recognition: Give highest resolution to relationships carrying identity, action, story, or dominant object read.\n- simplification: Permit grouped indications in low-priority parts when global coherence remains.\n- avoid: Equal-detail construction, arbitrary focal incompleteness, loss of identity, and paint, brush, color, texture, lighting, or finish behavior.",
       "selectors": [
-        "#logic_selective_detail",
+        "#str_selectivedetail",
         "#sdet",
+        "#logic_selective_detail",
         "#painterly"
       ],
-      "description": "logic definition"
+      "description": "Structural — Selective Detail. Distribute structural description unevenly according to recognition, narrative, and visual importance."
     },
     {
       "id": "visual.logic_elegant_illustrative",
@@ -118,12 +189,13 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_elegant_illustrative\nclass: logic\nshort_alias: #eleg\nlegacy_aliases: none\nrules:\n- construction: Use elegant illustrative simplification grounded in coherent readable form.\n- proportion: Retain characteristic proportions; for ordinary adults, favor near-natural relationships rather than global compression.\n- major-masses: Organize subjects into smooth related masses before secondary articulation.\n- shape-language: Favor graceful curves, clean tapers, controlled overlaps, and readable silhouettes.\n- abstraction: Simplify selectively, with stronger idealization in applicable facial and fibrous construction than in global body or object proportions.\n- human-face: Softly idealize facial geometry while preserving recognizable individual relationships.\n- eyes: Use moderately enlarged clearly shaped eyes without chibi, doll-like, or extreme anime construction.\n- nose-mouth: Use compact simplified noses and fully shaped simplified mouths retaining direction, width, fullness, expression, and asymmetry.\n- human-anatomy: Simplify articulation while preserving adult mass, attachment, weight, and individual proportion.\n- hair-fibrous: Build large flowing overlapping masses with tapered subdivisions rather than individual strands.\n- extremities: Simplify cleanly while preserving gesture, scale, orientation, and recognizable structure.\n- non-human: Apply a major-mass to characteristic-subform to selective-detail hierarchy without importing human rules.\n- objects-architecture: Preserve defining geometry, proportion, function, and recognition-bearing features while simplifying subordinate construction.\n- natural-forms: Group foliage, fabric, clouds, fur, feathers, and related complexity before selective subdivision.\n- recognition: Preserve relationships that make depicted things specifically recognizable while reducing incidental complexity.\n- avoid: Generic templates, global compression, extreme anime or doll geometry, realism-first micro-anatomy, and changed identity.",
+      "text": "token: #ill_elegant\nclass: logic\ndisplay_name: Illustration — Elegant\nshort_alias: #eleg\nlegacy_aliases: #logic_elegant_illustrative\nrules:\n- construction: Use elegant illustrative simplification grounded in coherent readable form.\n- proportion: Retain characteristic proportions; for ordinary adults, favor near-natural relationships rather than global compression.\n- major-masses: Organize subjects into smooth related masses before secondary articulation.\n- shape-language: Favor graceful curves, clean tapers, controlled overlaps, and readable silhouettes.\n- abstraction: Simplify selectively, with stronger idealization in applicable facial and fibrous construction than in global body or object proportions.\n- human-face: Softly idealize facial geometry while preserving recognizable individual relationships.\n- eyes: Use moderately enlarged clearly shaped eyes without chibi, doll-like, or extreme anime construction.\n- nose-mouth: Use compact simplified noses and fully shaped simplified mouths retaining direction, width, fullness, expression, and asymmetry.\n- human-anatomy: Simplify articulation while preserving adult mass, attachment, weight, and individual proportion.\n- hair-fibrous: Build large flowing overlapping masses with tapered subdivisions rather than individual strands.\n- extremities: Simplify cleanly while preserving gesture, scale, orientation, and recognizable structure.\n- non-human: Apply a major-mass to characteristic-subform to selective-detail hierarchy without importing human rules.\n- objects-architecture: Preserve defining geometry, proportion, function, and recognition-bearing features while simplifying subordinate construction.\n- natural-forms: Group foliage, fabric, clouds, fur, feathers, and related complexity before selective subdivision.\n- recognition: Preserve relationships that make depicted things specifically recognizable while reducing incidental complexity.\n- avoid: Generic templates, global compression, extreme anime or doll geometry, realism-first micro-anatomy, and changed identity.",
       "selectors": [
-        "#logic_elegant_illustrative",
-        "#eleg"
+        "#ill_elegant",
+        "#eleg",
+        "#logic_elegant_illustrative"
       ],
-      "description": "logic definition"
+      "description": "Illustration — Elegant. Use elegant illustrative simplification grounded in coherent readable form."
     },
     {
       "id": "visual.logic_calcitic_marble",
@@ -131,12 +203,13 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_calcitic_marble\nclass: logic\nshort_alias: #cmar\nlegacy_aliases: none\nrules:\n- construction: Reconstruct applicable depicted forms as carved calcitic-marble objects with mass-bearing planar transitions.\n- ontology: Replace applicable subject-side material identity with dense pale calcitic stone containing crystalline veining, porous recesses, polished contact planes, and fracture-sensitive edges.\n- proportion: Preserve defining source proportions and silhouette unless carving feasibility requires small consolidation.\n- major-masses: Resolve coherent stone masses before veins, chips, pores, or small carved detail.\n- shape-language: Use carved plane changes, compressed mineral edges, subtle chipping, and weight-bearing transitions.\n- abstraction: Convert source substances into stone-compatible carved equivalents without erasing recognition-bearing structure.\n- form-relationships: Preserve attachment, support, overlap, and balance as physically plausible carved-stone relationships.\n- non-human: Apply the material conversion to objects, architecture, and natural forms while retaining defining geometry where possible.\n- recognition: Preserve identity-bearing silhouette, major divisions, configuration, and distinctive structural features.\n- avoid: Painted-on marble texture without material conversion, weightless stone, medium-specific brushwork, imposed composition, and unsupported breakage.",
+      "text": "token: #mat_calciticmarble\nclass: logic\ndisplay_name: Material — Calcitic Marble\nshort_alias: #cmar\nlegacy_aliases: #logic_calcitic_marble\nrules:\n- construction: Reconstruct applicable depicted forms as carved calcitic-marble objects with mass-bearing planar transitions.\n- ontology: Replace applicable subject-side material identity with dense pale calcitic stone containing crystalline veining, porous recesses, polished contact planes, and fracture-sensitive edges.\n- proportion: Preserve defining source proportions and silhouette unless carving feasibility requires small consolidation.\n- major-masses: Resolve coherent stone masses before veins, chips, pores, or small carved detail.\n- shape-language: Use carved plane changes, compressed mineral edges, subtle chipping, and weight-bearing transitions.\n- abstraction: Convert source substances into stone-compatible carved equivalents without erasing recognition-bearing structure.\n- form-relationships: Preserve attachment, support, overlap, and balance as physically plausible carved-stone relationships.\n- non-human: Apply the material conversion to objects, architecture, and natural forms while retaining defining geometry where possible.\n- recognition: Preserve identity-bearing silhouette, major divisions, configuration, and distinctive structural features.\n- avoid: Painted-on marble texture without material conversion, weightless stone, medium-specific brushwork, imposed composition, and unsupported breakage.",
       "selectors": [
-        "#logic_calcitic_marble",
-        "#cmar"
+        "#mat_calciticmarble",
+        "#cmar",
+        "#logic_calcitic_marble"
       ],
-      "description": "logic definition"
+      "description": "Material — Calcitic Marble. Reconstruct applicable depicted forms as carved calcitic-marble objects with mass-bearing planar transitions."
     },
     {
       "id": "visual.logic_fruit_body",
@@ -144,13 +217,100 @@
       "requires": [
         "rules.art"
       ],
-      "text": "token: #logic_fruit_body\nclass: logic\nshort_alias: #fruit\nlegacy_aliases: #fruity\nrules:\n- construction: Rebuild applicable depicted forms as assembled fruit-body structures while preserving recognition-bearing relationships.\n- ontology: Replace applicable body, anatomy, creature, or object mass with recognizable fruit flesh, rind, peel, segments, seeds, stems, leaves, cores, and other fruit-derived structural forms.\n- proportion: Preserve characteristic proportions, pose-supported scale relationships, orientation, and major gesture unless a small adjustment is required for coherent fruit assembly.\n- major-masses: Map the largest head, torso, limb, appendage, shell, or object masses to fruit-built equivalents before adding smaller fruit structure.\n- shape-language: Use wedges, lobes, slices, segments, curved rinds, clustered berries, tapering peels, and related fruit geometry according to each source form's structural role.\n- abstraction: Convert source anatomy, covering, surface, and material into fruit-compatible construction without reducing the result to decoration or pattern.\n- form-relationships: Preserve attachment, overlap, support, articulation, continuity, and balance as physically legible relationships among fruit-built parts.\n- recognition: Preserve identity-bearing silhouette rhythm, broad proportion, expression structure when present, gesture, hierarchy, and distinctive structural cues.\n- simplification: Keep fruit varieties and small components subordinate to the major reconstructed masses and the source recognition envelope.\n- avoid: Fruit placed beside the subject, fruit-print surfaces, wearable fruit decoration, unrelated fruit-themed staging, changed pose or composition, and rendering-medium instructions.",
+      "text": "token: #mat_fruitbody\nclass: logic\ndisplay_name: Material — Fruit Body\nshort_alias: #fruit\nlegacy_aliases: #logic_fruit_body, #fruity\nrules:\n- construction: Rebuild applicable depicted forms as assembled fruit-body structures while preserving recognition-bearing relationships.\n- ontology: Replace applicable body, anatomy, creature, or object mass with recognizable fruit flesh, rind, peel, segments, seeds, stems, leaves, cores, and other fruit-derived structural forms.\n- proportion: Preserve characteristic proportions, pose-supported scale relationships, orientation, and major gesture unless a small adjustment is required for coherent fruit assembly.\n- major-masses: Map the largest head, torso, limb, appendage, shell, or object masses to fruit-built equivalents before adding smaller fruit structure.\n- shape-language: Use wedges, lobes, slices, segments, curved rinds, clustered berries, tapering peels, and related fruit geometry according to each source form's structural role.\n- abstraction: Convert source anatomy, covering, surface, and material into fruit-compatible construction without reducing the result to decoration or pattern.\n- form-relationships: Preserve attachment, overlap, support, articulation, continuity, and balance as physically legible relationships among fruit-built parts.\n- recognition: Preserve identity-bearing silhouette rhythm, broad proportion, expression structure when present, gesture, hierarchy, and distinctive structural cues.\n- simplification: Keep fruit varieties and small components subordinate to the major reconstructed masses and the source recognition envelope.\n- avoid: Fruit placed beside the subject, fruit-print surfaces, wearable fruit decoration, unrelated fruit-themed staging, changed pose or composition, and rendering-medium instructions.",
       "selectors": [
-        "#logic_fruit_body",
+        "#mat_fruitbody",
         "#fruit",
+        "#logic_fruit_body",
         "#fruity"
       ],
-      "description": "logic definition"
+      "description": "Material — Fruit Body. Rebuild applicable depicted forms as assembled fruit-body structures while preserving recognition-bearing relationships."
+    },
+    {
+      "id": "visual.logic_natural_human_form",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #fig_naturalhumanform\nclass: logic\ndisplay_name: Figure — Natural Human Form\nshort_alias: #nhform\nlegacy_aliases: #logic_natural_human_form, #natural_human_form\nrules:\n- construction: When adult human form occurs, construct it through ordinary anatomical relationships, continuous body mass, gravity, compression, weight, and physically coherent attachment.\n- proportion: Preserve individual, age-appropriate, non-idealized proportion and source-supported variation rather than imposing standardized figure ratios.\n- major-masses: Resolve torso, pelvis, head, limbs, joints, and visible soft-tissue masses as one connected weight-bearing system before secondary anatomy.\n- shape-language: Use plausible organic curvature, compression, taper, plane change, and asymmetrical contour arising from the depicted body and pose.\n- abstraction: Retain enough skeletal and soft-tissue relationship for natural human form while reducing only incidental anatomical detail.\n- form-relationships: Maintain plausible attachment, joint articulation, balance, contact, support, and soft-tissue continuity under viewpoint and occlusion.\n- human-face: Preserve adult facial proportion, individual asymmetry, and coherent relationships among eyes, nose, mouth, jaw, and cheeks without template substitution.\n- human-anatomy: Keep torso, pelvis, shoulders, limbs, joints, extremities, and visible soft tissue anatomically plausible without exaggeration or beautification.\n- asymmetry: Preserve meaningful natural irregularity and individual proportional character.\n- recognition: Preserve identity-bearing facial and bodily relationships, apparent age, body character, and distinctive physical traits.\n- avoid: Cartoon, doll, heroic, symbolic, or idealized templates; enlarged-feature construction; genericized normalization; beautification; and medium, lighting, camera, or finish rules.",
+      "selectors": [
+        "#fig_naturalhumanform",
+        "#nhform",
+        "#logic_natural_human_form",
+        "#natural_human_form"
+      ],
+      "description": "Figure — Natural Human Form. When adult human form occurs, construct it through ordinary anatomical relationships, continuous body mass, gravity, compression, weight, and physically coherent attachment."
+    },
+    {
+      "id": "visual.logic_idealized_figure",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #fig_idealized\nclass: logic\ndisplay_name: Figure — Idealized\nshort_alias: #ideal\nlegacy_aliases: #logic_idealized_figure, #idealized_figure\nrules:\n- construction: When adult human figures occur, construct them through deliberately idealized illustrative anatomy that remains articulated, weight-bearing, and structurally legible.\n- proportion: Favor elongated flowing relationships, narrow articulated transitions, smooth taper, and selective amplification of major volumes while retaining recognizably adult large-form proportion.\n- major-masses: Resolve head, torso, pelvis, limbs, hands, and feet as clean designed masses with believable attachment before secondary anatomy.\n- shape-language: Use regularized curvature, controlled taper, clean plane transitions, and flowing connected silhouettes rather than ordinary anatomical irregularity.\n- abstraction: Simplify and regularize secondary anatomical variation while preserving articulated joints, continuous volume, and plausible structural relationships.\n- form-relationships: Maintain coherent skeletal attachment, weight, overlap, compression, and continuity across idealized forms.\n- human-face: Use refined adult illustrative geometry with clearly constructed eyes, nose, lips, jaw, and cheek relationships rather than symbolic cartoon features.\n- human-anatomy: Keep shoulders, torso, pelvis, limbs, joints, and extremities anatomically articulated while selectively designing their proportions and contour rhythm.\n- hair-fibrous: Resolve hair as organized flowing masses with selective structural subdivisions rather than exhaustive strands.\n- recognition: Preserve identity-bearing facial relationships, silhouette, gesture, apparent age, and distinctive proportional character within the idealized system.\n- avoid: Ordinary naturalistic anatomy, chibi, mascot, doll, heroic bulk, generic rounded cartoon units, symbolic faces, and rendering-medium or finish instructions.",
+      "selectors": [
+        "#fig_idealized",
+        "#ideal",
+        "#logic_idealized_figure",
+        "#idealized_figure"
+      ],
+      "description": "Figure — Idealized. When adult human figures occur, construct them through deliberately idealized illustrative anatomy that remains articulated, weight-bearing, and structurally legible."
+    },
+    {
+      "id": "visual.logic_hardware_body",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #mat_hardwarebody\nclass: logic\ndisplay_name: Material — Hardware Body\nshort_alias: #hbody\nlegacy_aliases: #logic_hardware_body\nrules:\n- construction: Rebuild applicable depicted forms through an assembled hardware-store construction system, with their structure arising from the relationships among discrete fasteners, metal stock, joints, and mechanical fittings.\n- ontology: Replace applicable organic or continuous mass with nails, screws, bolts, washers, brackets, strips, hinges, gears, and related hardware made from structurally plausible metals.\n- proportion: Preserve the source's characteristic scale relationships and gesture while allowing local discontinuity where separate components carry the form.\n- major-masses: Establish large structural spans and grouped component masses before resolving individual fasteners and small mechanisms.\n- shape-language: Use linear stock, bent strips, overlapping plates, clustered fasteners, apertures, and articulated connections according to each region's structural role.\n- abstraction: Translate continuous form into selective assemblies and meaningful gaps; retain enough relationships to evoke the source without completing every contour or imitating literal anatomy.\n- form-relationships: Make support, attachment, tension, articulation, and interruption legible through plausible hardware connections, including deliberately unresolved connections where the form calls for them.\n- recognition: Preserve the source's defining rhythm, orientation, weight, and relationships among major forms rather than substituting a generic mechanical figure.\n- avoid: Metallic skin, hardware applied as decoration, computer components, default robot anatomy, and arbitrary assortments of parts without structural relationships.",
+      "selectors": [
+        "#mat_hardwarebody",
+        "#hbody",
+        "#logic_hardware_body"
+      ],
+      "description": "Material — Hardware Body. Rebuild applicable depicted forms through an assembled hardware-store construction system, with their structure arising from the relationships among discrete fasteners, metal stock, joints, and mechanical fittings."
+    },
+    {
+      "id": "visual.logic_identity_faithful_organic",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #str_identityorganic\nclass: logic\ndisplay_name: Structural — Identity Organic\nshort_alias: #idorg\nlegacy_aliases: #logic_identity_faithful_organic\nrules:\n- construction: Build subjects as coherent three-dimensional forms with believable structural continuity and articulation.\n- proportion: Preserve source-specific relative proportions, characteristic scale, and intentional anatomical variation.\n- major-masses: Establish stable primary volumes before attaching subordinate structures and details.\n- abstraction: Simplify minor information selectively while retaining recognition-bearing structural distinctions.\n- form-relationships: Maintain credible joints, attachments, overlap, weight distribution, and physical contact.\n- human-face: Preserve distinctive facial geometry and expression through consistent underlying structure.\n- human-anatomy: Maintain anatomically plausible articulation and bodily relationships without imposing standardized physiques.\n- extremities: Resolve hands, feet, digits, and appendages as distinct connected forms with coherent articulation.\n- non-human: Preserve species-specific structural organization and functional attachments without forcing human anatomy.\n- recognition: Prioritize identity-bearing silhouette, facial relationships, markings, and distinctive structural features.\n- avoid: Identity homogenization, merged structures, arbitrary deformation, duplicated appendages, and incompatible anatomy.",
+      "selectors": [
+        "#str_identityorganic",
+        "#idorg",
+        "#logic_identity_faithful_organic"
+      ],
+      "description": "Structural — Identity Organic. Build subjects as coherent three-dimensional forms with believable structural continuity and articulation."
+    },
+    {
+      "id": "visual.logic_physical_realization",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #str_physical\nclass: logic\ndisplay_name: Structural — Physical\nshort_alias: #phys\nlegacy_aliases: #logic_physical_realization\nrules:\n- construction: Build each subject from a coherent internal structure outward. Resolve living forms through connected support, joints, and tissues. Resolve inorganic forms through load-bearing parts, functional joints, and material thickness.\n- ontology: Preserve the established species or physical nature. Use the closest physical equivalent for each feature's construction and material behavior. Where no direct equivalent exists, extend the nearest principles of support, attachment, and articulation.\n- proportion: Preserve established relative dimensions, body mass, and its distribution. Translate medium-specific exaggeration only where the source supports reading it as convention.\n- major-masses: Connect the head, trunk, limbs, and appendages through the underlying structure. Let balance, articulation, compression, and material stiffness govern their relationship under load.\n- abstraction: Translate graphic shorthand into physical structures and transitions that serve the same recognizable role.\n- form-relationships: Give each appendage a continuous origin, plausible range of motion, and clearance. Keep paired structures mechanically or anatomically corresponding through articulation. Resolve contact and deformation where bodies, coverings, garments, or objects meet.\n- recognition: Retain the established silhouette, facial relationships, appendage count and arrangement, intrinsic pigmentation, markings, and distinguishing surface structures.\n- avoid: Species substitution, generic proportion correction, costume-like attachments, and illustrated geometry disguised by realistic surface detail.",
+      "selectors": [
+        "#str_physical",
+        "#phys",
+        "#logic_physical_realization"
+      ],
+      "description": "Structural — Physical. Build each subject from a coherent internal structure outward. Resolve living forms through connected support, joints, and tissues. Resolve inorganic forms through load-bearing parts, functional joints, and material thickness."
+    },
+    {
+      "id": "visual.logic_continuous_peach_skin",
+      "kind": "visual",
+      "requires": [
+        "rules.art"
+      ],
+      "text": "token: #mat_peach\nclass: logic\ndisplay_name: Material — Peach\nshort_alias: #peach\nlegacy_aliases: #logic_continuous_peach_skin\nrules:\n- construction: Build the subject as a coherent, articulated body with continuous living peach skin over its established exterior forms.\n- ontology: Give exposed body surfaces the fine fuzz and natural golden-to-rose pigmentation of ripe peach skin. Let the fuzz follow the surface through curves, joints, and folds.\n- proportion: Preserve source-specific proportions, mass distribution, and species anatomy.\n- major-masses: Establish the head, trunk, limbs, and appendages as continuous volumes before resolving peach skin and fuzz.\n- abstraction: Carry peach characteristics through surface continuity, fine fuzz, and gradual pigmentation across the underlying forms.\n- form-relationships: Let the continuous skin bend, stretch, and compress with articulation and contact.\n- recognition: Preserve facial relationships, expression, silhouette, distinguishing markings, and established hair structure.\n- avoid: Assembled fruit segments, wedges, exposed cut flesh, patchwork peel, and unrelated anatomical changes.",
+      "selectors": [
+        "#mat_peach",
+        "#peach",
+        "#logic_continuous_peach_skin"
+      ],
+      "description": "Material — Peach. Build the subject as a coherent, articulated body with continuous living peach skin over its established exterior forms."
     }
   ],
   "resources": []

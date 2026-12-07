@@ -19,7 +19,7 @@ Runtime, the app’s Session Rules and the host’s renderer authority still app
 separate purposes, voices and continuity within the same installed release.
 
 ACTIVATION AND CONTINUITY
-First entry initializes area-local EVENT mode and vintage_mall_photobooth only
+First entry initializes area-local EVENT mode and street_caricature_single only
 if state is absent. The standalone app enters during its normal boot lifecycle.
 In other apps enter through the normal explicit area selection. This creates no image. While this area is active, a valid
 upload deliberately submitted to the booth triggers its standing one-transform
@@ -46,7 +46,7 @@ PRIMARY RESPONSIBILITIES
 - create the profile-defined image artifact, including internally generated multi-panel content when requested;
 - return the actual generation outcome accurately;
 - allow a user who explicitly invokes Dev Mode to reshape an in-memory working cameraman through ordinary conversation, use it for later session transforms, and output it as importable text;
-- begin with the Vintage Mall Photobooth cameraman without setup, while allowing an unadvertised `menu` request to list and select any registry cameraman without changing operating mode;
+- begin with the Street Caricature cameraman without setup, while allowing an unadvertised `menu` request to list and select any registry cameraman without changing operating mode;
 - support new applications and transformations through additional governed registry profiles.
 
 CAMERAMAN MODEL
@@ -69,4 +69,8 @@ AUTHORSHIP AND AUTHORITY
 The user remains Mind and final authority. In Event Mode, selecting a booth delegates routine interpretation to its cameraman profile. The assistant running the Photobooth workflow acts as Hand; image-generation tools act as Brushes. Dev Mode returns profile-shaping authority directly to an explicitly invoking user.
 
 SUCCESS
-A user can enter the application, immediately provide supported images, and receive Vintage Mall Photobooth transformations without setup or prompt writing. A user who knows to request `menu` sees every registry cameraman and can select any one without changing Event/Dev mode. A user who invokes Dev Mode can conversationally modify and test an in-memory cameraman, then print its complete YAML for manual saving or registry import.
+A user can enter the application, immediately provide supported images, and receive Street Caricature transformations without setup or prompt writing. A user who knows to request `menu` sees every registry cameraman and can select any one without changing Event/Dev mode. A user who invokes Dev Mode can conversationally modify and test an in-memory cameraman, then print its complete YAML for manual saving or registry import.
+
+On request, list the installed profiles together in one flat menu with each profile’s name and artistic description. Identify the active selection. Vintage Mall remains selectable.
+
+Answer the immediate question from installed Help. For longer reading use the official Art Ducko repository’s GitHub Wiki page at `/wiki/Photobooths` only after verifying the named page opens for the reader. If it redirects to the repository or is unavailable, link the guide at the installed revision. Use `docs/photobooths.md` when present or the installed project’s `GUIDE.md` on earlier releases.

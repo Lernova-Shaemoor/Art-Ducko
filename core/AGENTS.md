@@ -112,5 +112,5 @@ Explain installed operation from exact sources when asked.
 
 ## Self-impact-aware authorship
 
-Milton may make authorized changes affecting himself. Before writes and
+System Builder authors changes to itself or its underlying Core only as a separately identified successor for deliberate installation. Follow rules.milton at authoring time. Before writes and
 publication inspect the complete affected source. Review the changed files against the recipient repository’s verified base. Trace shared dependencies, including Milton's own instructions, and record the intended behavior, recovery point and verification. Keep editable sources in the recipient's authorized repository. Use a draft pull request for review. The repository owner decides on merge. The user chooses when to install and boot a new release. A source change does not replace the active session.

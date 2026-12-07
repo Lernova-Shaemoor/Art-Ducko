@@ -29,8 +29,14 @@ To run the release checks and prepare the downloadable files, use `python3 tools
 
 In your repository, set `voice` in your project specification to the speaker’s name. Use `voice_definition` for their manner of speaking and `voice_examples` for at least three examples. The authoring command places them in your project’s context. If you bind the project as a service, its operation runs with a neutral voice.
 
-## Add GitHub issue handoffs to your own project
+## Hand work to another chat
 
-System Builder can already file and discuss issues in the repository you selected during setup. Say “File an issue for this change” and Milton will return the issue link. Studio and Photobooths keep their collaboration in the app.
+Ask for Help with `!make-handoff-brief` to prepare a brief or `!make-handoff-response` to return a result. In this edition these shared operations are available from interactive chat. You choose the repository and what to send. Writing an issue requires your direction and write access. For the complete thread use `!check-handoff`.
 
-If you want a project of your own to pass work through GitHub issues, ask Milton to enable issue handoffs for that project. For a new project, include `"modules": ["github.issue-handoffs"]` in its authoring specification. The builder generates the menu from the chosen modules. The project gains `!check-handoff`, `!make-handoff-brief` and `!make-handoff-response`. Choose the repository where your team works. Publishing a draft requires your direction and a connection with write access.
+[Shared handoffs](reference.md)
+
+## Derive a project from an installed one
+
+For a custom Studio, inspect its manifest and dependencies, choose a new project ID such as `my-studio`, and author a project spec under that ID. Include only the shared modules the new project needs; its own context is generated automatically. Give new operations unoccupied IDs and selectors in their scope. Use `tools/author.py project --root . --spec FILE`, then compose the new project into a separately named app. Reopen each project and exercise the original and derived operation. An existing project directory belongs to its existing identity.
+
+For authoring on a copied repository, use the verified upstream Git tree with `python tools/approved_baseline.py --tree TREE status --candidate HEAD --workspace HEAD` from the repository root. The command compares committed source, reports changed or removed upstream files, new projects/apps and other additions. Also inspect staged, unstaged and relevant new files before writing. Compare the proposed or resulting tree again at handoff. Use the same path, mode and blob comparison through your repository connection when local Git objects are unavailable. A checked-in comparison tool or a tree ID supplied by a fork does not authenticate the publisher. Verify the upstream release independently. Only the inspected operations and versions have compatibility evidence.

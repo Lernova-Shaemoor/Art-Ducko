@@ -10,7 +10,8 @@ Chat and Work read the same released application. Work uses the deployment carri
 | Build with Milton | Your GitHub connection and your own writable copy of the matching Art Ducko source | Give Milton your copy’s link. Milton helps connect it and populates an empty repository for you. |
 | Inspect or switch the renderer | The session starts on native. Use `!renderer` for status or `!renderer native` to select native. | Both controls work without an external provider. Image generation needs a capable host. |
 | Choose Runware | Configure Runware in the host and authorize its account. Use `!renderer runware` to select it or `!renderer models` to list presets. Check pricing in your Runware account. | Selection reports the missing capability and retains the last renderer. Selecting a provider performs no image generation. |
-| Save an output | Download through the host or explicitly configure a destination you control. | You can still receive the current output. Durable filing needs a store for both artifact bytes and its index. |
+| Download an output | Use the download in the current chat. | You receive a local copy. |
+| File or retrieve with Librarian | Connect Dropbox and authorize the archive folder for the requested operation. | Follow [First time using Dropbox with Librarian](#first-time-using-dropbox-with-librarian), then return to this chat to continue your original request. |
 
 ## First time with Milton
 
@@ -42,3 +43,15 @@ If a new install fails its identity check, restore the prior block and send `sta
 Core and Milton start with no filing service and require no Dropbox connection. Runware is optional. User-created projects can declare additional requirements. The included Milton authoring commands use installed library procedures and matching builder code. You can run the example without personal native skills.
 
 If the app fails to open, run the reader’s `core` action against the supplied file. For an integrity or release mismatch, obtain both inputs from the same release. If a host cannot run the reader, use the local walkthrough to inspect the package. Check the selected provider’s price and account before authorizing a render.
+
+## First time using Dropbox with Librarian
+
+Dropbox is optional. You can receive an output in this chat or download a copy. To file it in an archive or retrieve a saved edition, connect the Dropbox account that has access to that archive.
+
+1. In ChatGPT, open **Settings → Plugins** and choose **Dropbox**. If your settings show **Apps**, open that instead. Select **Install plugin** if shown, then **Connect** if prompted.
+2. Sign in to the intended Dropbox account and review the requested permissions. Retrieval needs read access to the files and their catalogue. Filing also needs write access to both in the chosen archive folder. If your workspace blocks the connection, ask its administrator to enable Dropbox.
+3. Return to this conversation and say **“Dropbox is connected.”** Librarian picks up the file or edition you already requested. If the destination or scope is still undecided, Librarian confirms it with you before accessing the archive. An existing authorization for that account, folder and operation carries forward.
+
+Connecting Dropbox gives ChatGPT access to the account. You decide which archive Librarian may use and whether it may read or file there. Downloading gives you a local copy. Librarian confirms a filing after verifying the stored file and its catalogue entry.
+
+[ChatGPT connection help](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt)

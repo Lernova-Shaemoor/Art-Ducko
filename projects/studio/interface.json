@@ -220,6 +220,7 @@
   },
   "visuals": {
     "visual.logic_toon": [
+      "#ill_toon",
       "#logic_toon",
       "#toon",
       "#toon_logic"
@@ -227,52 +228,63 @@
     "visual.logic_doll": [
       "#doll",
       "#doll_logic",
-      "#logic_doll"
+      "#logic_doll",
+      "#mat_doll"
     ],
     "visual.logic_structural_sketch": [
       "#logic_structural_sketch",
       "#skch",
-      "#sketch_logic"
+      "#sketch_logic",
+      "#str_sketch"
     ],
     "visual.logic_clean_toon": [
       "#cleantoon_logic",
       "#cton",
+      "#ill_cleantoon",
       "#logic_clean_toon"
     ],
     "visual.logic_selective_detail": [
       "#logic_selective_detail",
       "#painterly",
-      "#sdet"
+      "#sdet",
+      "#str_selectivedetail"
     ],
     "visual.logic_elegant_illustrative": [
       "#eleg",
+      "#ill_elegant",
       "#logic_elegant_illustrative"
     ],
     "visual.logic_calcitic_marble": [
       "#cmar",
-      "#logic_calcitic_marble"
+      "#logic_calcitic_marble",
+      "#mat_calciticmarble"
     ],
     "visual.logic_fruit_body": [
       "#fruit",
       "#fruity",
-      "#logic_fruit_body"
+      "#logic_fruit_body",
+      "#mat_fruitbody"
     ],
     "visual.style_graphite_sketch": [
+      "%drw_graphitesketch",
       "%graph",
       "%graphite",
       "%style_graphite_sketch"
     ],
     "visual.style_gesso_pencil": [
+      "%drw_gessopencil",
       "%gesso_pencil",
       "%gpen",
       "%style_gesso_pencil"
     ],
     "visual.style_new_flat_ink": [
+      "%gfx_newflatink",
       "%new_flat_ink",
       "%nfi",
       "%style_new_flat_ink"
     ],
     "visual.style_vapor_shape_ink": [
+      "%gfx_vaporshape",
       "%style_vapor_shape_ink",
       "%vapor_shape_ink",
       "%vsi"
@@ -280,9 +292,11 @@
     "visual.style_baroque_oil": [
       "%baroq",
       "%oil_baroque",
+      "%pnt_baroqueoil",
       "%style_baroque_oil"
     ],
     "visual.style_photo_real": [
+      "%pho_camerareal",
       "%photo",
       "%style_photo_real"
     ],
@@ -291,39 +305,47 @@
       "%cleantoon",
       "%cltn",
       "%flattoon",
+      "%gfx_cleantoon",
       "%style_clean_toon"
     ],
     "visual.style_atelier_sable": [
       "%atelier_sable",
+      "%pnt_ateliersable",
       "%sable",
       "%style_atelier_sable"
     ],
     "visual.style_atelier_argent": [
       "%argen",
       "%atelier_argent",
+      "%pnt_atelierargent",
       "%style_atelier_argent"
     ],
     "visual.style_comic_flat_ink": [
       "%comic",
+      "%gfx_comicflatink",
       "%legacy_comic",
       "%og_comic",
       "%style_comic_flat_ink"
     ],
     "visual.style_preparatory_color_sketch": [
+      "%drw_colorstudy",
       "%pcs",
       "%style_preparatory_color_sketch"
     ],
     "visual.style_black_ink_line": [
       "%ink",
+      "%ink_blackline",
       "%inkline",
       "%style_black_ink_line"
     ],
     "visual.style_casting_scan": [
       "%casting_scan",
       "%cscan",
+      "%gfx_castingscan",
       "%style_casting_scan"
     ],
     "visual.style_promo_flat_ink": [
+      "%gfx_promoflatink",
       "%pfi",
       "%promo_flat_ink",
       "%style_promo_flat_ink"
@@ -331,63 +353,76 @@
     "visual.style_orpen_oil": [
       "%orpen",
       "%orpen_oil",
+      "%pnt_orpenoil",
       "%style_orpen_oil"
     ],
     "visual.style_calligraphic_marker_ink": [
       "%cmi",
+      "%ink_calligraphicmarker",
       "%style_calligraphic_marker_ink"
     ],
     "visual.style_toon_oil": [
       "%acg",
+      "%pnt_toonoil",
       "%style_toon_oil",
       "%toil",
       "%toon_oil"
     ],
     "visual.style_ink_watercolor_hierarchy": [
+      "%ink_inkwash",
       "%iwash",
       "%style_ink_watercolor_hierarchy"
     ],
     "visual.style_colored_graphite": [
       "%avel",
       "%avelune",
+      "%drw_coloredgraphite",
       "%style_colored_graphite"
     ],
     "visual.style_softprint": [
+      "%gfx_softprint",
       "%softprint",
       "%sprnt",
       "%style_softprint"
     ],
     "visual.style_vintage_silver_print": [
+      "%pho_silverprint",
       "%silver",
       "%style_vintage_silver_print",
       "%vintage_silver_print"
     ],
     "visual.style_glaze_cel": [
       "%gcel",
+      "%gfx_glazecel",
       "%glaze_cel",
       "%style_glaze_cel"
     ],
     "visual.style_period_comic_halftone": [
+      "%gfx_comichalftone",
       "%pch",
       "%style_period_comic_halftone"
     ],
     "visual.style_man_ray_experimental_silver": [
       "%manray",
+      "%pho_experimentalsilver",
       "%style_man_ray_experimental_silver"
     ],
     "visual.style_surreal_darkroom": [
       "%mr3",
+      "%pho_surrealdarkroom",
       "%sdark",
       "%style_surreal_darkroom",
       "%style_surreal_darkroom_intervention"
     ],
     "visual.style_brushed_naturalism": [
       "%brnat",
+      "%pnt_brushednaturalism",
       "%style_brushed_naturalism"
     ],
     "visual.style_impasto_relief": [
       "%impast",
       "%impasto",
+      "%pnt_impastorelief",
       "%style_impasto_relief"
     ],
     "visual.handling_merge": [
@@ -398,6 +433,62 @@
     ],
     "visual.handling_none": [
       "@none"
+    ],
+    "visual.style_watercolor": [
+      "%pnt_watercolor",
+      "%wcol"
+    ],
+    "visual.style_charcoal": [
+      "%char",
+      "%drw_charcoal"
+    ],
+    "visual.style_cinematic_anime_realism": [
+      "%cinar",
+      "%gfx_cinematicanime",
+      "%style_cinematic_anime_realism"
+    ],
+    "visual.style_everyday_snapshot": [
+      "%pho_snapshot",
+      "%snap",
+      "%style_everyday_snapshot"
+    ],
+    "visual.logic_external_form": [
+      "#form",
+      "#form_logic",
+      "#logic_external_form",
+      "#str_externalform"
+    ],
+    "visual.logic_natural_human_form": [
+      "#fig_naturalhumanform",
+      "#logic_natural_human_form",
+      "#natural_human_form",
+      "#nhform"
+    ],
+    "visual.logic_idealized_figure": [
+      "#fig_idealized",
+      "#ideal",
+      "#idealized_figure",
+      "#logic_idealized_figure"
+    ],
+    "visual.logic_hardware_body": [
+      "#hbody",
+      "#logic_hardware_body",
+      "#mat_hardwarebody"
+    ],
+    "visual.logic_identity_faithful_organic": [
+      "#idorg",
+      "#logic_identity_faithful_organic",
+      "#str_identityorganic"
+    ],
+    "visual.logic_physical_realization": [
+      "#logic_physical_realization",
+      "#phys",
+      "#str_physical"
+    ],
+    "visual.logic_continuous_peach_skin": [
+      "#logic_continuous_peach_skin",
+      "#mat_peach",
+      "#peach"
     ]
   },
   "workflows": [
@@ -409,20 +500,20 @@
   "details": {
     "!change-color": {
       "inputs": "target image; color-reference image",
-      "outputs": "",
+      "outputs": "target image with adjusted organic colour",
       "operands": "required=2; roles=$target,$source; omission=error",
       "aliases": "!chroma"
     },
     "!change-detail": {
       "inputs": "source image; optional output size, region emphasis, and explicit call budget",
       "outputs": "lossless PNG; preview; enhancement and fallback summary; retained processing records",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": ""
     },
     "!change-image": {
       "inputs": "anchor image; optional logic, style, handling, and compatible art direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "the revised image",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!transform"
     },
     "!change-marks": {
@@ -434,25 +525,25 @@
     "!change-painting": {
       "inputs": "current canvas; paint action; visual style; optional observational reference",
       "outputs": "next canvas image",
-      "operands": "required=1; roles=$canvas; optional=$reference; omission=$z",
+      "operands": "required=1; roles=$canvas; optional=$reference; omission=$current",
       "aliases": "!paintpass"
     },
     "!change-pixel-art": {
       "inputs": "editable pixel master or verified paired export; requested correction",
       "outputs": "new pixel-project revision; indexed PNG; preview; preservation comparison",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": ""
     },
     "!change-sketch": {
       "inputs": "one selected image",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "one clean source-visible sketch",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!bsketch"
     },
     "!change-terminal-art": {
       "inputs": "editable terminal master or verified paired export; requested correction",
       "outputs": "new character-grid revision; actual TXT or ANSI stream; decoded preview; preservation comparison",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": ""
     },
     "!check-image-call": {
@@ -464,79 +555,79 @@
     "!check-painting": {
       "inputs": "current canvas or initial source image; optional observational reference and stage direction",
       "outputs": "next painting action",
-      "operands": "required=1; roles=$canvas; optional=$reference; omission=$z",
+      "operands": "required=1; roles=$canvas; optional=$reference; omission=$current",
       "aliases": "!paintreview"
     },
     "!make-ad": {
       "inputs": "editorial cover image; optional advertisement direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a single-page magazine advertisement",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!ad"
     },
     "!make-ascii": {
       "inputs": "source image; optional crop, width, aspect, character ramp, contour, shading, background, detail, contrast, and brightness direction",
       "outputs": "ASCII art block",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!ascii_study"
     },
     "!make-candidates": {
-      "inputs": "",
-      "outputs": "",
+      "inputs": "casting brief with desired subject traits",
+      "outputs": "a compact set of distinct candidate descriptions",
       "operands": "required=0",
       "aliases": "!cc"
     },
     "!make-caricature": {
       "inputs": "anchor image; optional scene, moment, pose, expression, camera, wardrobe, prop, and dimensions direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a personality-led caricature portrait",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!cari"
     },
     "!make-cartoon": {
       "inputs": "input image; optional dimensions direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a flat cartoon character image",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!tooner"
     },
     "!make-casting-grid": {
-      "inputs": "",
-      "outputs": "",
+      "inputs": "three existing casting candidate descriptions",
+      "outputs": "a side-by-side casting strip",
       "operands": "required=0",
       "aliases": "!cc_grid"
     },
     "!make-cinema-poster": {
       "inputs": "one or more anchor images; optional title, tagline, genre, tone, logic, style, billing, format, and art direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; optional=additional bound sources; omission=$z",
+      "outputs": "a fictional theatrical poster",
+      "operands": "required=1; roles=$source; optional=additional bound sources; omission=$current",
       "aliases": "!cine"
     },
     "!make-collectible": {
       "inputs": "subject anchor image; optional package-style anchor and packaging direction",
-      "outputs": "",
-      "operands": "required=1; roles=$subject; optional=$package_style; omission=$z",
+      "outputs": "a fictional boxed collectible image",
+      "operands": "required=1; roles=$subject; optional=$package_style; omission=$current",
       "aliases": "!boxed"
     },
     "!make-cover": {
       "inputs": "anchor image; optional issue, cover-line, scene, styling, and caricature direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a vertical illustrated magazine cover",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!cover"
     },
     "!make-dream": {
       "inputs": "anchor image; optional dimensions and compatible emphasis",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a symbolic dream image built from source motifs",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!surreal"
     },
     "!make-engraving": {
       "inputs": "anchor image; optional composition, view, format, ink, tone, backing, support, vertical-pattern, ornament, and coherence direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "an intaglio-style print",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!engravew"
     },
     "!make-face-calibration": {
       "inputs": "selected image or $spec",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a standardized square face reference",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!face"
     },
     "!make-field": {
@@ -554,18 +645,18 @@
     "!make-flow": {
       "inputs": "source image; optional region emphasis and guide detail",
       "outputs": "self-contained form-flow SVG; matching JSON manifest; inspection findings",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": ""
     },
     "!make-graphic-poster": {
       "inputs": "anchor image; optional poster direction, logic, style, handling, and dimensions",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a graphic poster with a typographic hierarchy",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!posterize"
     },
     "!make-group-scene": {
       "inputs": "art-ducko.scene-spec/v1; labelled figure images for anchored or externally-required roles",
-      "outputs": "",
+      "outputs": "a scene showing the specified figures together",
       "operands": "required=anchored or externally-required figure labels; roles=labelled figure bindings; omission=error",
       "aliases": "!mscene"
     },
@@ -577,8 +668,8 @@
     },
     "!make-identity-study": {
       "inputs": "$spec",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a rendered full-subject identity study",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!identity"
     },
     "!make-logic-definition": {
@@ -590,7 +681,7 @@
     "!make-logic-profile": {
       "inputs": "one source image",
       "outputs": "one adequate existing canonical #logic token with short alias, or one Visual Definition Contract block and one task-local session binding",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!extract-logic"
     },
     "!make-outfit": {
@@ -613,26 +704,26 @@
     },
     "!make-portrait": {
       "inputs": "anchor image; optional ink, view, tone, backing, support, pattern, ornament, and coherence direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a square engraved portrait",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!engravep"
     },
     "!make-pose-sheet": {
       "inputs": "selected sketch image",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a pose sheet preserving the character’s likeness",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!poses"
     },
     "!make-reveal": {
       "inputs": "selected image; declared read; optional drawn-media style, location, orientation, intensity, and dimensions direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "an image clarifying the declared form",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!para"
     },
     "!make-scene": {
       "inputs": "art-ducko.scene-spec/v1 specification; figure binding when required",
-      "outputs": "",
-      "operands": "required=0 for environment, 1 for anchored or externally-required single-figure; roles=$figure; omission=$z only when a figure is required",
+      "outputs": "one scene matching the specification",
+      "operands": "required=0 for environment, 1 for anchored or externally-required single-figure; roles=$figure; omission=$current only when a figure is required",
       "aliases": "!scene_prop"
     },
     "!make-scene-spec": {
@@ -644,13 +735,13 @@
     "!make-scene-spec-from-image": {
       "inputs": "one source image containing a readable multi-figure scene; optional extraction adjustments",
       "outputs": "one production-ready labelled multi-figure scene specification",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!mextract, !multi_scene_extract, !scene_extract"
     },
     "!make-scopefit-spec": {
       "inputs": "one image with evidence for the selected feature/object; optional requested scope or resolved field; wardrobe inference and garment focus supported",
       "outputs": "one compact SCOPEFIT invocation specification, or multiple specifications when split-piece analysis is requested",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!scopefit-from-image, !sfi, !sf-image, !scopefit-image"
     },
     "!make-specialist-request": {
@@ -661,8 +752,8 @@
     },
     "!make-spread": {
       "inputs": "completed editorial cover image; optional article and spread direction",
-      "outputs": "",
-      "operands": "required=1; roles=$source; omission=$z",
+      "outputs": "a horizontal editorial feature spread",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!interior"
     },
     "!make-style-definition": {
@@ -674,19 +765,19 @@
     "!make-style-profile": {
       "inputs": "one source image",
       "outputs": "one adequate existing canonical %style token with short alias, or one Visual Definition Contract block and one task-local session binding",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!extract-style"
     },
     "!make-subject-spec": {
-      "inputs": "",
+      "inputs": "a subject brief in ordinary language",
       "outputs": "$spec",
       "operands": "required=0",
       "aliases": "!gen"
     },
     "!make-subject-spec-from-image": {
-      "inputs": "",
+      "inputs": "one image with a readable subject and optional notes",
       "outputs": "$spec",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": "!img2spec"
     },
     "!make-terminal-art": {
@@ -698,7 +789,7 @@
     "!make-wardrobe-spec": {
       "inputs": "one inspectable source image; unambiguous wardrobe or figure-role selection; optional source-supported notes",
       "outputs": "one complete art-ducko.wardrobe-spec/v1 artifact, or an explicit no-wardrobe finding; evidence limits and use readiness",
-      "operands": "required=1; roles=$source; omission=$z",
+      "operands": "required=1; roles=$source; omission=$current",
       "aliases": ""
     },
     "!make-workflow": {
@@ -710,17 +801,17 @@
     "!select-workflow": {
       "inputs": "one bound art-ducko.studio-workflow/v1 artifact or exact installed Workflow handle; scope prose and role-labelled inputs as declared by that Workflow",
       "outputs": "selected live Workflow state and its next permitted operation, or precise entry blockers",
-      "operands": "required=1; roles=$workflow; omission=$z",
+      "operands": "required=1; roles=$workflow; omission=$current",
       "aliases": ""
     },
     "!transfer $reference $anchor <domains>": {
       "inputs": "reference artifact; anchor artifact; interpretable free-form visual domain prose",
-      "outputs": "one transferred image; successful return=$z",
-      "operands": "required=2; roles=$reference,$anchor; omission=$r,$z",
+      "outputs": "one transferred image; successful return=$current",
+      "operands": "required=2; roles=$reference,$anchor; omission=$reference,$current",
       "aliases": "!change-domains, !stance, !outfit"
     },
     "bind $name": {
-      "inputs": "exactly one supplied artifact, or the current $z image; one valid binding name",
+      "inputs": "exactly one supplied artifact, or the current $current image; one valid binding name",
       "outputs": "one task-local artifact binding",
       "operands": "required=0; binding-target=$name",
       "aliases": ""

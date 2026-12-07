@@ -113,6 +113,9 @@ def notes(source, release, repository, tag, commit, run):
         if app in product_names:
             title = f'{title} {version}'
         sections.append(f'### {title}')
+        guide = {'art-ducko-studio': 'studio', 'art-ducko-photobooths': 'photobooths', 'system-builder': 'system-builder'}.get(app)
+        if guide and (source / 'docs' / (guide + '.md')).is_file():
+            sections.append(f'[Read the app guide](https://github.com/{repository}/blob/{commit}/docs/{guide}.md)')
         if speaker:
             sections.append(f'Open {title} to work with {speaker}.')
         sections.append('```text\n' + instructions(repository, tag, commit, app) + '\n```')

@@ -98,6 +98,9 @@ def record_check(record):
         require(record['selectors'] and record['description'].strip(), 'missing public help: ' + record['id'])
 
 
+HANDOFF_MODULES = ('common.exchange', 'github.issue-handoffs')
+
+
 def command_metadata(record):
     if record['kind'] == 'skill':
         selector = 'bind' if record['id'] == 'skill.bind' else '!' + record['id'].removeprefix('skill.')
@@ -424,6 +427,7 @@ def read_sources(root=ROOT, *, all_projects=False, app=None, binding=None, entry
     if app['services']:
         required_modules.add('runtime.services')
     if entry == 'main':
+        required_modules.update(name for name in HANDOFF_MODULES if name in native)
         if 'rendering.transport' in native:
             required_modules.add('rendering.transport')
         # The system voice directory belongs to the architecture independently of area casts.
@@ -712,6 +716,7 @@ def construct(root=ROOT, validate=None, *, app_id=None, core=None, project_id=No
     area_modules = {m for a in mounted for m in work_projects[a]['modules']}
     area_modules.update(system_voice_modules(work_modules))
     area_modules.update(('voice.default', 'rendering.transport'))
+    area_modules.update(name for name in HANDOFF_MODULES if name in work_modules)
     if app['services']:
         area_modules.add('runtime.services')
     work_modules = {m: v for m, v in work_modules.items() if m in area_modules}
@@ -839,6 +844,11 @@ def compile_catalogue(area, manifest, interface, modules, additions, voice_route
             library_metadata[module]['bundle_bytes'][bundle] = amount
             library_metadata[module]['bundle_instruction_bytes'][bundle] = instructions
     commands = [command_metadata(r) for r in records.values() if r['kind'] in {'skill', 'workflow'}]
+    groups = {}
+    for command in commands:
+        module = locations[command['id']]['module']
+        if module not in HANDOFF_MODULES:
+            groups.setdefault(module, []).append(command['selector'])
     definitions = [{'id': identity, 'kind': loc['kind'], 'selectors': loc['selectors'],
                     'description': loc['description']} for identity, loc in locations.items()
                    if loc['selectors'] and loc['kind'] not in {'skill', 'workflow'}]
@@ -847,7 +857,7 @@ def compile_catalogue(area, manifest, interface, modules, additions, voice_route
                     if visible or s in selectors or s in tokens}
     mission = {'mission': manifest['mission']} if 'mission' in manifest else {}
     return dict(workspace=manifest['id'], **mission, records=locations, selectors=selectors, tokens=tokens,
-                commands=commands, definitions=definitions, help=help_details, libraries=library_metadata)
+                commands=commands, command_groups=groups, definitions=definitions, help=help_details, libraries=library_metadata)
 
 
 def compile_app(config, sources, additions, core, statements, release, binding, archives, *, notices, entry='main', initial_area=None):
@@ -873,6 +883,8 @@ def compile_app(config, sources, additions, core, statements, release, binding, 
     catalogues = {}
     voice_routes = system_voice_selectors(modules) if entry == 'main' else {}
     app_modules = ['runtime.services'] if 'runtime.services' in modules else []
+    handoffs = [name for name in HANDOFF_MODULES if entry == 'main' and name in modules]
+    app_modules.extend(handoffs)
     if entry == 'main' and 'rendering.transport' in modules:
         app_modules.append('rendering.transport')
     if entry == 'main':
@@ -883,7 +895,9 @@ def compile_app(config, sources, additions, core, statements, release, binding, 
         catalogues['@app'] = dict(id='@app', title='App voices and controls' if voice_routes else 'App service controls',
                                   voice=default_voice, description='', aliases=[], modules=app_modules,
                                   entry='voice.default' if entry == 'main' else 'contract.runtime-services', opening=[])
-        interfaces['@app'] = {'commands': {}, 'visuals': {}, 'workflows': []}
+        shared = {r['id']: sorted(r['selectors']) for name in handoffs
+                  for r in modules[name]['records'].values() if r['kind'] == 'skill'}
+        interfaces['@app'] = {'commands': shared, 'visuals': {}, 'workflows': []}
     catalogues.update(projects)
     module_keys = {m: hashlib.sha256(encoded(value)).hexdigest() for m, value in modules.items()}
     qualification = {}
@@ -904,7 +918,7 @@ def compile_app(config, sources, additions, core, statements, release, binding, 
             qualification[area] = component_key('verified-area', key.name) if key else None
         locations = body['records']
         for selector, identity in body['selectors'].items():
-            if visible or area == '@app' and (identity in voice_routes or locations[identity]['module'] == 'rendering.transport'):
+            if visible or area == '@app' and (identity in voice_routes or locations[identity]['module'] in ('rendering.transport', *handoffs)):
                 routes[selector][locations[identity]['closure_sha256']].append(area)
         if visible:
             for selector, identity in body['tokens'].items():

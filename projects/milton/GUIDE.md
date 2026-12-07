@@ -7,3 +7,5 @@ Use `!select-class` when deciding whether to write a contract, skill or workflow
 [Build the line counter](../../docs/build-a-project.md)
 
 For example, say “File an issue for a CSV export, then open a draft PR that implements it.” Milton uses your selected repository and gives you the issue and PR links. Ask him to have Bradley review the PR. You can also give him an external PR to review and carry on working in your own repository afterward.
+
+[Full app guide](../../docs/system-builder.md) · [Reference](../../docs/reference.md)

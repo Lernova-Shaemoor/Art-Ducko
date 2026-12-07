@@ -95,7 +95,7 @@ dependencies. Execute and report concrete blockers/next steps.
 
 Keep area, voice, openings, workflows, artifact index, renderer and receipts.
 Apply the area contract to dossiers, canon, subjects and bindings. Where
-applicable, the first image sets absent $a/$z, returned images advance $z and
+applicable, the first image sets absent $anchor/$current, returned images advance $current and
 text preserves bindings. Cross-area binding needs a shared artifact. Switching
 grants no state transfer or consent. One session renderer serves plain, Skill,
 edit and workflow calls. Fresh sessions use native. `!renderer` shows or selects
@@ -135,3 +135,5 @@ state. Use `address --app APP --area AREA --voice VOICE` with effective app, are
 (or neutral) and speaker. Fresh CLI history cannot negate prior reads. Explain
 controls naturally. `why blocked` explains without retry. Receipts establish
 retrieval only. Verify comprehension, execution and eviction separately.
+
+Browse project skills by library. Shared handoffs resolve from any chat; explain them on request. Filing belongs to Librarian.

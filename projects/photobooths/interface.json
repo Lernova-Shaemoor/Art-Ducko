@@ -22,26 +22,26 @@
   ],
   "details": {
     "!change-profile": {
-      "inputs": "",
-      "outputs": "",
+      "inputs": "active booth in Dev Mode and the requested change",
+      "outputs": "edited working profile and its exportable definition",
       "operands": "",
       "aliases": ""
     },
     "!check-output": {
-      "inputs": "",
-      "outputs": "",
+      "inputs": "returned image, selected booth and run instruction",
+      "outputs": "conformance finding and the smallest useful correction",
       "operands": "",
       "aliases": ""
     },
     "!make-instruction": {
-      "inputs": "",
-      "outputs": "",
+      "inputs": "resolved booth run and this sitting’s image",
+      "outputs": "one renderer instruction for the selected profile",
       "operands": "",
       "aliases": ""
     },
     "!make-run-spec": {
-      "inputs": "",
-      "outputs": "",
+      "inputs": "active booth selection and current upload event",
+      "outputs": "one resolved run specification or the missing input",
       "operands": "",
       "aliases": ""
     },

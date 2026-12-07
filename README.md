@@ -2,19 +2,17 @@
 
 # Art Ducko
 
-Hand your AI this request:
+[Meet the apps, visit the Lounge and pick something to try](docs/art-ducko.md). When you have an app in mind, give your AI this request.
 
 > Open https://github.com/Lernova-Shaemoor/Art-Ducko and help me start Art Ducko.
 
-“Start Art Ducko” means **Art Ducko Studio**, the visual workspace with Iris. Say `area lounge` to join ICARUS and the six discussion members. Say `area studio` to return to Iris. For a different app, name it or describe what you want to do. **Art Ducko Photobooths** returns your portrait in the conversation. **Art Ducko System Builder** is the download for Milton for building projects or requesting an independent PR review. Each release lists the apps it actually ships.
+“Start Art Ducko” opens Studio with Iris. For Photobooths or System Builder, name the app or describe what you want to do.
 
-## Try the three apps
+## Releases and guides
 
-| Product | First session |
-| --- | --- |
-| Art Ducko Studio 1.0.0 | Tell Iris you want feedback on a drawing. Attach a drawing you own and ask where the viewer’s eye lands first. To discuss it with the panel, say `area lounge`. Return with `area studio`. |
-| Art Ducko Photobooths 1.0.0 | Ask Nika which booth profiles are available. Choose one, then send a photo you want transformed. Each new photo starts its own portrait. Download a result you want to keep. |
-| Art Ducko System Builder 1.0.0 | Ask Milton for `menu`. To build your first project, give him the link to your own development repository and ask for a tool that counts nonblank lines. |
+Choose a published release to see its included apps, installation blocks and verified downloads. Keep the setup block for the version you install. The guides in this edition describe Art Ducko 1.1.0.
+
+[Introduction](docs/art-ducko.md) · [Framework](docs/art-ducko-system.md) · [Studio](docs/studio.md) · [Photobooths](docs/photobooths.md) · [System Builder](docs/system-builder.md) · [Reference](docs/reference.md)
 
 ## Start an app in Work
 
@@ -51,6 +49,8 @@ The original 1,254 × 1,254 PNG is in the brand assets folder. Keep the proporti
 
 [Art Ducko logo](assets/brand/art-ducko-logo.png)
 
-## Reporting problems
+## Community
 
-For a problem with your copy, open an issue in your own repository and include the release version, what you tried and what happened. Report security concerns privately to the repository owner.
+External submissions are currently closed. You can make an extension in your own repository and keep local notes with the release version, steps and result.
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
