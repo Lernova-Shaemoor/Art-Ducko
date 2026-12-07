@@ -5,10 +5,6 @@ on:
     tags: ['art-ducko-*', '!art-ducko-app-*']
   workflow_dispatch:
     inputs:
-      package_tag:
-        description: Register an existing independent app release tag in GitHub Packages only
-        type: string
-        required: false
       app:
         description: Publish only this independent app ID (optional)
         type: string
@@ -22,7 +18,7 @@ permissions:
 jobs:
   qualify:
     if: >-
-      inputs.package_tag == '' && github.event.head_commit.message != 'Register Art Ducko app packages' && github.event.deleted != true &&
+      github.event.head_commit.message != 'Register Art Ducko app packages' && github.event.deleted != true &&
       (github.ref_type == 'tag' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
     runs-on: ubuntu-latest
     outputs:
@@ -109,7 +105,6 @@ jobs:
     concurrency: art-ducko-publication
     permissions:
       contents: write
-      packages: write
     env:
       APP_ID: ${{ needs.qualify.outputs.publish_app }}
       RELEASE_TAG: ${{ needs.qualify.outputs.release_tag }}
@@ -134,7 +129,6 @@ jobs:
           python tools/distribution.py "$files" "$layout" --repository "$GH_REPO" \
             --tag "$RELEASE_TAG" --commit "$commit" --run "$GITHUB_RUN_ID" --app "$APP_ID"
 
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           mapfile -t tags < "$layout/publish-order"
           for tag in "${tags[@]}"; do
             files="$layout/$tag"
@@ -172,36 +166,4 @@ jobs:
             if [[ "$draft" == true ]]; then
               gh release edit "$tag" --notes-file "$layout/$tag.md" --latest="$latest" --draft=false
             fi
-            if [[ "$tag" == art-ducko-app-* ]]; then
-              python tools/publish_app_package.py "$tag"
-            fi
           done
-
-  register_existing_app:
-    if: >-
-      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      ((github.event_name == 'workflow_dispatch' && inputs.package_tag != '') ||
-       (github.event_name == 'push' && github.event.head_commit.message == 'Register Art Ducko app packages'))
-    runs-on: ubuntu-latest
-    concurrency: art-ducko-publication
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Register the existing app download
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PACKAGE_TAG: ${{ inputs.package_tag }}
-        run: |
-          set -euo pipefail
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          if [[ -n "$PACKAGE_TAG" ]]; then
-            python tools/publish_app_package.py "$PACKAGE_TAG"
-          else
-            gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-              --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name | select(startswith("art-ducko-app-"))' > "$RUNNER_TEMP/app-tags"
-            while read -r tag; do
-              python tools/publish_app_package.py "$tag" < /dev/null
-            done < "$RUNNER_TEMP/app-tags"
-          fi
