@@ -8,6 +8,36 @@
 
 “Start Art Ducko” opens Studio with Iris. For Photobooths or System Builder, name the app or describe what you want to do.
 
+## Download an app
+
+### Art Ducko Studio
+
+[Download the app ZIP](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/download/art-ducko-app-6172742d6475636b6f2d73747564696f-1796663718-8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e/art_ducko_app_art-ducko-studio_1796663718.zip)
+
+Copy this block into **Project settings → Instructions**, save it, then open a new conversation and send `start`.
+
+```text
+On the first message in each new Work conversation, start art-ducko-studio from Lernova-Shaemoor/Art-Ducko.
+Installed tag art-ducko-app-6172742d6475636b6f2d73747564696f-1796663718-8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e, commit 7fcfdc63030cc9032880c10ac5ae33abd232c1fe. Use the authenticated GitHub connector to GET /repos/Lernova-Shaemoor/Art-Ducko/releases/tags/art-ducko-app-6172742d6475636b6f2d73747564696f-1796663718-8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e. Require that exact tag_name, a nonempty published_at, draft false and prerelease false. Through the same connection read the exact tag ref, peel annotated tags by object SHA and require the installed commit. If a check fails, stop before boot and report it. Read LAUNCH.md at that commit and follow it for app/art-ducko-studio. Keep this pin until I choose an upgrade or rollback.
+```
+
+**Manual setup:** Attach the same ZIP and use the [Art Ducko BOOT block](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/7fcfdc63030cc9032880c10ac5ae33abd232c1fe/BOOT.txt).
+
+### Art Ducko Photobooths
+
+[Download the app ZIP](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/download/art-ducko-app-6172742d6475636b6f2d70686f746f626f6f746873-1796663718-bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b/art_ducko_app_art-ducko-photobooths_1796663718.zip)
+
+Copy this block into **Project settings → Instructions**, save it, then open a new conversation and send `start`.
+
+```text
+On the first message in each new Work conversation, start art-ducko-photobooths from Lernova-Shaemoor/Art-Ducko.
+Installed tag art-ducko-app-6172742d6475636b6f2d70686f746f626f6f746873-1796663718-bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b, commit 7fcfdc63030cc9032880c10ac5ae33abd232c1fe. Use the authenticated GitHub connector to GET /repos/Lernova-Shaemoor/Art-Ducko/releases/tags/art-ducko-app-6172742d6475636b6f2d70686f746f626f6f746873-1796663718-bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b. Require that exact tag_name, a nonempty published_at, draft false and prerelease false. Through the same connection read the exact tag ref, peel annotated tags by object SHA and require the installed commit. If a check fails, stop before boot and report it. Read LAUNCH.md at that commit and follow it for app/art-ducko-photobooths. Keep this pin until I choose an upgrade or rollback.
+```
+
+**Manual setup:** Attach the same ZIP and use the [Art Ducko BOOT block](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/7fcfdc63030cc9032880c10ac5ae33abd232c1fe/BOOT.txt).
+
+**System Builder** ships with Core in the [foundation release](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.1.1).
+
 ## Releases and guides
 
 Choose a published release to see its included apps, installation blocks and verified downloads. Keep the setup block for the version you install. The guides in this edition describe Art Ducko 1.1.1.
@@ -26,20 +56,7 @@ Choose a published release to see its included apps, installation blocks and ver
 
 On GitHub, open **Actions → Build and publish Art Ducko → Run workflow** and enter the application ID in the optional app field. A run with an app ID publishes only that app. A default-branch commit with the complete message `Publish app <app-id>` requests the same operation. Before publishing changes, run `python3 tools/build_release.py --record-timestamps --output new-downloads` with a fresh output directory and commit the updated `release.json`. It remembers each package checksum and its original filename timestamp. Identical ZIPs keep their names, including after a rollback. Changed bytes get a fresh seconds timestamp for that package. Ordinary publication checks these records. Download its ZIP and SHA256SUMS from the app’s release page. Keep that page’s installation block for rollback. A foundation release links to the app versions qualified with it.
 
-## Build an app from source
-
-Tell your AI “Build and verify Art Ducko Studio” or name another app. Use a clean checkout of a tag that includes that app, Python 3.11 or newer on Linux, and a new output directory. To build and verify every shipped download from the repository root, run:
-
-```sh
-python3 tools/qualify.py --output downloads
-(cd downloads && sha256sum --check SHA256SUMS)
-```
-
-The requested app’s file is `downloads/art_ducko_app_<app-id>_<epoch>.zip`. Match the app to its manifest under `apps/`. Return the actual filename and its SHA-256 from `downloads/SHA256SUMS` after verification.
-
-To build your own project with Milton, start System Builder and give him your repository link. To request a review, give him the pull request link. Its repository is the review target. Your build project stays selected.
-
-[Host setup](docs/hosts/setup.md) · [Build your first project](docs/build-a-project.md) · [Architecture](docs/architecture.md)
+[Build an app from source](docs/build-from-source.md)
 
 ## Sharing a project
 
