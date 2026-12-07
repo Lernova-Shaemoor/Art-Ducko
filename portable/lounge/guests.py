@@ -1,5 +1,6 @@
 """Resolve a Lounge participant from the pinned app. Session state belongs to ICARUS."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -66,7 +67,7 @@ def available(reader, workspace, *, qualifier='', spelling=None):
         groups.setdefault(key, []).append(row)
     people = []
     for sources in groups.values():
-        if spelling is not None:
+        if spelling is not None and not hasattr(reader, 'workspace_collections'):
             scoped = (r for r in sources if not qualifier or r['source'] == qualifier or
                       (qualifier == '@app' and r['owner'] == qualifier))
             if not any(spelling == name.casefold() for r in scoped for name in [r['participant'], *r['aliases']]):
@@ -79,6 +80,34 @@ def available(reader, workspace, *, qualifier='', spelling=None):
                        'source_ids': sorted({r['participant_id'] for r in sources}),
                        'aliases': sorted({name for r in sources for name in [r['participant'], *r['aliases']]} -
                                          {primary['participant']})})
+    if hasattr(reader, 'workspace_collections'):
+        view = reader.workspace_collections.view()
+        roster = next((r for r in view['items'].values() if r['kind'] == 'roster'), None)
+        if roster:
+            # A former resident is still available by explicit invitation.
+            selected = []
+            for member in roster['value']['members']:
+                if 'installed' in member:
+                    identity = reader.project_catalogue(LOUNGE)['selectors'][member['installed']]
+                    chosen = next(row for row in people if row['record'] == identity)
+                    selected.append({**chosen, 'roster_id': member['installed']})
+                else:
+                    key = reader.workspace_collections.owner
+                    seat = 'workspace-' + hashlib.sha256(key.encode()).hexdigest() + '::' + member['id']
+                    selected.append(dict(participant=member['name'], participant_id=seat, membership='core',
+                                         aliases=[], owner=LOUNGE, record=member['id'], source='personal',
+                                         roster_id='personal:' + member['id'],
+                                         sources=['personal'], source_ids=[seat], personal=member))
+            selected_ids = {r['participant_id'] for r in selected}
+            people = selected + [{**r, 'membership': 'guest' if r['membership'] == 'core' else r['membership']}
+                                 for r in people if r['participant_id'] not in selected_ids]
+        if spelling is not None:
+            people = [row for row in people if (not qualifier or qualifier in row['sources']) and
+                      spelling in {s.casefold() for s in (row['participant'], *row['aliases'])}]
+            for row in people:
+                row['selection'] = view['selection']
+                row['known_facts'] = [rel['fact'] for rel in roster['value']['relationships']
+                                      if row.get('roster_id') in rel['known_to']] if roster else []
     # Earlier embedded readers keep the app release in their combined core.
     release = reader.release if hasattr(reader, 'release') else reader.core['release']
     return {'mode': 'lounge-guests', 'workspace': LOUNGE, 'release': release, 'candidates': people}
@@ -91,15 +120,19 @@ def resolve(reader, name, workspace, *, inspection=False):
     key = label.strip().casefold()
     if separator and not source:
         raise GuestError('missing Lounge participant source')
-    if source and source not in ('system', '@app'):
+    if source and source not in ('system', '@app', 'personal'):
         source = reader.catalogue(source)['workspace']
     matches = available(reader, workspace, qualifier=source, spelling=key)['candidates']
     if not matches:
         raise GuestError('unknown Lounge participant: ' + name)
     if len(matches) != 1:
         raise GuestError('ambiguous Lounge participant: ' + name,
-                         candidates=[row['participant_id'] for row in matches])
+                         candidates=[('personal::' + row['participant']) if 'personal' in row else row['participant_id']
+                                     for row in matches])
     chosen = matches[0]
+    if 'personal' in chosen:
+        return {**chosen, 'workspace': LOUNGE, 'release': reader.release,
+                'mode': 'lounge-guest-help' if inspection else 'lounge-guest'}
     selection = reader.lookup(chosen['record'], chosen['owner'])
     return {**selection, **chosen, 'workspace': LOUNGE,
             'mode': 'lounge-guest-help' if inspection else 'lounge-guest'}
@@ -174,10 +207,20 @@ def main(argv=None):
     parser.add_argument('name', nargs='?')
     parser.add_argument('--state', type=Path, help='Saved JSON room state for restore')
     parser.add_argument('--workspace', required=True)
+    parser.add_argument('--collection-file', type=Path)
+    parser.add_argument('--owner', help='authorized workspace identity')
     parser.add_argument('--instructions-only', action='store_true')
     args = parser.parse_args(argv)
     try:
         reader = open_reader(args.reader, args.source)
+        if args.collection_file or args.owner:
+            if not (args.collection_file and args.owner):
+                raise GuestError('personal roster needs the collection file and workspace owner')
+            resources = reader.lookup('resource.workspace_packs', LOUNGE)['records']
+            runtime = next(r for r in resources if r['id'] == 'resource.workspace_packs')
+            namespace = {}
+            exec(compile(runtime['text'], runtime['id'], 'exec'), namespace)
+            reader.workspace_collections = namespace['Catalogue'](reader, LOUNGE, args.owner, args.collection_file)
         if args.action == 'restore':
             if args.name or not args.state:
                 raise GuestError('restore takes --state FILE')
@@ -192,7 +235,7 @@ def main(argv=None):
             if not args.name:
                 raise GuestError('participant name required')
             result = resolve(reader, args.name, args.workspace, inspection=args.action == 'inspect')
-            if args.instructions_only:
+            if args.instructions_only and 'records' in result:
                 result['records'] = [r for r in result['records'] if r['kind'] != 'resource']
                 result['resource_text_omitted'] = True
                 result['visible_text_bytes'] = result['instruction_text_bytes']

@@ -13,7 +13,7 @@ def stage(incoming, destination, member, size, digest, wrapper_digest=None):
     # The existing reader limits the uncompressed package inventory to 16 MB.
     if not 0 < size <= 17_000_000 or not re.fullmatch(r'[0-9a-f]{64}', digest):
         raise ValueError('invalid release size or digest')
-    if not re.fullmatch(r'art_ducko_app_[a-z0-9][a-z0-9_-]*_[0-9]{19}\.zip', member):
+    if not re.fullmatch(r'art_ducko_app_[a-z0-9][a-z0-9_-]*_[0-9]{10}(?:[0-9]{9})?\.zip', member):
         raise ValueError('invalid package member')
     with incoming.open('rb') as stream:
         data = stream.read(32_000_001)

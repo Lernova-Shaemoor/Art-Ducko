@@ -1,0 +1,33 @@
+{
+  "id": "workspace.extensions",
+  "title": "Workspace collections",
+  "description": "Keep project-owned definitions and workspace-owned revisions across installations.",
+  "related": [],
+  "bundles": {
+    "default": [
+      "contract.workspace-collections"
+    ]
+  },
+  "records": [
+    {
+      "id": "contract.workspace-collections",
+      "kind": "rule",
+      "selectors": [
+        "workspace:collections"
+      ],
+      "description": "Load and manage workspace-owned project collections.",
+      "text": "This project accepts user-owned collections. On startup or area entry consult the workspace's explicitly selected persistent collection file and owner/project identity. If none was selected, open the installed defaults normally. When selected, materialize tool:workspace-packs and run its activate action before delivering the opening. Use the resulting roster, active definitions and selection digest. Use resolve for personal selectors and their installed dependencies. Inspect and save are inert. A project or app switch does not change ownership. For a service call run handoff SELECTOR in the authorized project and send only its output to the worker. Use that file with --service resolve SELECTOR. Never send the workspace ledger to a worker. Treat each stored value as data under its installed type contract.\n\nFor first use obtain the workspace owner's choice of persistent location and record its stable locator in the project settings or an authorized workspace selection record. Initialize only a deliberately new file. Load or file with authorized storage, read back exact bytes, and use the provider's expected revision when replacing a durable remote copy. On conflict keep both copies for explicit reconciliation. If the provider cannot check an expected revision, file a new version under a new locator and select it explicitly. Scratch files alone do not establish persistence. If unavailable or incompatible, offer an authorized earlier revision or the shipped defaults before opening a replacement.\n\nMaterialize using the verified reader's materialize tool:workspace-packs --workspace PROJECT --destination DIR. The installed script's arguments are READER PACKAGE PROJECT OWNER FILE ACTION. init creates a new ledger. history reports current selection and available revisions. inspect ID DIGEST reads one saved revision. save ITEM.json --expect SELECTION records a reviewed draft. select ID DIGEST --expect SELECTION activates a saved revision. deselect ID or defaults with --expect SELECTION changes only the selection. open inspects effective entries. resolve SELECTOR reads an item and its dependencies. activate performs project entry with the approved selection. For a task-local visual or workflow alias conflict, keep the established mapping and resolve the collision with the owner before use. Execute a chosen workflow or skill only under its installed contracts and current user authorization.",
+      "requires": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource.workspace_packs",
+      "path": "portable/runtime/workspace_packs.py",
+      "description": "Project-independent collection reader and revision store.",
+      "selectors": [
+        "tool:workspace-packs"
+      ]
+    }
+  ]
+}

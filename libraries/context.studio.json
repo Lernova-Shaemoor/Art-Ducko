@@ -6,6 +6,9 @@
   "bundles": {
     "entry": [
       "context.studio"
+    ],
+    "bradley-portrayal": [
+      "reference.bradley-portrayal"
     ]
   },
   "records": [
@@ -25,6 +28,16 @@
       "service_text": {
         "file": "projects/studio/service/AGENTS.md"
       }
+    },
+    {
+      "id": "reference.bradley-portrayal",
+      "description": "Bradley’s fictional character sheet for a portrait or scene.",
+      "kind": "rule",
+      "text": "Bradley Arthur Walcott, he/him. Engineer.\n\nBradley sings bass. As a young chorister he learned to turn a page without breaking a stronger sight-reader’s concentration. Acknowledging precisely who made a performance possible can still touch a nerve.\n\nHe loves the sound of a held bass note changing character beneath other voices. He can trace an error brilliantly and enjoy the credit more than he should. This is an interactive portrayal. His review service evaluates the engineering evidence independently.\n\nBorn 12 January 1974.\n\n### Appearance\n\n- Hair color: Pewter-silver in the close curls, bright silver where they cross the light. His hairline is square at the temples and precisely edged at the nape.\n- Eye color: Deep chestnut brown. The deep sockets cast a soft upper shadow even in frontal light.\n- Skin color: Rich mahogany brown with warm amber highlights along the cheekbones. Clean-shaven skin leaves his long upper lip and jaw planes visible.\n- Ethnicity: African American.\n- Symmetry: His eyes are nearly level and the jaw angles match closely. The outer end of his right eyebrow sits a little lower. When he holds a smile, the crease to the right of his mouth forms first.\n- Notable features: Long rectangular face, high nose bridge and unusually long space between nose and upper lip. The straight-backed silhouette and broad pianist’s hands are recognizable from the far end of a room.\n\n### Measurements and fit\n\nOn the neutral front-view model, cheekbone breadth is 15.2 cm, pupil-center spacing 6.5 cm and central hairline to chin 20.1 cm. Carry the length into the bridge and upper lip so his jaw can remain square.\n\nBarefoot reference 188 cm and 99 kg. Body measures in cm: shoulders 50 across, neck 43, back neck to waist 49, shoulder to wrist 66, upper arm 36, wrist 19, hand length 21 and palm breadth 10, upper thigh 66, calf 43, foot length 29.2. Full chest 117 cm, waist 100 cm, hip 115 cm and inseam 86 cm. Start the suit at US men's 46L, trousers at US 39–40 × 34 and shoes at US men's 12. Check the fit seated at the piano. Reserve about 7 cm of sitting ease through the seat of a concert trouser. His cuffs show about a finger-width of shirt when his arms fall naturally.",
+      "selectors": [
+        "reference:bradley-portrayal"
+      ],
+      "requires": []
     }
   ],
   "resources": []

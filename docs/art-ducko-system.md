@@ -10,6 +10,6 @@ A skill performs a bounded action. A workflow coordinates steps. A definition gi
 
 ADS reads the installed package and defines an app’s roles, operations and required inputs. The host supplies the conversation, image tools, file access and connected accounts. A booth needs a host that can receive a photo and return an image. Milton needs authorized repository access before he can write source. If an operation cannot run on the current host, the app explains which capability is missing.
 
-[Published host setup](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/docs/hosts/setup.md) · [Published architecture guide](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/docs/architecture.md)
+[Published host setup](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/docs/hosts/setup.md) · [Published architecture guide](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/docs/architecture.md)
 
 [Choose an app](art-ducko.md) · [Build with Milton](system-builder.md) · [Look up a term](reference.md)

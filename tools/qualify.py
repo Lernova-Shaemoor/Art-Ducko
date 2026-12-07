@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from author_common import stage_projects, stage_source
 from build import ROOT, archive, construct
-from build_release import build_release
+from build_release import build_release, package_path
 from loader import CORE, Reader, require
 from launch_notes import qualify_app, qualify_service_startup
 
@@ -110,11 +110,10 @@ def check_example(folder, official_core):
     for name in ('BOOT.txt', 'release.json'):
         shutil.copyfile(ROOT / name, checkout / name)
     downloads = folder / 'recipient-release'
-    build_release(checkout, downloads)
-    epoch = json.loads((checkout / 'release.json').read_bytes())['build_epoch']
-    expected = downloads / f'art_ducko_project_line-counter_{epoch}.zip'
+    build_release(checkout, downloads, record_timestamps=True)
+    expected = package_path(downloads, 'project', 'line-counter')
     require(Reader(expected).release == Reader(sample).release, 'recipient release omitted the authored project')
-    packaged_app = downloads / f'art_ducko_app_system-builder_{epoch}.zip'
+    packaged_app = package_path(downloads, 'app', 'system-builder')
     require(Reader(packaged_app).release == extended.release, 'recipient release omitted the changed app')
     standalone = folder / 'standalone-milton.zip'
     standalone.write_bytes(archive(construct(checkout, project_id='milton', core=official_core)))
@@ -143,12 +142,11 @@ def check_example(folder, official_core):
 
 def check_release(release):
     core = (release / CORE).read_bytes()
-    epoch = json.loads((ROOT / 'release.json').read_bytes())['build_epoch']
-    app = release / f'art_ducko_app_system-builder_{epoch}.zip'
+    app = package_path(release, 'app', 'system-builder')
     require(not list(release.glob('art_ducko_project_milton_*.zip')), 'unexpected separate Milton download')
     for manifest in sorted((ROOT / 'apps').glob('*/app.json')):
         identity = manifest.parent.name
-        qualify_app(ROOT, release / f'art_ducko_app_{identity}_{epoch}.zip', identity)
+        qualify_app(ROOT, package_path(release, 'app', identity), identity)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         notices = {name: (ROOT / name).read_text(encoding='utf-8') for name in ('LICENSE.txt', 'NOTICE.txt')}

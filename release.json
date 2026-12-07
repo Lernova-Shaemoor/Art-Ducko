@@ -1,11 +1,11 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "product_names": {
     "art-ducko-studio": "Art Ducko Studio",
     "art-ducko-photobooths": "Art Ducko Photobooths",
     "system-builder": "Art Ducko System Builder"
   },
-  "build_epoch": "1796630498000000000",
+  "build_epoch": "1796663718",
   "app_only_projects": [
     "bradley",
     "librarian",
@@ -15,5 +15,16 @@
     "prompt-retention",
     "scopefit",
     "studio"
-  ]
+  ],
+  "package_timestamps": {
+    "art_ducko_app_art-ducko-photobooths": {
+      "bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b": "1796663718"
+    },
+    "art_ducko_app_art-ducko-studio": {
+      "8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e": "1796663718"
+    },
+    "art_ducko_app_system-builder": {
+      "ef47010a339afd47e332b6306afffa090a971e106eab42e887cdbd2fe6a4e080": "1796663718"
+    }
+  }
 }

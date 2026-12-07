@@ -10,17 +10,21 @@
 
 ## Releases and guides
 
-Choose a published release to see its included apps, installation blocks and verified downloads. Keep the setup block for the version you install. The guides in this edition describe Art Ducko 1.1.0.
+Choose a published release to see its included apps, installation blocks and verified downloads. Keep the setup block for the version you install. The guides in this edition describe Art Ducko 1.1.1.
 
 [Introduction](docs/art-ducko.md) · [Framework](docs/art-ducko-system.md) · [Studio](docs/studio.md) · [Photobooths](docs/photobooths.md) · [System Builder](docs/system-builder.md) · [Reference](docs/reference.md)
 
 ## Start an app in Work
 
-1. Choose a published stable release. For a new installation, use the latest stable release. Your AI can find your app under **Start an app** and give you its entire Instructions block. If that release lacks the app you requested, tell the user what is available before choosing anything else.
+1. Choose a published stable release. For a new installation, use the latest stable release. Follow the independent package link for Studio, Photobooths or another app. System Builder is on the foundation page. Your AI can find the selected package’s instructions under **Start an app** and give you its entire Instructions block. If that release lacks the app you requested, tell the user what is available before choosing anything else.
 2. In your Work project, open **••• → Project settings → Instructions**, paste the block and save. Use a project with a GitHub connection that can read this public repository and with Python execution available.
 3. Open a **new conversation** in that project and send `.` or `start`. Wait for the app’s READY banner and greeting. Your saved Instructions keep using the version you picked. To upgrade or roll back, replace them with that app’s block from the release you want.
 
 [Choose a release](https://github.com/Lernova-Shaemoor/Art-Ducko/releases) · [Launcher verification and repair](LAUNCH.md)
+
+## Publish an independent app
+
+On GitHub, open **Actions → Build and publish Art Ducko → Run workflow** and enter the application ID in the optional app field. A run with an app ID publishes only that app. A default-branch commit with the complete message `Publish app <app-id>` requests the same operation. Before publishing changes, run `python3 tools/build_release.py --record-timestamps --output new-downloads` with a fresh output directory and commit the updated `release.json`. It remembers each package checksum and its original filename timestamp. Identical ZIPs keep their names, including after a rollback. Changed bytes get a fresh seconds timestamp for that package. Ordinary publication checks these records. Download its ZIP and SHA256SUMS from the app’s release page. Keep that page’s installation block for rollback. A foundation release links to the app versions qualified with it.
 
 ## Build an app from source
 

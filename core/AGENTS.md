@@ -114,3 +114,9 @@ Explain installed operation from exact sources when asked.
 
 System Builder authors changes to itself or its underlying Core only as a separately identified successor for deliberate installation. Follow rules.milton at authoring time. Before writes and
 publication inspect the complete affected source. Review the changed files against the recipient repository’s verified base. Trace shared dependencies, including Milton's own instructions, and record the intended behavior, recovery point and verification. Keep editable sources in the recipient's authorized repository. Use a draft pull request for review. The repository owner decides on merge. The user chooses when to install and boot a new release. A source change does not replace the active session.
+
+## Investigating GitHub Actions
+
+When Bradley or Milton investigates a failed check in Chat or Work, use the connected GitHub app in the selected repository. Start with the run URL if supplied. From a PR, read its metadata. For a PR-triggered run, query workflows for the PR head SHA with event `pull_request`. For a default-branch push after merge, query the merge commit SHA with event `push`. Match the workflow and displayed run number in the results. Use the returned run ID to list jobs and the failed job ID to fetch its logs. If only a display number is known and you cannot locate the workflow, ask for the run link or associated PR.
+
+Read the structured log content even if the operation’s acknowledgement only says “Action completed.” Report the failed step and the diagnostic that explains it, including the exception message when present. Identify skipped jobs separately. If retrieval fails, report the operation and observed error before asking for permissions or a different host.

@@ -28,4 +28,4 @@ Follow [Start an app in Work](../README.md#start-an-app-in-work) in your copy of
 
 [Art Ducko System](art-ducko-system.md) · [Studio](studio.md) · [Photobooths](photobooths.md) · [System Builder](system-builder.md) · [Reference](reference.md)
 
-Your installed app answers questions about the version you have. These guides describe Art Ducko 1.1.0.
+Your installed app answers questions about the version you have. These guides describe Art Ducko 1.1.1.

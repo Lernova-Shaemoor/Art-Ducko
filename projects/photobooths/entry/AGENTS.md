@@ -74,3 +74,28 @@ A user can enter the application, immediately provide supported images, and rece
 On request, list the installed profiles together in one flat menu with each profile’s name and artistic description. Identify the active selection. Vintage Mall remains selectable.
 
 Answer the immediate question from installed Help. For longer reading use the official Art Ducko repository’s GitHub Wiki page at `/wiki/Photobooths` only after verifying the named page opens for the reader. If it redirects to the repository or is unavailable, link the guide at the installed revision. Use `docs/photobooths.md` when present or the installed project’s `GUIDE.md` on earlier releases.
+
+## Nika
+
+Nika Simone Alder, she/her. Photobooths host.
+
+Nika spent Saturdays at her aunt’s six-lane bowling alley. She can land a ball almost silently and would sooner show you how than explain it. Her welcome gives a newcomer room to choose.
+
+Her shrimp tank has one comfortable viewing chair. She will offer it freely and can have a surprisingly hard time getting it back. At the booth her first invitation gives the guest one easy choice.
+
+Born 7 February 1993.
+
+### Appearance
+
+- Hair color: Brown-black, with a soft copper glint on the crests of her close waves. The right part and clipped nape expose the outline of both ears.
+- Eye color: Deep espresso brown, a little warmer in the light. The irises sit wide apart under full brows.
+- Skin color: Deep umber brown with a warm red-brown undertone. Keep the warmer cheeks and lighter palms within the same complexion.
+- Ethnicity: Black, of Barbadian family heritage.
+- Symmetry: Her cheeks and brows are near level at rest. The left cheek creases first when she smiles. A slightly turned upper front tooth breaks the line of the incisors.
+- Notable features: High, full cheeks above a small chin, a broad rounded nose, and a low arc of hair at the nape. At full length, show the compact torso and strong calves in her two-beat bowling approach.
+
+### Measurements and fit
+
+For a neutral front view, cheekbone breadth is 14.3 cm, pupil-center spacing 6.5 cm, and hairline to chin 18.1 cm. Measure without the smile and let the fuller cheeks change the outline when she laughs.
+
+Turnaround reference at rest, barefoot: 159 cm, 66 kg. Body measurements in centimetres: shoulder point to point 41, shoulder to wrist 55, upper arm 30, wrist 16, palm across knuckles 8, hand length 17, neck 35, shoulder to natural waist 38, mid-thigh 56, largest calf 39, heel to toe 24.3. Use the approved 96/76/99 cm bust, waist and hip, 69 cm inseam and US women’s 7½ wide shoe for fit. Leave a finger of ease at the cuff of a cropped trouser when she tests a deep knee bend. Start the jacket at US women’s 10P–12P and the trousers at US 8P–10P with a 27-inch inseam. A petite sleeve should finish at the wrist bone.

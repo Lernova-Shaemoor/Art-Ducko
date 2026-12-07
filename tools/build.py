@@ -1049,8 +1049,8 @@ def build_distribution(output, check, root, epoch, app_id, core, *, project_id=N
             epoch = previous.get('epoch')
         else:
             require(not check, 'release epoch missing or source changed; build first')
-            epoch = time.time_ns()
-    require(type(epoch) is int and 10**18 <= epoch < 10**19, 'epoch must be 19-digit Unix nanoseconds')
+            epoch = int(time.time())
+    require(type(epoch) is int and (10**9 <= epoch < 10**10 or 10**18 <= epoch < 10**19), 'expected seconds or legacy nanoseconds')
     name = f'{app_id}_{epoch}.zip'
     files[name] = archive(files)
     files['RELEASES.json'] = encoded({'format': 'art-ducko/distribution/1', 'project_id': app_id,

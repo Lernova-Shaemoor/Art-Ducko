@@ -4,18 +4,18 @@ Use the installed app’s Help for its exact operations. Ask for the current are
 
 ## Installed projects and services
 
-Choose a project for its 1.1.0 guide. In the installed app, ask for Help with a named operation to read its current procedure and dependencies. The project determines which commands appear in its menu.
+Choose a project for its 1.1.1 guide. In the installed app, ask for Help with a named operation to read its current procedure and dependencies. The project determines which commands appear in its menu.
 
 | Project | Where to use it | What it does |
 | --- | --- | --- |
-| [Studio](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/studio/GUIDE.md) | Studio area | Make and revise visual work with Iris. |
-| [Lounge](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/lounge/GUIDE.md) | Studio area | Discuss an idea with ICARUS and the resident cast. |
-| [Photobooths](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/photobooths/GUIDE.md) | Photobooths area | Select a booth and submit a photo to Nika. |
-| [Milton](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/milton/GUIDE.md) | System Builder area | Build a project, compose an app or request a technical review. |
-| [SCOPEFIT](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/scopefit/GUIDE.md) | Studio service | Compare alternatives within a defined field. |
-| [Prompt Retention](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/prompt-retention/GUIDE.md) | Studio service | Return retained evidence from a particular image attempt. |
-| [Librarian](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/librarian/GUIDE.md) | Studio service | File, find or return an artifact in an authorized destination. |
-| [Bradley](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/bradley/GUIDE.md) | System Builder service | Review a specified pull request and identify the exact revision. |
+| [Studio](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/studio/GUIDE.md) | Studio area | Make and revise visual work with Iris. |
+| [Lounge](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/lounge/GUIDE.md) | Studio area | Discuss an idea with ICARUS and the resident cast. |
+| [Photobooths](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/photobooths/GUIDE.md) | Photobooths area | Select a booth and submit a photo to Nika. |
+| [Milton](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/milton/GUIDE.md) | System Builder area | Build a project, compose an app or request a technical review. |
+| [SCOPEFIT](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/scopefit/GUIDE.md) | Studio service | Compare alternatives within a defined field. |
+| [Prompt Retention](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/prompt-retention/GUIDE.md) | Studio service | Return retained evidence from a particular image attempt. |
+| [Librarian](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/librarian/GUIDE.md) | Studio service | File, find or return an artifact in an authorized destination. |
+| [Bradley](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/bradley/GUIDE.md) | System Builder service | Review a specified pull request and identify the exact revision. |
 
 ## Skills and workflows
 
@@ -23,14 +23,14 @@ The examples below follow the project’s own activities. Each project guide abo
 
 | Project | Example inputs and results | Published interface |
 | --- | --- | --- |
-| Studio | Give a finished cover to `!make-spread` for an interior spread. A painting workflow proceeds from preparation through review. | [Browse Studio](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/studio/interface.json) |
-| Lounge | Bring a work in progress to a critique or two conflicting proposals to a debate. | [Browse Lounge](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/lounge/interface.json) |
-| Photobooths | The booth workflow takes a sitting through profile selection, instruction, rendering and conformance review. | [Browse Photobooths](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/photobooths/interface.json) |
-| Milton | Bring an artifact to `!check-artifact` for findings. The project and app authoring workflows turn an approved design into source. | [Browse Milton](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/milton/interface.json) |
-| SCOPEFIT | Define the field and supply evidence to compare alternatives. | [Browse SCOPEFIT](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/scopefit/interface.json) |
-| Prompt Retention | Identify the image attempt to retrieve its retained prompt evidence. | [Browse Prompt Retention](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/prompt-retention/interface.json) |
-| Librarian | Identify the artifact and authorized source or destination for a custody operation. | [Browse Librarian](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/librarian/interface.json) |
-| Bradley | Supply a PR to `!check-pr` for a revision-bound verdict. | [Browse Bradley](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.0/projects/bradley/interface.json) |
+| Studio | Give a finished cover to `!make-spread` for an interior spread. A painting workflow proceeds from preparation through review. | [Browse Studio](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/studio/interface.json) |
+| Lounge | Bring a work in progress to a critique or two conflicting proposals to a debate. | [Browse Lounge](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/lounge/interface.json) |
+| Photobooths | The booth workflow takes a sitting through profile selection, instruction, rendering and conformance review. | [Browse Photobooths](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/photobooths/interface.json) |
+| Milton | Bring an artifact to `!check-artifact` for findings. The project and app authoring workflows turn an approved design into source. | [Browse Milton](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/milton/interface.json) |
+| SCOPEFIT | Define the field and supply evidence to compare alternatives. | [Browse SCOPEFIT](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/scopefit/interface.json) |
+| Prompt Retention | Identify the image attempt to retrieve its retained prompt evidence. | [Browse Prompt Retention](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/prompt-retention/interface.json) |
+| Librarian | Identify the artifact and authorized source or destination for a custody operation. | [Browse Librarian](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/librarian/interface.json) |
+| Bradley | Supply a PR to `!check-pr` for a revision-bound verdict. | [Browse Bradley](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/art-ducko-1.1.1/projects/bradley/interface.json) |
 
 ## Style handling
 
@@ -40,7 +40,7 @@ Use `@merge` to combine compatible source rendering with the selected style. Use
 
 ## Shared handoffs
 
-In 1.1.0 an interactive chat can invoke these operations directly. They are available through contextual Help. A destination, authorized access and your direction determine whether a handoff can actually be sent.
+In 1.1.1 an interactive chat can invoke these operations directly. They are available through contextual Help. A destination, authorized access and your direction determine whether a handoff can actually be sent.
 
 | Operation | What to provide | What you receive |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Ask Librarian separately when you want to file an artifact. A handoff transfers 
 
 ## Studio visual catalogue
 
-Studio 1.1.0 includes 31 styles and 15 logics. Use a selector to choose a definition. Saved historical aliases still select the same definitions.
+Studio 1.1.1 includes 31 styles and 15 logics. Use a selector to choose a definition. Saved historical aliases still select the same definitions.
 
 | Preferred selector | Purpose | Other supported selectors |
 | --- | --- | --- |

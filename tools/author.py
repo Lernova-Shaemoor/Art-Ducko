@@ -64,7 +64,7 @@ def main(argv=None):
     app = commands.add_parser('app', parents=[source], help='build a named app from existing projects')
     app.add_argument('--output', type=Path, required=True, help='destination for app configuration and distribution')
     app.add_argument('--core-file', type=Path, help='embed this prebuilt architecture core')
-    app.add_argument('--epoch', type=int, help='19-digit release timestamp for reproducible builds')
+    app.add_argument('--epoch', type=int, help='Unix timestamp in seconds for reproducible builds')
     args = parser.parse_args(argv)
     try:
         if args.command == 'native-skill':

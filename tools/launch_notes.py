@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 
+from build_release import package_path
 from build import repository_spec, spec_roster
 
 from loader import Reader, require
@@ -76,13 +77,12 @@ def qualify_app(source, path, app):
     return chat.voice('default', first)['voice'] if first else None
 
 
-def notes(source, release, repository, tag, commit, run):
+def notes(source, release, repository, tag, commit, run, *, selected=None):
     require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', repository)
             and re.fullmatch(r'art-ducko-[a-z0-9]+(?:[.-][a-z0-9]+)*', tag)
             and re.fullmatch(r'[a-f0-9]{40}', commit) and re.fullmatch(r'[1-9][0-9]*', run),
             'invalid qualification identity')
     config = json.loads((source / 'release.json').read_bytes())
-    epoch = config['build_epoch']
     product_names = config.get('product_names', {})
     version = config.get('version')
     if product_names:
@@ -94,7 +94,9 @@ def notes(source, release, repository, tag, commit, run):
         app = manifest.parent.name
         require(re.fullmatch(r'[a-z0-9][a-z0-9_-]*', app)
                 and json.loads(manifest.read_bytes())['id'] == app, 'invalid app identity')
-        expected[f'art_ducko_app_{app}_{epoch}.zip'] = app
+        if selected is not None and app not in selected:
+            continue
+        expected[package_path(release, 'app', app).name] = app
     actual = {p.name for p in release.glob('art_ducko_app_*.zip')}
     require(actual == set(expected), 'qualified downloads and declared apps differ')
     sections = ['## Start an app', 'Copy the block for your app into **Project settings → Instructions**. '
@@ -124,6 +126,11 @@ def notes(source, release, repository, tag, commit, run):
                      f'All listed apps were built and qualified at `{commit}` by workflow run `{run}` '
                      f'in `{repository}`. Each app has an Actions artifact named `launch-<app-id>`.',
                      '\n'.join(rows)])
+    sections.extend(['## Upgrade an existing repository',
+                     'Give your current Milton your repository link and paste this request:',
+                     f'> Upgrade my repository to {tag} on a draft branch. Verify my starting upstream '
+                     'edition, apply the upstream changes to my current head, preserve my edits and '
+                     'deletions, and flag conflicts for me before merging.'])
     return '\n\n'.join(sections) + '\n'
 
 

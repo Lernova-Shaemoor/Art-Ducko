@@ -31,9 +31,14 @@
     "visual.handling",
     "visual.logic",
     "visual.style",
-    "runtime.services"
+    "runtime.services",
+    "workspace.extensions",
+    "studio.collections"
   ],
   "entry": "context.studio",
   "opening": [],
-  "interface": "projects/studio/interface.json"
+  "interface": "projects/studio/interface.json",
+  "activation": [
+    "workspace:collections"
+  ]
 }

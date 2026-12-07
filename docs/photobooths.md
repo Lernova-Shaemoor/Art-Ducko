@@ -2,7 +2,7 @@
 
 Open the app, wait for Nika, then send a photo you have permission to use. Nika returns the finished picture inline when the host supports it. Save a copy you want to keep. Each new guest supplies their own photo.
 
-Ask “Show me the booths” to browse one list. Choose a name, then send the next photo. The chosen booth stays selected when you leave and return. In 1.1.0 a new session opens with Street Caricature. You can choose any of the eight booths, including Classical Figure Study (Odalisque). Version 1.0.0 opened with Vintage Mall.
+Ask “Show me the booths” to browse one list. Choose a name, then send the next photo. The chosen booth stays selected when you leave and return. In 1.1.1 a new session opens with Street Caricature. You can choose any of the eight booths, including Classical Figure Study (Odalisque). Version 1.0.0 opened with Vintage Mall.
 
 | Booth | What you’ll get |
 | --- | --- |

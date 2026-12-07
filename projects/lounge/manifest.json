@@ -11,7 +11,9 @@
     "lounge.sequential-story",
     "common.exchange",
     "common.visual-authority",
-    "rendering.transport"
+    "rendering.transport",
+    "workspace.extensions",
+    "lounge.collections"
   ],
   "entry": "context.lounge",
   "opening": [
@@ -31,7 +33,8 @@
     "persona:dominique",
     "persona:eli",
     "persona:fiora",
-    "persona:mara"
+    "persona:mara",
+    "workspace:collections"
   ],
   "area_only_modules": [
     "lounge.ensemble"

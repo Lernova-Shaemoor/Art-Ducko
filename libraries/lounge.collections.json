@@ -1,0 +1,34 @@
+{
+  "id": "lounge.collections",
+  "title": "Lounge collections",
+  "description": "Workspace content types, validation and selection.",
+  "related": [
+    "workspace.extensions"
+  ],
+  "bundles": {
+    "default": [
+      "collection.lounge"
+    ]
+  },
+  "records": [
+    {
+      "id": "collection.lounge",
+      "kind": "rule",
+      "requires": [
+        "resource.lounge_collection_types"
+      ],
+      "selectors": [
+        "project:collections"
+      ],
+      "description": "Installed collection schemas.",
+      "text": "{\"roster\": {\"fields\": {\"artifacts\": \"texts\", \"members\": \"array\", \"relationships\": \"array\"}, \"single\": true, \"validator\": \"resource.lounge_collection_types\", \"version\": 1}}"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource.lounge_collection_types",
+      "path": "portable/lounge/collection_types.py",
+      "description": "Validate the installed project data contracts."
+    }
+  ]
+}

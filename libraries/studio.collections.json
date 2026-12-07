@@ -1,0 +1,37 @@
+{
+  "id": "studio.collections",
+  "title": "Studio collections",
+  "description": "Workspace content types, validation and selection.",
+  "related": [
+    "workspace.extensions"
+  ],
+  "bundles": {
+    "default": [
+      "collection.studio"
+    ]
+  },
+  "records": [
+    {
+      "id": "collection.studio",
+      "kind": "rule",
+      "requires": [
+        "contract.session-definitions",
+        "contract.workflows",
+        "resource.studio_collection_types",
+        "rules.workflow"
+      ],
+      "selectors": [
+        "project:collections"
+      ],
+      "description": "Installed collection schemas.",
+      "text": "{\"logic\": {\"fields\": {\"definition\": \"text\"}, \"rules\": [\"contract.session-definitions\"], \"validator\": \"resource.studio_collection_types\", \"version\": 1}, \"skill\": {\"fields\": {\"purpose\": \"text\", \"steps\": \"array\"}, \"validator\": \"resource.studio_collection_types\", \"version\": 1}, \"style\": {\"fields\": {\"definition\": \"text\"}, \"rules\": [\"contract.session-definitions\"], \"validator\": \"resource.studio_collection_types\", \"version\": 1}, \"workflow\": {\"fields\": {\"artifact\": \"text\", \"invocations\": \"texts\"}, \"rules\": [\"contract.workflows\", \"rules.workflow\"], \"validator\": \"resource.studio_collection_types\", \"version\": 1}}"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource.studio_collection_types",
+      "path": "portable/studio/collection_types.py",
+      "description": "Validate the installed project data contracts."
+    }
+  ]
+}

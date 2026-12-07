@@ -2,9 +2,13 @@ name: Build and publish Art Ducko
 on:
   push:
     branches: ['**']
-    tags: ['art-ducko-*']
+    tags: ['art-ducko-*', '!art-ducko-app-*']
   workflow_dispatch:
     inputs:
+      app:
+        description: Publish only this independent app ID (optional)
+        type: string
+        required: false
       release_tag:
         description: Matching release tag for a verified imported copy (optional)
         type: string
@@ -18,6 +22,7 @@ jobs:
       (github.ref_type == 'tag' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
     runs-on: ubuntu-latest
     outputs:
+      publish_app: ${{ steps.version.outputs.app }}
       release_tag: ${{ steps.version.outputs.tag }}
       apps: ${{ steps.targets.outputs.apps }}
     steps:
@@ -40,6 +45,7 @@ jobs:
       - name: Identify a requested release
         id: version
         env:
+          REQUESTED_APP: ${{ inputs.app }}
           REQUESTED_TAG: ${{ inputs.release_tag }}
         run: |
           message=$(git log -1 --format=%B)
@@ -54,6 +60,12 @@ jobs:
             tag="art-ducko-build-$GITHUB_SHA"
           fi
           [[ "$tag" =~ ^art-ducko-[a-z0-9]+([.-][a-z0-9]+)*$ ]]
+          app="$REQUESTED_APP"
+          if [[ -z "$app" && "$message" =~ ^Publish\ app\ ([a-z0-9][a-z0-9_-]*)$ && "$GITHUB_REF_TYPE" != tag && -z "$REQUESTED_TAG" ]]; then
+            app="${BASH_REMATCH[1]}"
+          fi
+          [[ -z "$app" || "$app" =~ ^[a-z0-9][a-z0-9_-]*$ ]]
+          echo "app=$app" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
   launch_package:
     needs: qualify
@@ -90,10 +102,11 @@ jobs:
       always() && needs.qualify.result == 'success' && needs.qualify.outputs.release_tag != '' &&
       (needs.launch_package.result == 'success' || needs.qualify.outputs.apps == '[]')
     runs-on: ubuntu-latest
-    concurrency: publish-${{ needs.qualify.outputs.release_tag }}
+    concurrency: art-ducko-publication
     permissions:
       contents: write
     env:
+      APP_ID: ${{ needs.qualify.outputs.publish_app }}
       RELEASE_TAG: ${{ needs.qualify.outputs.release_tag }}
     steps:
       - uses: actions/checkout@v4
@@ -110,28 +123,47 @@ jobs:
           files="$RUNNER_TEMP/release"
           (cd "$files" && sha256sum --check SHA256SUMS)
 
-          python tools/launch_notes.py "$files" --repository "$GH_REPO" --tag "$RELEASE_TAG" \
-            --commit "$(git rev-parse HEAD)" --run "$GITHUB_RUN_ID" > "$RUNNER_TEMP/launch-notes.md"
-          ref="refs/tags/$RELEASE_TAG"
-          remote_tag=$(git ls-remote --refs origin "$ref")
-          if [[ -z "$remote_tag" ]]; then
-            git push origin "HEAD:$ref"
-          fi
-          git fetch --no-tags origin "$ref"
-          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$(git rev-parse HEAD)"
+          layout="$RUNNER_TEMP/distributions"
+          commit=$(git rev-parse HEAD)
+          [[ "$RELEASE_TAG" != art-ducko-app-* ]]
+          python tools/distribution.py "$files" "$layout" --repository "$GH_REPO" \
+            --tag "$RELEASE_TAG" --commit "$commit" --run "$GITHUB_RUN_ID" --app "$APP_ID"
 
-          draft=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
-            jq -r --arg tag "$RELEASE_TAG" '.[] | select(.tag_name == $tag) | .draft')
-          if [[ -z "$draft" ]]; then
-            gh release create "$RELEASE_TAG" --draft --verify-tag --notes-file "$RUNNER_TEMP/launch-notes.md"
-            draft=true
-          fi
-          [[ "$draft" == true || "$draft" == false ]]
-          if [[ "$draft" == true ]]; then
-            gh release upload "$RELEASE_TAG" "$files"/* --clobber
-          fi
-          gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/published"
-          diff -qr "$files" "$RUNNER_TEMP/published"
-          if [[ "$draft" == true ]]; then
-            gh release edit "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/launch-notes.md" --draft=false
-          fi
+          mapfile -t tags < "$layout/publish-order"
+          for tag in "${tags[@]}"; do
+            files="$layout/$tag"
+            latest=false
+            if [[ "$tag" == "$RELEASE_TAG" && "$tag" =~ ^art-ducko-[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              latest=true
+            fi
+            ref="refs/tags/$tag"
+            remote_tag=$(git ls-remote --refs origin "$ref")
+            if [[ -z "$remote_tag" ]]; then
+              git push origin "HEAD:$ref"
+            fi
+            git fetch --no-tags origin "$ref"
+            origin_commit=$(git rev-parse 'FETCH_HEAD^{commit}')
+            draft=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
+              jq -r --arg tag "$tag" '.[] | select(.tag_name == $tag) | .draft')
+            if [[ "$origin_commit" != "$commit" ]]; then
+              # An already published independent app retains its original install pin.
+              [[ "$tag" == art-ducko-app-* && "$draft" == false ]]
+            fi
+            if [[ -z "$draft" ]]; then
+              title="$tag"
+              if [[ "$tag" == art-ducko-app-* ]]; then
+                title=$(sed -n 's/^### //p' "$layout/$tag.md" | head -1)
+              fi
+              gh release create "$tag" --title "$title" --draft --verify-tag --notes-file "$layout/$tag.md"
+              draft=true
+            fi
+            if [[ "$draft" == true ]]; then
+              gh release upload "$tag" "$files"/* --clobber
+            fi
+            published="$RUNNER_TEMP/verified-$tag"
+            gh release download "$tag" --dir "$published"
+            diff -qr "$files" "$published"
+            if [[ "$draft" == true ]]; then
+              gh release edit "$tag" --notes-file "$layout/$tag.md" --latest="$latest" --draft=false
+            fi
+          done
