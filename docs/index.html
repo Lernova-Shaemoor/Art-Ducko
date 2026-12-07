@@ -1,0 +1,111 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download Art Ducko Studio, Photobooths, or System Builder and find the setup instructions for your app.">
+  <title>Art Ducko · App downloads</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #19332e;
+      --paper: #f9f4e8;
+      --gold: #efc579;
+      --rule: #b9ac90;
+      font-family: system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    .wrap { width: min(66rem, 89%); margin-inline: auto; }
+    header {
+      color: var(--paper);
+      background: #122824;
+      border-bottom: 5px double var(--gold);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: clamp(10rem, 24vw, 17rem) 1fr;
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 4.5rem);
+      padding-block: clamp(1.5rem, 4vw, 3.5rem);
+    }
+    .hero img { display: block; width: 100%; height: auto; }
+    .version { margin: 0 0 .6rem; color: var(--gold); font-weight: 600; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.04; }
+    .intro { max-width: 35rem; margin: 1rem 0 0; line-height: 1.55; font-size: 1.125rem; }
+    main { padding-block: clamp(2rem, 5vw, 4rem); }
+    .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    article { display: flex; flex-direction: column; border-top: 3px double var(--rule); padding-top: 1.25rem; }
+    h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+    article p { margin: .75rem 0 1.5rem; line-height: 1.55; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .15em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .install {
+      align-self: start;
+      margin-top: auto;
+      padding: .67rem 1.1rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .install:hover { background: #305449; text-decoration: underline; }
+    .install:focus-visible { outline-color: var(--ink); }
+    footer { border-top: 1px solid var(--rule); padding-block: 1.3rem 2rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
+    @media (max-width: 44rem) {
+      .hero { grid-template-columns: 6rem 1fr; gap: 1rem; }
+      h1 { font-size: clamp(2rem, 7vw, 3.1rem); }
+      .intro { font-size: 1rem; }
+      .apps { grid-template-columns: 1fr; gap: 1.8rem; }
+      article p { margin-bottom: 1rem; }
+    }
+    @media (max-width: 23rem) {
+      .hero { grid-template-columns: 1fr; }
+      .hero img { width: 5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <img src="https://raw.githubusercontent.com/{{ site.github.repository_nwo }}/HEAD/assets/brand/art-ducko-logo.png" width="1254" height="1254" alt="Art Ducko">
+      <div>
+        <p class="version">Art Ducko 1.1.1</p>
+        <h1>Choose your app</h1>
+        <p class="intro">Bring a drawing, a portrait, or an idea for a tool. Each app below has its own ZIP and instructions for getting started.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" aria-label="App downloads">
+    <div class="apps">
+      <article>
+        <h2>Studio</h2>
+        <p>Show Iris a sketch. Talk through what’s working and decide what you want to try next.</p>
+        <a class="install" href="{{ site.github.repository_url }}/blob/HEAD/INSTALL-Studio.md">Get Studio <span aria-hidden="true">→</span></a>
+      </article>
+      <article>
+        <h2>Photobooths</h2>
+        <p>Pick a booth with Nika, bring a portrait, and make a photo strip to keep.</p>
+        <a class="install" href="{{ site.github.repository_url }}/blob/HEAD/INSTALL-Photobooths.md">Get Photobooths <span aria-hidden="true">→</span></a>
+      </article>
+      <article>
+        <h2>System Builder</h2>
+        <p>Tell Milton about a tool you wish you had. Build it together in your own repository. Includes Core.</p>
+        <a class="install" href="{{ site.github.repository_url }}/releases/tag/art-ducko-1.1.1">Get System Builder <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="More about Art Ducko">
+      <a href="{{ site.github.repository_url }}/blob/HEAD/docs/art-ducko.md">Explore the apps</a>
+      <a href="{{ site.github.repository_url }}">GitHub repository</a>
+    </nav>
+  </footer>
+</body>
+</html>
