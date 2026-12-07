@@ -10,33 +10,9 @@
 
 ## Download an app
 
-### Art Ducko Studio
-
-[Download the app ZIP](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/download/art-ducko-app-6172742d6475636b6f2d73747564696f-1796663718-8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e/art_ducko_app_art-ducko-studio_1796663718.zip)
-
-Copy this block into **Project settings → Instructions**, save it, then open a new conversation and send `start`.
-
-```text
-On the first message in each new Work conversation, start art-ducko-studio from Lernova-Shaemoor/Art-Ducko.
-Installed tag art-ducko-app-6172742d6475636b6f2d73747564696f-1796663718-8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e, commit 7fcfdc63030cc9032880c10ac5ae33abd232c1fe. Use the authenticated GitHub connector to GET /repos/Lernova-Shaemoor/Art-Ducko/releases/tags/art-ducko-app-6172742d6475636b6f2d73747564696f-1796663718-8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e. Require that exact tag_name, a nonempty published_at, draft false and prerelease false. Through the same connection read the exact tag ref, peel annotated tags by object SHA and require the installed commit. If a check fails, stop before boot and report it. Read LAUNCH.md at that commit and follow it for app/art-ducko-studio. Keep this pin until I choose an upgrade or rollback.
-```
-
-**Manual setup:** Attach the same ZIP and use the [Art Ducko BOOT block](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/7fcfdc63030cc9032880c10ac5ae33abd232c1fe/BOOT.txt).
-
-### Art Ducko Photobooths
-
-[Download the app ZIP](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/download/art-ducko-app-6172742d6475636b6f2d70686f746f626f6f746873-1796663718-bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b/art_ducko_app_art-ducko-photobooths_1796663718.zip)
-
-Copy this block into **Project settings → Instructions**, save it, then open a new conversation and send `start`.
-
-```text
-On the first message in each new Work conversation, start art-ducko-photobooths from Lernova-Shaemoor/Art-Ducko.
-Installed tag art-ducko-app-6172742d6475636b6f2d70686f746f626f6f746873-1796663718-bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b, commit 7fcfdc63030cc9032880c10ac5ae33abd232c1fe. Use the authenticated GitHub connector to GET /repos/Lernova-Shaemoor/Art-Ducko/releases/tags/art-ducko-app-6172742d6475636b6f2d70686f746f626f6f746873-1796663718-bd92e2c4aeb1785048dab10f592763723f8f3c77ba19c57c8ad1632fc54a118b. Require that exact tag_name, a nonempty published_at, draft false and prerelease false. Through the same connection read the exact tag ref, peel annotated tags by object SHA and require the installed commit. If a check fails, stop before boot and report it. Read LAUNCH.md at that commit and follow it for app/art-ducko-photobooths. Keep this pin until I choose an upgrade or rollback.
-```
-
-**Manual setup:** Attach the same ZIP and use the [Art Ducko BOOT block](https://github.com/Lernova-Shaemoor/Art-Ducko/blob/7fcfdc63030cc9032880c10ac5ae33abd232c1fe/BOOT.txt).
-
-**System Builder** ships with Core in the [foundation release](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.1.1).
+- [Studio ZIP and setup instructions](INSTALL-Studio.md)
+- [Photobooths ZIP and setup instructions](INSTALL-Photobooths.md)
+- [System Builder with Core](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.1.1)
 
 ## Releases and guides
 
