@@ -1,9 +1,13 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "product_names": {
     "art-ducko-studio": "Art Ducko Studio",
     "art-ducko-photobooths": "Art Ducko Photobooths",
     "system-builder": "Art Ducko System Builder"
+  },
+  "product_versions": {
+    "art-ducko-photobooths": "1.1.1",
+    "art-ducko-studio": "1.1.1"
   },
   "build_epoch": "1796663718",
   "app_only_projects": [
@@ -24,7 +28,9 @@
       "8d583dac4b9b7a61d0163a37b66258884952bb60808502f908744104a506ba6e": "1796663718"
     },
     "art_ducko_app_system-builder": {
-      "ef47010a339afd47e332b6306afffa090a971e106eab42e887cdbd2fe6a4e080": "1796663718"
+      "ef47010a339afd47e332b6306afffa090a971e106eab42e887cdbd2fe6a4e080": "1796663718",
+      "31b17fde4d9d03ed4db6ed99f84f3c4114ba998a6faf20ae6b97f4df25a38c74": "1796704466",
+      "91c72a5b5433a4dec0dc3c82c7ca4b2b6ebfae5dc2251141f56cc5fef8e2a1d3": "1797028608"
     }
   }
 }

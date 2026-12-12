@@ -85,9 +85,13 @@ def notes(source, release, repository, tag, commit, run, *, selected=None):
     config = json.loads((source / 'release.json').read_bytes())
     product_names = config.get('product_names', {})
     version = config.get('version')
+    product_versions = config.get('product_versions', {})
+    require(isinstance(product_versions, dict) and product_versions.keys() <= product_names.keys(),
+            'product versions must name declared products')
     if product_names:
         number = r'(?:0|[1-9][0-9]*)'
-        require(isinstance(version, str) and re.fullmatch(rf'{number}\.{number}\.{number}', version),
+        require(all(isinstance(value, str) and re.fullmatch(rf'{number}\.{number}\.{number}', value)
+                    for value in (version, *product_versions.values())),
                 'official products require a numeric release version')
     expected = {}
     for manifest in sorted((source / 'apps').glob('*/app.json')):
@@ -113,7 +117,7 @@ def notes(source, release, repository, tag, commit, run, *, selected=None):
         speaker = qualify_app(source, path, app)
         title = product_names.get(app, app.replace('-', ' ').replace('_', ' ').title())
         if app in product_names:
-            title = f'{title} {version}'
+            title = f'{title} {product_versions.get(app, version)}'
         sections.append(f'### {title}')
         guide = {'art-ducko-studio': 'studio', 'art-ducko-photobooths': 'photobooths', 'system-builder': 'system-builder'}.get(app)
         if guide and (source / 'docs' / (guide + '.md')).is_file():

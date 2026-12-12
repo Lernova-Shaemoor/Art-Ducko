@@ -29,15 +29,19 @@ def check_entry(reader, host, identity):
         require(reader.statement(statement).strip(), 'missing ' + statement)
     require(reader.voice('default', 'milton')['voice'] == 'Milton', 'missing Milton voice')
     opening = reader.activate('milton')
-    selector = 'workflow:connect-repository'
-    require(opening['opening'] == [selector], 'repository setup is missing from first entry')
-    workflow = reader.resolve(selector, 'milton')['records'][0]
-    require(workflow in opening['records'] and workflow['text'] ==
-            (ROOT / 'adapters/github/repository.md').read_text(encoding='utf-8'),
-            'installed first entry differs from the repository walkthrough')
-    require('In Chat, introduce yourself as Faster Milton' in workflow['text'] and
-            'in the first greeting' in workflow['text'] and 'System Builder app in Work' in workflow['text']
-            and 'In Work, introduce yourself as Milton' in workflow['text'], 'missing host greeting')
+    records = {record['id']: record['text'] for record in opening['records']}
+    require('workflow.connect-repository' not in records and
+            not set(opening['opening']) & {'setup', 'workflow:connect-repository'},
+            'repository setup loaded on first entry')
+    greeting = records['context.milton']
+    require('In Chat, introduce yourself as Faster Milton' in greeting and
+            'in the first greeting' in greeting and 'System Builder app in Work' in greeting and
+            'In Work, introduce yourself as Milton' in greeting, 'missing host greeting')
+    walkthrough = (ROOT / 'adapters/github/repository.md').read_text(encoding='utf-8')
+    for selector in ('setup', 'workflow:connect-repository'):
+        workflow = reader.resolve(selector, 'milton')['records'][0]
+        require(workflow['id'] == 'workflow.connect-repository' and workflow['text'] == walkthrough,
+                'installed setup differs from the repository walkthrough')
     routes = {s for s in reader.index()['routes'] if s.startswith('renderer:')}
     require(routes == {'renderer:runware'}, 'unexpected external renderer')
     for selector in ('!select-class', '!make-artifact', '!change-artifact', '!check-artifact',

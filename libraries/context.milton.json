@@ -21,7 +21,8 @@
       "kind": "workflow",
       "description": "Connect the user's GitHub copy of Art Ducko and guide first-time setup.",
       "selectors": [
-        "workflow:connect-repository"
+        "workflow:connect-repository",
+        "setup"
       ],
       "requires": [],
       "text_path": "adapters/github/repository.md"

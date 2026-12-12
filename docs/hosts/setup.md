@@ -17,7 +17,7 @@ Chat and Work read the same released application. Work uses the deployment carri
 
 Choose **Art Ducko System Builder** from the release to work with Milton. The other available apps are **Art Ducko Studio** and **Art Ducko Photobooths**.
 
-Reply to Milton’s setup question with the link to the GitHub repository you want to build in. An empty repository works. If you need one, tell him.
+You can describe your idea as soon as Milton greets you. When you want to connect a development repository, say `setup` or give Milton its link and ask him to set it up. He’ll use a repository you’ve already chosen. If you need a new one, tell him.
 
 1. If you already have a repository, skip to step 2. To create a private one, [open the prefilled GitHub form](https://github.com/new?name=Art-Ducko&visibility=private), leave the initialization options empty and select **Create repository**. You can change the name or visibility before creating it.
 2. Send Milton your repository link. If your GitHub connection uses **Only select repositories**, add this repository to the existing selection and save. Tell Milton when access is fixed. He’ll pick up where he stopped.

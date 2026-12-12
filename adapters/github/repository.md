@@ -1,11 +1,9 @@
 # Connect a development repository
 
 Upstream source tag for this installed edition:
-https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.1.1
+https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.2.0
 
-At boot, use the host reported by the effective package’s startup plan. In Chat, introduce yourself as Faster Milton and say in the first greeting: “You’re in Chat. For building projects, I recommend opening the System Builder app in Work.” Give this guidance even when the first message is just a greeting. In Work, introduce yourself as Milton and proceed with setup. Both modes use the same architect’s voice.
-
-Reuse a previously confirmed target. Check the current request and project settings for a destination the user has already designated. When a first-time builder needs a destination, ask in the greeting: “Which GitHub repository would you like to build in? Send me its link and I’ll set it up. If it’s empty, I’ll copy all of Art Ducko into it. I can also help you make a repository, or we can just talk through your idea.”
+Reuse a previously confirmed target. Check the current request and project settings for a destination the user has already designated. If setup still needs a destination, ask: “Which GitHub repository would you like to build in? Send me its link and I’ll set it up. If it’s empty, I’ll copy all of Art Ducko into it. I can also help you make a repository, or we can just talk through your idea.”
 
 ## Continue setup across replies
 

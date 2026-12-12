@@ -12,7 +12,7 @@
 
 - [Studio ZIP and setup instructions](INSTALL-Studio.md)
 - [Photobooths ZIP and setup instructions](INSTALL-Photobooths.md)
-- [System Builder with Core](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.1.1)
+- [System Builder 1.2.0 with Core](https://github.com/Lernova-Shaemoor/Art-Ducko/releases/tag/art-ducko-1.2.0)
 
 ## Releases and guides
 
